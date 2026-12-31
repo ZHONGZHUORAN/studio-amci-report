@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>悠忆 Umori · 基于动作编码的 aMCI 老年人具身记忆认知训练系统设计</title>
+  <link rel="stylesheet" href="styles.css?v=20261231l">
+  <script>if (location.hash) document.documentElement.style.scrollBehavior = 'auto';</script>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <defs>
+    <!-- 局部坐标原点在圆心，r=134。宽扁三角箭头头 + 向圆张开的渐变尾；根部用透明度留出轻微色差 -->
+    <!-- P3 四个箭头：P5 同款头型 + 单弧单调收敛曲线，与 r=134 圆在 ±30° 处严格相切（无第二次拐点）；P5 箭头不动 -->
+    <linearGradient id="convBodyLight" x1="135" y1="0" x2="252" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D8BE"/>
+      <stop offset="26%" stop-color="#F2C9A4"/>
+      <stop offset="66%" stop-color="#E4985D"/>
+      <stop offset="100%" stop-color="#D96B27" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="convBodyOrange" x1="135" y1="0" x2="252" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D96B27" stop-opacity=".76"/>
+      <stop offset="46%" stop-color="#D96B27" stop-opacity=".52"/>
+      <stop offset="100%" stop-color="#D96B27" stop-opacity=".2"/>
+    </linearGradient>
+    <g id="convArrowLight">
+      <path d="M 252 0 L 192 -68 L 192 -30 C 162 -41.1, 121 -58.3, 116 -67 A 134 134 0 1 0 116 67 C 121 58.3, 162 41.1, 192 30 L 192 68 Z" fill="url(#convBodyLight)"/>
+    </g>
+    <g id="convArrowOrange">
+      <path d="M 252 0 L 192 -68 L 192 -30 C 162 -41.1, 121 -58.3, 116 -67 A 134 134 0 1 0 116 67 C 121 58.3, 162 41.1, 192 30 L 192 68 Z" fill="url(#convBodyOrange)"/>
+    </g>
+    <!-- 末态：尖端贴圆周可见，扁宽头 + r=220 同心大圆弧尾；同一侧上下两箭头在画布中线尖尖对尖尖相接 -->
+    <linearGradient id="convOutBodyClay" x1="295" y1="0" x2="135" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A95324" stop-opacity=".06"/>
+      <stop offset="35%" stop-color="#A95324" stop-opacity=".22"/>
+      <stop offset="70%" stop-color="#A95324" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#A95324" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="convOutBodyDark" x1="295" y1="0" x2="135" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6E4B33" stop-opacity=".05"/>
+      <stop offset="35%" stop-color="#6E4B33" stop-opacity=".22"/>
+      <stop offset="70%" stop-color="#4A382A" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#2B2621" stop-opacity=".9"/>
+    </linearGradient>
+    <!-- 尾弧圆心 (493.5,0) 即画布中心；收口尖 (286.2,73.8) 旋转后落在画布 (400,310)，与对角镜像的 (286.2,-73.8) 重合 -->
+    <g id="convArrowOutClay">
+      <path d="M 135 0 L 195 -68 L 195 -30 C 238 -46, 272 -68, 294.7 -94.5 A 220 220 0 0 0 286.2 73.8 C 252 60, 228 46, 195 30 L 195 68 Z" fill="url(#convOutBodyClay)"/>
+    </g>
+    <g id="convArrowOutDark">
+      <path d="M 135 0 L 195 68 L 195 30 C 238 46, 272 68, 294.7 94.5 A 220 220 0 0 1 286.2 -73.8 C 252 -60, 228 -46, 195 -30 L 195 -68 Z" fill="url(#convOutBodyDark)"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="topbar" id="topbar">
+  <span class="brand">悠忆 Umori</span>
+  <div class="nav-right">
+    <a class="jump" href="#progress">PROGRESS</a>
+    <!-- 试用系统：新窗口打开在线 V3.1 原型，当前报告页保留 -->
+    <a class="jump" id="systemEntry" href="https://studio-amci.onrender.com/" target="_blank" rel="noopener noreferrer">试用系统 <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</div>
+
+<!-- =========================================================
+     P1 封面（橙底）
+     ========================================================= -->
+<header class="scene scene-orange cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-left">
+      <div class="cover-kicker">Design of an Action-Coded Embodied Memory Cognitive Training System<br>for Older Adults with aMCI</div>
+      <h1>
+        <span>基于动作编码的</span>
+        <span>遗忘型轻度认知障碍老年人（aMCI）</span>
+        <span>具身记忆认知训练系统设计</span>
+      </h1>
+      <div class="cover-rule"></div>
+      <div class="cover-author">
+        <div class="avatar">
+          <img src="assets/avatar.jpg" alt="钟焯然">
+        </div>
+        <div class="people">
+          <b>钟焯然</b>
+          <span class="divider"></span>
+          <small>指导教师</small><b class="teacher-name">常丹妮</b>
+        </div>
+      </div>
+    </div>
+    <div class="cover-right" id="hoverStage">
+      <div class="cover-media" id="coverMedia">
+        <img class="poster" src="assets/ppt/slide-14-prototype-home.png" alt="v2.5 原型首页">
+        <video id="coverVideo" muted loop playsinline preload="metadata">
+          <source src="assets/video/v3.mp4?v=20261231a" type="video/mp4">
+        </video>
+        <div class="play-badge"><svg class="ico"><use href="#i-play"/></svg></div>
+        <div class="video-fallback">悬停此处即可播放最终原型演示</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     P2 研究背景（米色底 · 对应草稿第 2 页：对角双圆与跑道条连成一体）
+     ========================================================= -->
+<section class="scene scene-cream" id="context">
+  <div class="wrap">
+    <div class="scene-head scene-head-sm">
+      <div class="scene-tag">01 / BACKGROUND</div>
+      <h2 class="scene-title">研究背景</h2>
+    </div>
+    <div class="bg-diag">
+      <div class="bg-row">
+        <div class="bg-round">
+          <span class="orb-num">01</span>
+          <h3>aMCI 与患病率</h3>
+        </div>
+        <div class="bg-track">
+          <p>遗忘型轻度认知障碍（aMCI）以情景记忆受损为核心表现，日常生活能力基本保留，处于正常老化与痴呆之间，是阿尔茨海默病最早出现症状、也最适合干预的窗口期<a href="progress/references.html#ref-1"><sup class="ref">[1]</sup></a><a href="progress/references.html#ref-2"><sup class="ref">[2]</sup></a>。我国 40 岁以上 MCI 总体患病率 19.6%<a href="progress/references.html#ref-3"><sup class="ref">[3]</sup></a>，60 岁以上 aMCI 患病率 14.83%、年发病率 69.6‰<a href="progress/references.html#ref-4"><sup class="ref">[4]</sup></a>。</p>
+          <div class="nums">
+            <span><b>19.6%</b>40 岁以上 MCI 患病率<a href="progress/references.html#ref-3"><sup class="ref">[3]</sup></a></span>
+            <span><b>14.83%</b>60 岁以上 aMCI 患病率<a href="progress/references.html#ref-4"><sup class="ref">[4]</sup></a></span>
+            <span><b>69.6‰</b>年发病率（人年）<a href="progress/references.html#ref-4"><sup class="ref">[4]</sup></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-row reverse">
+        <div class="bg-round">
+          <span class="orb-num">02</span>
+          <h3>非药物干预<br>与记忆训练</h3>
+        </div>
+        <div class="bg-track">
+          <p>在缺乏能够可靠逆转病程的药物手段的前提下，认知训练、身体活动与生活方式管理等<strong>非药物干预</strong>成为主要策略，相关共识明确建议与药物联合使用<a href="progress/references.html#ref-1"><sup class="ref">[1]</sup></a>。其中记忆训练直接针对 aMCI 最受损的「新信息编码与延迟提取」；但现有产品多以词表、图形、数字为材料，与日常功能脱节，迁移有限。</p>
+          <a class="link-out" href="progress/01-background.html">完整背景与概念界定 <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+      <div class="bg-conclusion">
+        <span class="concl-label">结论</span>
+        <p>aMCI 处于可干预窗口且缺乏逆转药物，现有记忆训练与日常功能脱节，需以日常动作为载体开展具身记忆训练。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P3–P5 汇聚舞台（滚动驱动：四角 → 一句话 → 四落点）
+     ========================================================= -->
+<section class="story-stage scene-cream" id="story-stage">
+  <div class="story-sticky">
+    <!-- 三个状态各是一页：小数字与主标题随滚动切换，每页只讲一件事 -->
+    <div class="stage-head scene-head-sm story-head story-head-1">
+      <div class="scene-tag">02 / SYNTHESIS</div>
+      <h2 class="scene-title">设计命题从何而来</h2>
+    </div>
+    <div class="stage-head scene-head-sm story-head story-head-2">
+      <div class="scene-tag">03 / PROPOSITION</div>
+      <h2 class="scene-title">问题、做法与意义</h2>
+    </div>
+    <div class="stage-head scene-head-sm story-head story-head-3">
+      <div class="scene-tag">04 / APPLICATION</div>
+      <h2 class="scene-title">四个落点</h2>
+    </div>
+
+    <div class="story-inner">
+      <!-- P3：四圆 + 与圆严格相切的渐变箭头，指向中心结论 -->
+      <div class="conv-field" id="convField">
+        <div class="orb-unit tl" data-corner="tl" style="--ang:19.6deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOrange"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">01 / MEMORY TRAINING</div>
+            <h4>记忆训练现状</h4>
+            <p>以词表、图片配对、点选为主<br>和日常做的事对不上<br>学会的难用回去<a href="progress/references.html#ref-5"><sup class="ref">[5]</sup></a><a href="progress/references.html#ref-6"><sup class="ref">[6]</sup></a></p>
+          </div>
+        </div>
+        <div class="orb-unit bl" data-corner="bl" style="--ang:-19.6deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowLight"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">02 / USER TRAITS</div>
+            <h4>aMCI 用户特点</h4>
+            <p>情景记忆先受损<br>注意和执行功能也下降<br>多层菜单、打字都费劲<a href="progress/references.html#ref-1"><sup class="ref">[1]</sup></a><a href="progress/references.html#ref-7"><sup class="ref">[7]</sup></a></p>
+          </div>
+        </div>
+        <div class="orb-unit tr" data-corner="tr" style="--ang:160.4deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowLight"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">03 / ACTION AS MATERIAL</div>
+            <h4>动作作为记忆材料</h4>
+            <p>程序性学习相对保留<a href="progress/references.html#ref-8"><sup class="ref">[8]</sup></a><a href="progress/references.html#ref-9"><sup class="ref">[9]</sup></a><br>身体做过比光看记得牢<br>成套动作顺序清楚、好核对<a href="progress/references.html#ref-10"><sup class="ref">[10]</sup></a></p>
+          </div>
+        </div>
+        <div class="orb-unit br" data-corner="br" style="--ang:-160.4deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOrange"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">04 / COMPETITORS</div>
+            <h4>相关竞品</h4>
+            <p>A-go!、Dividat Senso<br>SilverFit 3D 等<br>动作只用来操作或练体能<br>不是要记住的内容</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- P5：同款四圆，箭头由中心内容指向四圆 -->
+      <div class="conv-field out-field">
+        <div class="orb-unit out-unit tl" data-out="tl" style="--ang:19.6deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOutClay"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">01 / WHAT</div>
+            <h4>做一个记忆训练系统</h4>
+            <p>练的是一套动作顺序<br>要能记住、能查<br>不是通用认知游戏<br>也不是体能训练</p>
+          </div>
+        </div>
+        <div class="orb-unit out-unit bl" data-out="bl" style="--ang:-19.6deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOutDark"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">02 / USER</div>
+            <h4>按 aMCI 特点设计</h4>
+            <p>话术固定，不用打字<br>分级友好提示<br>不打分、不打红叉<br>做不出也有退路</p>
+          </div>
+        </div>
+        <div class="orb-unit out-unit tr" data-out="tr" style="--ang:160.4deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOutDark"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">03 / JUDGEMENT</div>
+            <h4>客观记忆评判</h4>
+            <p>按反应快慢、动作复现<br>顺序等多项参数评判记忆<br>不评判动作标准度</p>
+          </div>
+        </div>
+        <div class="orb-unit out-unit br" data-out="br" style="--ang:-160.4deg">
+          <svg class="conv-arrow" viewBox="-220 -140 440 280" aria-hidden="true"><use href="#convArrowOutClay"/></svg>
+          <div class="conv-orb">
+            <div class="c-num">04 / INTERACTION</div>
+            <h4>适老化交互体验</h4>
+            <p>步骤明确<br>交互步骤简单<br>指令友好<br>任务易完成</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三态共用的核心句：同一句「以动作序列作为记忆材料」锚在正中，前后文随滚动生长/收拢 -->
+      <div class="story-core-wrap" id="storyCoreWrap">
+        <div class="core-pre" id="corePre">针对记忆训练与日常功能脱节的问题，</div>
+        <div class="core-main" id="coreMain">以<em class="kw" data-kw="0">动作序列</em>作为<em class="kw" data-kw="1">记忆材料</em>，</div>
+        <div class="core-post" id="corePost">
+          <div class="cp-design" id="cpDesign">设计 aMCI 具身记忆认知训练系统</div>
+          <div class="cp-body" id="cpBody">
+            让 aMCI 老人在<em class="kw" data-kw="2">撤掉示范后仍能独立重做</em>，<br>
+            逐步<em class="kw" data-kw="3">提升记忆能力与自信心</em>。
+          </div>
+          <div class="cp-daily" id="cpDaily">让训练回到日常</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P7 完整系统框架图（黑底 · 20→21→22→23 滚动叠图）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="framework" data-stack="framework">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">05 / SYSTEM FRAMEWORK</div>
+        <h2 class="scene-title">完整的系统框架</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="fwCanvas">
+      <img src="assets/stack/20.png" alt="系统模块框架" data-no-zoom>
+      <img src="assets/stack/21.png" alt="功能模块层" data-no-zoom>
+      <img src="assets/stack/22.png" alt="规则层" data-no-zoom>
+      <img src="assets/stack/23.png" alt="完成度标注" data-no-zoom>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-caption" id="fwCaption"><b>01 模块主框架</b>　动作库 → 动作选择与序列生成 → 动作编码 → 短期 / 长期记忆训练 → 长期记忆追踪评估 → 数据沉淀。</div>
+      <div class="stack-dots" id="fwDots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     记忆训练如何展开（米色底 · 0001→0002→0003 三步滚动叠加）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="memory-training" data-stack="memory-training">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">06 / MEMORY TRAINING</div>
+        <h2 class="scene-title">记忆训练如何展开</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="mtCanvas">
+      <img src="assets/stack/train-0001.png?v=20261231a" alt="第一步：动作编码与动作库支撑" data-no-zoom>
+      <img src="assets/stack/train-0002.png?v=20261231a" alt="第二步：间隔提取档期" data-no-zoom>
+      <img src="assets/stack/train-0003.png?v=20261231a" alt="第三步：记忆评分参数" data-no-zoom>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-caption" id="mtCaption"><b>01 动作编码</b>　动作库 → 动作序列（记忆材料）→ 主题词命名＋看示范 → 用户跟做。</div>
+      <div class="stack-dots" id="mtDots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P8a 流程拆解（米色底 · 30→31→32→33 滚动叠图）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="flow" data-stack="flow">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">07 / TRAINING FLOW</div>
+        <h2 class="scene-title" id="flTitle" data-base="单次训练流程" data-detail="五步功能对应">单次训练流程</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="flCanvas">
+      <img src="assets/stack/30.png" alt="训练流程主干" data-no-zoom>
+      <img src="assets/stack/31.png" alt="旧动作回忆分支变浅" data-no-zoom>
+      <img src="assets/stack/32.png" alt="五步标注框" data-no-zoom>
+      <img src="assets/stack/33.png" alt="五步功能说明" data-no-zoom>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-dots" id="flDots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     五步功能对应技术（米色底 · 50→51 滚动两页切换）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="flow-tech" data-stack="flow-tech">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">08 / FIVE-STEP TECH</div>
+        <h2 class="scene-title">五步功能对应技术</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="ftCanvas">
+      <img src="assets/stack/tech-50.png?v=20261231a" alt="单次训练流程五步功能" data-no-zoom>
+      <img src="assets/stack/tech-51.png?v=20261231a" alt="单次训练流程五技术" data-no-zoom>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-dots" id="ftDots"><i class="on"></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene scene-cream diagram-scene" id="dg-today">
+  <div class="wrap">
+    <div class="scene-head scene-head-sm"><div class="scene-tag">09 / TODAY'S CONTENT</div><h2 class="scene-title">今日训练内容</h2></div>
+    <div class="dg-frame"><img src="assets/rules/01-today-content.png?v=20261228s" alt="今日内容 = 新学 + 到期间隔提取图解" data-no-zoom></div>
+  </div>
+</section>
+
+<section class="scene scene-cream diagram-scene" id="dg-sequence">
+  <div class="wrap">
+    <div class="scene-head scene-head-sm"><div class="scene-tag">10 / SEQUENCE RULES</div><h2 class="scene-title">动作序列与主题词</h2></div>
+    <div class="dg-frame"><img src="assets/rules/02-sequence.png?v=20261228s" alt="序列组成与主题词故事化播报图解" data-no-zoom></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P8a2 分级提示流程（米色底 · 1111→2222→3333 三步滚动叠加）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="hint-flow" data-stack="hint-flow">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">11 / GRADUAL HINTS</div>
+        <h2 class="scene-title">分级提示流程</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="hfCanvas">
+      <img src="assets/stack/hint-1111.png" alt="L0 自己做与动作提示一" draggable="false" data-no-zoom>
+      <img src="assets/stack/hint-2222.png" alt="动作提示二与重学判断" draggable="false" data-no-zoom>
+      <img src="assets/stack/hint-3333.png" alt="下一动作与该动作序列完成" draggable="false" data-no-zoom>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-caption" id="hfCaption"></div>
+      <div class="stack-dots" id="hfDots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P8b 使用演示（米色底 · 单个视频）
+     ========================================================= -->
+<section class="scene scene-paper" id="demo">
+  <div class="wrap">
+    <div class="scene-head scene-head-sm">
+      <div class="scene-tag">12 / IN USE</div>
+      <h2 class="scene-title">使用演示</h2>
+    </div>
+    <div class="demo-video" id="demoVideoBox">
+      <img class="demo-poster" src="assets/ppt/slide-14-prototype-home.png" alt="演示封面">
+      <video id="mainDemoVideo" controls playsinline preload="metadata" poster="assets/video/v3-poster.jpg">
+        <source src="assets/video/v3.mp4?v=20261231a" type="video/mp4">
+      </video>
+      <div class="demo-empty" id="demoEmpty">
+        <svg class="ico"><use href="#i-play"/></svg>
+        <b>演示录屏加载失败</b>
+        <small>请检查网络后重试</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P8b2 分级提示演示（米色底 · 想不起来 / 没做出来时的各种情况）
+     ========================================================= -->
+<section class="scene scene-paper" id="demo-cases">
+  <div class="wrap">
+    <div class="scene-head scene-head-sm">
+      <div class="scene-tag">13 / HINT &amp; RETRY</div>
+      <h2 class="scene-title">想不起来时：分级提示演示</h2>
+    </div>
+    <div class="demo-video">
+      <video id="casesVideo" controls playsinline preload="metadata" poster="assets/video/v3-cases-poster.jpg">
+        <source src="assets/video/v3-cases.mp4?v=20261231a" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P8c 系统框架全览（米色底 · full-001→002→003 三层滚动叠图）
+     ========================================================= -->
+<section class="stack-stage scene-cream" id="framework-full" data-stack="framework-full">
+  <div class="stack-sticky">
+    <div class="stack-head">
+      <div>
+        <div class="scene-tag">14 / FRAMEWORK FULL</div>
+        <h2 class="scene-title">更完整的系统框架</h2>
+      </div>
+    </div>
+    <div class="stack-canvas" id="ffCanvas">
+      <div class="ff-canvas-inner" id="ffCanvasInner">
+        <img src="assets/stack/full-001.png?v=20261230a" alt="模块主框架" draggable="false" data-no-zoom>
+        <img src="assets/stack/full-002.png?v=20261229f" alt="功能与规则落位" draggable="false" data-no-zoom>
+        <img src="assets/stack/full-003.png?v=20261229f" alt="完成度标注" draggable="false" data-no-zoom>
+      </div>
+    </div>
+    <div class="stack-foot">
+      <div class="stack-caption" id="ffCaption"><b>01 模块主框架</b>　系统流程与数据大屏两条主线：编码 → 同场 / 跨天间隔提取 → 数据沉淀与能力评估。</div>
+      <div class="ff-zoom-wrap">
+        <button class="ff-zoom-btn" id="ffZoomBtn" type="button" title="放大查看细节" aria-label="放大查看细节" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+        </button>
+        <div class="stack-dots" id="ffDots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     P9 Progress 蛇形路线图（黑底）
+     ========================================================= -->
+<section class="scene scene-dark" id="progress">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="scene-tag">15 / PROGRESS</div>
+      <h2 class="scene-title">过程路线图</h2>
+    </div>
+
+    <div class="road-wrap" id="roadWrap">
+      <svg class="road-svg" viewBox="0 0 1200 492" preserveAspectRatio="none" aria-hidden="true">
+        <path class="road-path" d="M 0 30 H 660 A 54 54 0 0 1 660 138 H 300 A 54 54 0 0 0 300 246 H 920 A 54 54 0 0 1 920 354 H 540 A 54 54 0 0 0 540 462 H 1200"/>
+      </svg>
+
+      <a class="road-hit " href="progress/01-background.html" style="left:14.17%;top:6.1%" data-idx="0">
+        <div class="road-dot">01</div>
+        <div class="road-label">背景调研<small>10/13 – 10/23</small></div>
+        <div class="road-tip">人口数据、产品错配与五项核心概念。</div>
+      </a>
+      <a class="road-hit " href="progress/02-user-research.html" style="left:35.83%;top:6.1%" data-idx="1">
+        <div class="road-dot">02</div>
+        <div class="road-label">用户调研<small>10/23 – 11/05</small></div>
+        <div class="road-tip">认知、记忆、动作能力与练习可行性逐项拆解。</div>
+      </a>
+      <a class="road-hit side-r" href="progress/03-direction.html" style="left:59.5%;top:17.07%" data-idx="2">
+        <div class="road-dot">03</div>
+        <div class="road-label">方向探索与文献<small>10/25 – 11/11</small></div>
+        <div class="road-tip">现有训练方案对照、动作检测初调<br>与五条证据链。</div>
+      </a>
+      <a class="road-hit " href="progress/04-competitors.html" style="left:37.5%;top:28.05%" data-idx="3">
+        <div class="road-dot">04</div>
+        <div class="road-label">竞品与约束<small>11/05 – 11/22</small></div>
+        <div class="road-tip">走查表、59 张原始截图与 C1–C10 约束。</div>
+      </a>
+      <a class="road-hit side-l" href="progress/05-framework.html" style="left:20.5%;top:39.02%" data-idx="4">
+        <div class="road-dot">05</div>
+        <div class="road-label">方案总体框架与规则<small>11/18 – 11/24</small></div>
+        <div class="road-tip">方案框架、研究方法、单次流程<br>与五个功能模块。</div>
+      </a>
+      <a class="road-hit " href="progress/06-tech-research.html" style="left:43.33%;top:50%" data-idx="5">
+        <div class="road-dot">06</div>
+        <div class="road-label">技术调研<small>11 月下旬 – 12 月</small></div>
+        <div class="road-tip">功能到技术五行选型、姿态/语音/判定与架构。</div>
+      </a>
+      <a class="road-hit " href="progress/07-actionlib.html" style="left:64.17%;top:50%" data-idx="6">
+        <div class="road-dot">07</div>
+        <div class="road-label">动作库<small>12 月</small></div>
+        <div class="road-tip">E01–E14 证据链、准入四道门与难度分级。</div>
+      </a>
+      <a class="road-hit side-r" href="progress/08-rules-data.html" style="left:81.17%;top:60.98%" data-idx="7">
+        <div class="road-dot">08</div>
+        <div class="road-label">规则细化与数据呈现<small>12 月</small></div>
+        <div class="road-tip">序列生成规则、记忆评判规则<br>与数据大屏呈现。</div>
+      </a>
+      <a class="road-hit " href="progress/09-iterations.html" style="left:56.67%;top:71.95%" data-idx="8">
+        <div class="road-dot">09</div>
+        <div class="road-label">原型迭代<small>11/25 – 12/22</small></div>
+        <div class="road-tip">草图、高保真界面与可交互原型视频。</div>
+      </a>
+      <a class="road-hit " href="progress/10-outcomes.html" style="left:70.83%;top:93.9%" data-idx="9">
+        <div class="road-dot">10</div>
+        <div class="road-label">成果与毕设预期<small>12/10 – 12/22 · 毕设阶段预期</small></div>
+        <div class="road-tip">六项产出、当前进度、开题原件，以及毕设待完善方向。</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     页尾：参考文献 / 致谢
+     ========================================================= -->
+<footer class="scene scene-cream end-scene" id="appendix">
+  <div class="wrap">
+    <div class="scene-tag">16 / APPENDIX</div>
+    <h2 class="end-title">补充资料</h2>
+    <div class="end-grid">
+      <a class="end-card" href="progress/references.html">
+        <div><div class="ec-k">REFERENCES · 83</div><h3>参考文献与资料索引</h3></div>
+        <span class="ec-go">查看全部文献 <svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      </a>
+      <a class="end-card dark" href="progress/acknowledgements.html">
+        <div><div class="ec-k">ACKNOWLEDGEMENTS</div><h3>致谢<span class="ec-star">✳</span></h3></div>
+        <span class="ec-go">查看致谢 <svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      </a>
+    </div>
+    <div class="end-foot">
+      <span>钟焯然 · 指导教师 常丹妮 · 悠忆 Umori</span>
+      <span>基于动作编码的 aMCI 老年人具身记忆认知训练系统设计</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lightboxClose" aria-label="关闭">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<script src="main.js?v=20261231m"></script>
+</body>
+</html>

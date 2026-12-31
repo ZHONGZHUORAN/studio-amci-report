@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 04 · 竞品走查、约束推导与用户画像 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html" class="on">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#res-comp">4.1 竞品走查：三类样本 × 四环节</a><a href="#res-gap">4.2 证据与竞品双侧对照：四点经验与三个未解</a><a href="#res-constraints">4.3 设计约束清单 C1–C10 与反面清单</a><a href="#res-persona">4.4 用户画像与典型失败点</a><a href="#res-gallery">4.5 调研原始截图档案</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 04 / 10 · 11/05 – 11/22</div>
+      <h1>竞品走查、约束推导与用户画像</h1>
+      <p class="doc-lead">按三类方案、四个环节逐项走查，选取四个代表产品作具体说明，并给出 C1–C10 约束与反面清单。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>所查竞品均把动作用作交互输入或体能辅助，未将其作为记忆材料；本研究借用其界面与适老反馈形式，记忆机制另行设计<a href="references.html#ref-10"><sup class="ref">[10]</sup></a><a href="references.html#ref-24"><sup class="ref">[24]</sup></a><a href="references.html#ref-27"><sup class="ref">[27]</sup></a>。</mark></div>
+    <h3 id="res-comp">4.1 竞品走查：三类样本 × 四环节</h3>
+  <p>按医学康复训练系统、消费级体感游戏、认知训练应用三类取样，沿<strong>入口、提示、失败处理、结果呈现</strong>四个环节逐项走查，记录截图与已知退出原因。</p>
+  <figure class="full-figure"><img src="../assets/ppt/slide-05-competitors.png" alt="相关竞品走查" data-no-zoom></figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:14%">类别</th><th style="width:20%">样本</th><th>入口</th><th>提示</th><th>失败处理</th><th>结果呈现</th><th>已知退出原因</th></tr></thead>
+      <tbody>
+        <tr><td>医学康复</td><td>认知增强太极<a href="references.html#ref-22"><sup class="ref">[22]</sup></a></td><td>课程制，人工带练</td><td>口令 + 示范</td><td>人工纠正</td><td>无系统评分</td><td>依赖到场与带练者</td></tr>
+        <tr><td>医学康复</td><td>USMART<a href="references.html#ref-12"><sup class="ref">[12]</sup></a></td><td>平板点选</td><td>分级提示</td><td>失败回退一级</td><td>正确率</td><td>材料为词表，缺身体动作</td></tr>
+        <tr><td>医学康复</td><td>动作观察疗法<a href="references.html#ref-23"><sup class="ref">[23]</sup></a></td><td>治疗师安排</td><td>视频示范</td><td>治疗师调整</td><td>量表</td><td>只看不做，缺提取</td></tr>
+        <tr><td>消费级体感</td><td>Kinect + DTW 评分<a href="references.html#ref-24"><sup class="ref">[24]</sup></a></td><td>菜单选择</td><td>动作示意</td><td>重试</td><td>动作分 + 轨迹偏差</td><td>只评动作，无记忆维度</td></tr>
+        <tr><td>消费级体感</td><td>A-go!<a href="references.html#ref-29"><sup class="ref">[29]</sup></a></td><td>图标选择</td><td>分级提示</td><td>errorless 设计，失败给更强提示</td><td>动作指标 + 80/50 分级升级</td><td>无"学序列→间隔→重做"</td></tr>
+        <tr><td>消费级体感</td><td>Dividat Senso / SilverFit 3D</td><td>大屏处方配置</td><td>屏幕示范</td><td>治疗师在场处理</td><td>训练报告</td><td>需场地与设备，居家无监督安全性未验证<a href="references.html#ref-16"><sup class="ref">[16]</sup></a></td></tr>
+        <tr><td>认知训练应用</td><td>BrainHQ</td><td>账号 + 文字/图标</td><td>即时反馈</td><td>降难度</td><td>分数、等级、排名</td><td>以分数与排名驱动，老人易挫败</td></tr>
+        <tr><td>认知训练应用</td><td>Memore / FitMi</td><td>设备配对</td><td>引导动画</td><td>重试</td><td>完成度</td><td>认知任务为算术、反应、Stroop，不用动作序列</td></tr>
+      </tbody>
+    </table>
+
+
+  </div>
+
+  <h4 class="h4-orange">四个代表产品深描</h4>
+<div class="prod-grid">
+  <div class="prod-card"><div class="pd-head"><span class="pd-tag">A-go!</span><a href="references.html#ref-29"><sup class="ref">[29]</sup></a><a class="pd-url" href="https://rd.springer.com/article/10.1007/s11042-021-11042-4" target="_blank" rel="noopener">论文 ↗</a></div>
+    <div class="pd-row"><span>做法</span><p>包含评估、训练与记录三个环节；采用无错误学习与分级升级；界面一次只给一个目标；反馈紧跟练习。载体为 Unity＋Leap Motion 手势原型。</p></div>
+    <div class="pd-row pd-limit"><span>局限</span><p>边玩边练，未设置间隔与提取排期，无法检测和练习长期记忆能力；仪表板为综合分，缺具体的记忆情况记录。</p></div>
+  </div>
+  <div class="prod-card"><div class="pd-head"><span class="pd-tag">SilverFit 3D</span><a class="pd-url" href="https://www.silverfit.com/" target="_blank" rel="noopener">silverfit.com ↗</a></div>
+    <div class="pd-row"><span>做法</span><p>大画面＋即时动作反馈；模块按训练目标分类，可由治疗师按处方配置。载体为大屏＋深度摄像头。</p></div>
+    <div class="pd-row pd-limit"><span>局限</span><p>面向治疗室／集体场景；居家无监督使用的安全性无法保障。</p></div>
+  </div>
+  <div class="prod-card"><div class="pd-head"><span class="pd-tag">Dividat Senso</span><a class="pd-url" href="https://dividat.com/" target="_blank" rel="noopener">dividat.com ↗</a></div>
+    <div class="pd-row"><span>做法</span><p>小幅、稳姿态的动作选型；传感踏板替代体态的高要求。载体为踏板压力传感。</p></div>
+    <div class="pd-row pd-limit"><span>局限</span><p>动作序列不作需要记住的材料；依赖额外踏板硬件，居家门槛较高。</p></div>
+  </div>
+  <div class="prod-card"><div class="pd-head"><span class="pd-tag">认知增强太极</span><a href="references.html#ref-22"><sup class="ref">[22]</sup></a><a class="pd-url" href="https://doi.org/10.7326/M23-1603" target="_blank" rel="noopener">论文 ↗</a></div>
+    <div class="pd-row"><span>做法</span><p>动作名称复述、顺序回忆、正反向切换嵌入练习；活动与认知同时段并行。载体为身心运动、训练课程。</p></div>
+    <div class="pd-row pd-limit"><span>局限</span><p>认知任务为附加挑战；缺延迟重做环节，结果由现场评估。</p></div>
+  </div>
+</div>
+
+  <h3 id="res-gap">4.2 证据与竞品双侧对照：四点经验与三个未解</h3>
+  <div class="grid g2">
+    <div class="card card-accent"><h4>可提炼的四点经验</h4><ol><li>动作与认知任务可以在同一时段内组织。</li><li>间隔与回退的规则可以算法化并由老人自助执行。</li><li>动作比对在低维骨骼数据上即可达到可用精度。</li><li>界面与关卡需要压缩到一句指令与一处高亮。</li></ol></div>
+    <div class="card"><h4>尚待解决的三处</h4><ol><li>动作序列没有被当作需要保持的记忆材料。</li><li>延迟重做的结果缺少可记录的判定。</li><li>居家条件下的安全与监督方式尚未定型。</li></ol><p style="margin-top:10px"><strong>据此确定切入点</strong>：以日常动作序列作为记忆材料，以撤去示范后的独立重做完成延迟提取，以可核查的行为记录代替现场评估。</p></div>
+  </div>
+
+  <h3 id="res-constraints">4.3 设计约束清单 C1–C10 与反面清单</h3>
+  <p>将证据条目与走查问题逐条对应，写成可落实到界面或规则的约束，标明来源与验证方式，并列出不采用的做法及理由。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">编号</th><th style="width:24%">约束</th><th style="width:22%">来源</th><th style="width:30%">落到的取值</th><th>验证方式</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1</strong></td><td>入口不用文字输入</td><td><a href="references.html#ref-7"><sup class="ref">[7]</sup></a><a href="references.html#ref-26"><sup class="ref">[26]</sup></a>，竞品 A-go!/BrainHQ</td><td>助手对话 + 大字选项，答"就这个"即开始</td><td>入口走查</td></tr>
+        <tr><td><strong>C2</strong></td><td>编码期不呈现分数、排名、倒计时</td><td><a href="references.html#ref-7"><sup class="ref">[7]</sup></a><a href="references.html#ref-26"><sup class="ref">[26]</sup></a>，竞品 BrainHQ</td><td>编码期只确认"做到了"</td><td>界面截图核对</td></tr>
+        <tr><td><strong>C3</strong></td><td>失败必须有阶梯式退路</td><td><a href="references.html#ref-5"><sup class="ref">[5]</sup></a><a href="references.html#ref-12"><sup class="ref">[12]</sup></a>，竞品普遍缺</td><td>四级提示，到顶后换动作而非降记忆难度</td><td>异常路径走查③</td></tr>
+        <tr><td><strong>C4</strong></td><td>提示分四级并记录用了第几级</td><td><a href="references.html#ref-12"><sup class="ref">[12]</sup></a><a href="references.html#ref-6"><sup class="ref">[6]</sup></a></td><td>0/1/2/3 级，第 3 级触发记"再学一次"</td><td>记录字段核对</td></tr>
+        <tr><td><strong>C5</strong></td><td>结果只给绝对量与具体错处，不给百分比</td><td><a href="references.html#ref-7"><sup class="ref">[7]</sup></a><a href="references.html#ref-26"><sup class="ref">[26]</sup></a></td><td>"这次想起了几个" + 错在哪</td><td>结果页走查</td></tr>
+        <tr><td><strong>C6</strong></td><td>记忆与动作分开记，不合成总分</td><td><a href="references.html#ref-9"><sup class="ref">[9]</sup></a><a href="references.html#ref-24"><sup class="ref">[24]</sup></a></td><td>双维字段，各自独立写入</td><td>数据结构核对</td></tr>
+        <tr><td><strong>C7</strong></td><td>置信度不足不判、不进自适应</td><td><a href="references.html#ref-25"><sup class="ref">[25]</sup></a></td><td>连续 35% 帧读不到即记"没看清全身"</td><td>降级测试</td></tr>
+        <tr><td><strong>C8</strong></td><td>自适应一次只改一个变量</td><td><a href="references.html#ref-28"><sup class="ref">[28]</sup></a></td><td>改链长或改间隔，不同时调</td><td>决策表核对</td></tr>
+        <tr><td><strong>C9</strong></td><td>安全标记优先于一切上调</td><td><a href="references.html#ref-27"><sup class="ref">[27]</sup></a><a href="references.html#ref-28"><sup class="ref">[28]</sup></a></td><td>出现不适/抓扶即停，不进档</td><td>状态机旁路</td></tr>
+        <tr><td><strong>C10</strong></td><td>动作做不出来只换动作，不降记忆难度</td><td>—</td><td>换同族动作，链长不变</td><td>决策表核对</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:34%">不采用的做法</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>自由文本输入、账号注册前置</td><td>老人输入成本高，与 C1 冲突</td></tr>
+        <tr><td>分数、等级、排名、倒计时</td><td>把记忆训练变成考核，与 C2/C5 冲突</td></tr>
+        <tr><td>逐位比对判序列</td><td>多做一个动作即整体位移，会把全串判错</td></tr>
+        <tr><td>DTW 轨迹相似度作为主判定</td><td>坐姿、衣着、机位都会拉低相似度，误伤"记得但不利索"<a href="references.html#ref-24"><sup class="ref">[24]</sup></a></td></tr>
+        <tr><td>由大模型自由生成动作</td><td>安全不可控；生成必须过规则校验器</td></tr>
+        <tr><td>用动作分充当记忆分</td><td>两件事混成一个数，无法判记忆<a href="references.html#ref-9"><sup class="ref">[9]</sup></a></td></tr>
+        <tr><td>居家无监督的高风险动作（快走、上下台阶、单腿站立、弯腰拾物）</td><td>安全性未验证<a href="references.html#ref-15"><sup class="ref">[15]</sup></a>，超出研究边界</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="res-persona">4.4 用户画像与典型失败点</h3>
+  <div class="grid g2">
+    <div class="card"><h4>画像：独居居家、无治疗师在场</h4><p>身体活动能力基本保留，但记忆新信息困难；容易把"记不住"理解为能力退化，主动缩小活动范围。系统必须在无人陪同的条件下也走得通：入口不用记账号、一次只给一句指令、失败有台阶、结果看得懂。</p></div>
+    <div class="card card-accent"><h4>典型失败路径与设计目标</h4><p>登录 / 菜单卡住 → 看不懂多步指令 → 失败无台阶 → 不再打开。<strong>让老人在具体小事上反复做成，逐步积累成功经验</strong>，而不是增加题量。</p></div>
+  </div>
+    <h3 id="res-gallery">4.5 调研原始截图档案</h3>
+    <p>按「医学 / 康复实践」「交互设计 / 已有产品」「产品实操与官网」三组整理，每张图均标注对应的产品、文献或来源网址。</p>
+    <div class="comp-group"><h4>一、医学 / 康复实践<span class="comp-sub">文献与试验流程截图</span></h4>
+      <p class="comp-source"><strong>认知增强太极</strong> · Li 等，<em>Annals of Internal Medicine</em>, 2023 · DOI：<a href="https://doi.org/10.7326/M23-1603" target="_blank" rel="noopener">10.7326/M23-1603</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c01.png" alt="认知增强太极 截图 01" loading="lazy"><figcaption>01</figcaption></figure></div>
+      <p class="comp-source"><strong>USMART 平板间隔提取</strong> · Han 等，<em>Alzheimer's Research &amp; Therapy</em>, 2017 · DOI：<a href="https://doi.org/10.1186/s13195-017-0264-8" target="_blank" rel="noopener">10.1186/s13195-017-0264-8</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c02.png" alt="USMART 平板间隔提取 截图 02" loading="lazy"><figcaption>02</figcaption></figure></div>
+      <p class="comp-source"><strong>动作观察疗法 AOT</strong> · Martín-Blázquez 等，<em>Frontiers in Public Health</em>, 2025 · DOI：<a href="https://doi.org/10.3389/fpubh.2025.1518092" target="_blank" rel="noopener">10.3389/fpubh.2025.1518092</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c03.png" alt="动作观察疗法 AOT 截图 03" loading="lazy"><figcaption>03</figcaption></figure><figure class="figure"><img src="../assets/competitors/c04.png" alt="动作观察疗法 AOT 截图 04" loading="lazy"><figcaption>04</figcaption></figure></div>
+      <p class="comp-source"><strong>认知训练类综述</strong> · 认知训练与数字干预相关综述及试验流程截图</p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c05.png" alt="认知训练类综述 截图 05" loading="lazy"><figcaption>05</figcaption></figure><figure class="figure"><img src="../assets/competitors/c06.png" alt="认知训练类综述 截图 06" loading="lazy"><figcaption>06</figcaption></figure><figure class="figure"><img src="../assets/competitors/c07.png" alt="认知训练类综述 截图 07" loading="lazy"><figcaption>07</figcaption></figure><figure class="figure"><img src="../assets/competitors/c08.png" alt="认知训练类综述 截图 08" loading="lazy"><figcaption>08</figcaption></figure></div>
+    </div>
+    <div class="comp-group"><h4>二、交互设计 / 已有产品<span class="comp-sub">论文系统图与界面截图</span></h4>
+      <p class="comp-source"><strong>Kinect + DTW 动作质量评分</strong> · Yu &amp; Xiong，<em>Sensors</em>, 2019 · DOI：<a href="https://doi.org/10.3390/s19132882" target="_blank" rel="noopener">10.3390/s19132882</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c09.png" alt="Kinect + DTW 动作质量评分 截图 09" loading="lazy"><figcaption>09</figcaption></figure><figure class="figure"><img src="../assets/competitors/c10.png" alt="Kinect + DTW 动作质量评分 截图 10" loading="lazy"><figcaption>10</figcaption></figure></div>
+      <p class="comp-source"><strong>A-go!</strong> · Lau &amp; Agius，<em>Multimedia Tools and Applications</em>, 2021 · <a href="https://rd.springer.com/article/10.1007/s11042-021-11042-4" target="_blank" rel="noopener">https://rd.springer.com/article/10.1007/s11042-021-11042-4</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c11.png" alt="A-go! 截图 11" loading="lazy"><figcaption>11</figcaption></figure><figure class="figure"><img src="../assets/competitors/c12.png" alt="A-go! 截图 12" loading="lazy"><figcaption>12</figcaption></figure><figure class="figure"><img src="../assets/competitors/c13.png" alt="A-go! 截图 13" loading="lazy"><figcaption>13</figcaption></figure><figure class="figure"><img src="../assets/competitors/c14.png" alt="A-go! 截图 14" loading="lazy"><figcaption>14</figcaption></figure><figure class="figure"><img src="../assets/competitors/c15.png" alt="A-go! 截图 15" loading="lazy"><figcaption>15</figcaption></figure><figure class="figure"><img src="../assets/competitors/c16.png" alt="A-go! 截图 16" loading="lazy"><figcaption>16</figcaption></figure><figure class="figure"><img src="../assets/competitors/c17.png" alt="A-go! 截图 17" loading="lazy"><figcaption>17</figcaption></figure><figure class="figure"><img src="../assets/competitors/c18.png" alt="A-go! 截图 18" loading="lazy"><figcaption>18</figcaption></figure><figure class="figure"><img src="../assets/competitors/c19.png" alt="A-go! 截图 19" loading="lazy"><figcaption>19</figcaption></figure><figure class="figure"><img src="../assets/competitors/c20.png" alt="A-go! 截图 20" loading="lazy"><figcaption>20</figcaption></figure><figure class="figure"><img src="../assets/competitors/c21.png" alt="A-go! 截图 21" loading="lazy"><figcaption>21</figcaption></figure><figure class="figure"><img src="../assets/competitors/c22.png" alt="A-go! 截图 22" loading="lazy"><figcaption>22</figcaption></figure><figure class="figure"><img src="../assets/competitors/c23.png" alt="A-go! 截图 23" loading="lazy"><figcaption>23</figcaption></figure><figure class="figure"><img src="../assets/competitors/c24.png" alt="A-go! 截图 24" loading="lazy"><figcaption>24</figcaption></figure></div>
+    </div>
+    <div class="comp-group"><h4>三、产品实操与官网<span class="comp-sub">按产品与来源网址归档</span></h4>
+      <p class="comp-source"><strong>Dividat Senso</strong> · 产品操作 / 训练界面与官网截图 · <a href="https://dividat.com/" target="_blank" rel="noopener">https://dividat.com/</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c25.webp" alt="Dividat Senso 截图 25" loading="lazy"><figcaption>25</figcaption></figure><figure class="figure"><img src="../assets/competitors/c26.webp" alt="Dividat Senso 截图 26" loading="lazy"><figcaption>26</figcaption></figure><figure class="figure"><img src="../assets/competitors/c41.png" alt="Dividat Senso 截图 41" loading="lazy"><figcaption>41</figcaption></figure><figure class="figure"><img src="../assets/competitors/c42.png" alt="Dividat Senso 截图 42" loading="lazy" data-no-zoom><figcaption>42</figcaption></figure></div>
+      <p class="comp-source"><strong>SilverFit 3D</strong> · 老人使用大屏 / 3D 互动与官网截图 · <a href="https://www.silverfit.com/" target="_blank" rel="noopener">https://www.silverfit.com/</a> · 中文产品讲解：<a href="http://yb.woa.com/9kuwUCrCEwb" target="_blank" rel="noopener">视频</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c27.jpg" alt="SilverFit 3D 截图 27" loading="lazy"><figcaption>27</figcaption></figure><figure class="figure"><img src="../assets/competitors/c28.png" alt="SilverFit 3D 截图 28" loading="lazy"><figcaption>28</figcaption></figure><figure class="figure"><img src="../assets/competitors/c43.png" alt="SilverFit 3D 截图 43" loading="lazy"><figcaption>43</figcaption></figure><figure class="figure"><img src="../assets/competitors/c44.png" alt="SilverFit 3D 截图 44" loading="lazy"><figcaption>44</figcaption></figure><figure class="figure"><img src="../assets/competitors/c45.png" alt="SilverFit 3D 截图 45" loading="lazy"><figcaption>45</figcaption></figure><figure class="figure"><img src="../assets/competitors/c46.png" alt="SilverFit 3D 截图 46" loading="lazy"><figcaption>46</figcaption></figure><figure class="figure"><img src="../assets/competitors/c47.png" alt="SilverFit 3D 截图 47" loading="lazy"><figcaption>47</figcaption></figure><figure class="figure"><img src="../assets/competitors/c48.png" alt="SilverFit 3D 截图 48" loading="lazy"><figcaption>48</figcaption></figure><figure class="figure"><img src="../assets/competitors/c49.png" alt="SilverFit 3D 截图 49" loading="lazy"><figcaption>49</figcaption></figure><figure class="figure"><img src="../assets/competitors/c50.png" alt="SilverFit 3D 截图 50" loading="lazy"><figcaption>50</figcaption></figure><figure class="figure"><img src="../assets/competitors/c51.png" alt="SilverFit 3D 截图 51" loading="lazy"><figcaption>51</figcaption></figure><figure class="figure"><img src="../assets/competitors/c52.png" alt="SilverFit 3D 截图 52" loading="lazy"><figcaption>52</figcaption></figure><figure class="figure"><img src="../assets/competitors/c53.png" alt="SilverFit 3D 截图 53" loading="lazy"><figcaption>53</figcaption></figure><figure class="figure"><img src="../assets/competitors/c54.png" alt="SilverFit 3D 截图 54" loading="lazy"><figcaption>54</figcaption></figure><figure class="figure"><img src="../assets/competitors/c55.png" alt="SilverFit 3D 截图 55" loading="lazy"><figcaption>55</figcaption></figure><figure class="figure"><img src="../assets/competitors/c56.png" alt="SilverFit 3D 截图 56" loading="lazy"><figcaption>56</figcaption></figure></div>
+      <p class="comp-source"><strong>Memore Kinect 演示</strong> · 演示视频与截图 · <a href="https://vimeo.com/135560970" target="_blank" rel="noopener">https://vimeo.com/135560970</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c29.png" alt="Memore Kinect 演示 截图 29" loading="lazy"><figcaption>29</figcaption></figure><figure class="figure"><img src="../assets/competitors/c30.png" alt="Memore Kinect 演示 截图 30" loading="lazy"><figcaption>30</figcaption></figure><figure class="figure"><img src="../assets/competitors/c31.png" alt="Memore Kinect 演示 截图 31" loading="lazy"><figcaption>31</figcaption></figure><figure class="figure"><img src="../assets/competitors/c32.png" alt="Memore Kinect 演示 截图 32" loading="lazy"><figcaption>32</figcaption></figure><figure class="figure"><img src="../assets/competitors/c33.png" alt="Memore Kinect 演示 截图 33" loading="lazy"><figcaption>33</figcaption></figure><figure class="figure"><img src="../assets/competitors/c34.png" alt="Memore Kinect 演示 截图 34" loading="lazy"><figcaption>34</figcaption></figure><figure class="figure"><img src="../assets/competitors/c35.png" alt="Memore Kinect 演示 截图 35" loading="lazy"><figcaption>35</figcaption></figure></div>
+      <p class="comp-source"><strong>FitMi 演示</strong> · 演示视频与截图 · <a href="https://youtu.be/Vdj1HJD5TZw" target="_blank" rel="noopener">https://youtu.be/Vdj1HJD5TZw</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c36.png" alt="FitMi 演示 截图 36" loading="lazy"><figcaption>36</figcaption></figure><figure class="figure"><img src="../assets/competitors/c37.png" alt="FitMi 演示 截图 37" loading="lazy"><figcaption>37</figcaption></figure><figure class="figure"><img src="../assets/competitors/c38.png" alt="FitMi 演示 截图 38" loading="lazy"><figcaption>38</figcaption></figure><figure class="figure"><img src="../assets/competitors/c39.png" alt="FitMi 演示 截图 39" loading="lazy"><figcaption>39</figcaption></figure><figure class="figure"><img src="../assets/competitors/c40.png" alt="FitMi 演示 截图 40" loading="lazy"><figcaption>40</figcaption></figure></div>
+      <p class="comp-source"><strong>BrainHQ</strong> · 官网截图 · <a href="https://www.brainhq.com/" target="_blank" rel="noopener">https://www.brainhq.com/</a></p>
+      <div class="comp-grid"><figure class="figure"><img src="../assets/competitors/c57.png" alt="BrainHQ 截图 57" loading="lazy"><figcaption>57</figcaption></figure><figure class="figure"><img src="../assets/competitors/c58.png" alt="BrainHQ 截图 58" loading="lazy"><figcaption>58</figcaption></figure><figure class="figure"><img src="../assets/competitors/c59.png" alt="BrainHQ 截图 59" loading="lazy"><figcaption>59</figcaption></figure></div>
+      <p class="comp-source"><strong>养老院口令式动作序列实拍</strong> · 实拍视频（无截图） · <a href="http://yb.woa.com/IwqNQFMgdlM" target="_blank" rel="noopener">http://yb.woa.com/IwqNQFMgdlM</a></p>
+    </div>
+    <div class="doc-nav"><a href="03-direction.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：03 方向探索与文献</a><a href="05-framework.html">下一步：05 方案总体框架与规则 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

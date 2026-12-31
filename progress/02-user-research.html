@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 02 · 用户调研 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html" class="on">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#ur-who">2.1 人群界定与调研来源</a><a href="#ur-cog">2.2 认知层面：哪些能力出了问题</a><a href="#ur-mem">2.3 记忆层面：编码、延迟提取与顺序</a><a href="#ur-motor">2.4 动作能力：够不够支撑练习</a><a href="#ur-ready">2.5 认知程度：够不够完成这套练习</a><a href="#ur-care">2.6 使用注意点与生活场景</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 02 / 10 · 10/23 – 11/05</div>
+      <h1>aMCI 用户调研：能力边界与练习可行性</h1>
+      <p class="doc-lead">仅用「人群特点」一个标签不足以支撑设计。本节从认知、记忆、动作能力、认知程度四个层面逐项分析，回答一个具体问题：老人能否完成这套练习，困难集中在哪些环节。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>aMCI 老人新信息编码与延迟提取变难，学习新界面的成本抬高，而程序性学习与动作技能相对保留。因此先确认「动作能力够不够做、认知程度够不够懂」，再把训练落在动作通道上，以低门槛、可重复、不催促的方式让老人稳定完成。</mark></div>
+
+    <h3 id="ur-who">2.1 人群界定与调研来源</h3>
+    <p>面向社区与家庭中处于遗忘型轻度认知损害（aMCI）阶段的老年人。aMCI 以情景记忆受损为核心、日常生活能力基本保留，尚未达到痴呆标准，处于正常老化与痴呆之间，是最早出现症状、也最可能有效干预的窗口期<a href="references.html#ref-1"><sup class="ref">[1]</sup></a><a href="references.html#ref-2"><sup class="ref">[2]</sup></a>。系统不承担筛查与诊断，只处理可被观测的行为记录——「这次练习里，老人独立做对了几个动作、顺序是否正确」。</p>
+    <p>本节依据开题报告「核心概念界定」、答辩 PPT 第 4 页人群对照，以及前期针对 aMCI 老人日常困难的问题清单、调研汇总与补充文献调研整理。</p>
+
+    <h3 id="ur-cog">2.2 认知层面：哪些能力出了问题</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:20%">认知维度</th><th style="width:40%">典型表现</th><th>对练习设计的影响</th></tr></thead>
+        <tbody>
+          <tr><td><strong>注意与执行功能</strong></td><td>持续注意与任务切换变慢，多步指令容易漏做或做串；同时处理「看屏幕 + 听指令 + 做动作」的负荷偏高</td><td>一次只给一个指令、一处高亮；编码期看—跟做—命名分段，不并行叠加认知任务</td></tr>
+          <tr><td><strong>语言与语义提取</strong></td><td>动词产出减少、语义错误与泛指词更多；听不懂解剖术语与抽象描述</td><td>动作名与语音指令用生活化动宾短语（「抬手够」「擦桌子」），不叫爷爷奶奶、不用专业词</td></tr>
+          <tr><td><strong>界面与操作学习</strong></td><td>层级菜单、账号登录、文字输入逐项叠加学习成本，反复受挫后不再打开</td><td>不设前置注册与自由文本输入；首页一个大按钮，语音助手对话+大字选项</td></tr>
+          <tr><td><strong>当日波动</strong></td><td>睡眠、前一日活动、疲劳与情绪会带来认知表现的日内与日间波动</td><td>训练前先问今日状态，疲态与困倦日降档，不按固定强度硬推</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ur-mem">2.3 记忆层面：编码、延迟提取与顺序</h3>
+    <figure class="full-figure"><img src="../assets/ppt/slide-04-population.png" alt="aMCI 人群特点：受损与保留对照" data-no-zoom></figure>
+    <div class="note"><strong>据此确定记忆任务：</strong>把记忆材料从词表、图片换成「自己身体做过的动作序列」，以「隔一段时间撤掉示范、自己重做」为核心环节；顺序单独记录，采用相邻对正确率而非逐位比对来评价。</div>
+
+    <h3 id="ur-motor">2.4 动作能力：够不够支撑练习</h3>
+    <p>身体活动能力基本保留，但平衡、下肢力量与跌倒风险个体差异大。能否支撑练习，需按动作逐条核对安全门槛，不能笼统假设「老人都能做」：</p>
+    <div class="grid g3">
+      <div class="card"><h4>姿势与支撑</h4><p>默认坐姿、站姿须有椅背或扶手支撑；先做安全红旗筛查（跌倒史、关节置换、严重平衡障碍等），不确定的动作不进库。</p></div>
+      <div class="card"><h4>幅度与执行基线</h4><p>同一动作第一次「跟着示范做」的相似度作为执行基线 B；若 B 低于 0.6，本轮只记录、不除比值，避免把身体受限误判成记忆差。</p></div>
+      <div class="card card-accent"><h4>明确排除的高风险动作</h4><p>居家无监督下不采用快走、上下台阶、单腿站立、弯腰拾物等动作；动作库按部位与安全等级准入（详见 <a href="07-actionlib.html">07 动作库</a>）。</p></div>
+    </div>
+
+    <h3 id="ur-ready">2.5 认知程度：够不够完成这套练习</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">判断维度</th><th style="width:38%">可完成的前提</th><th>不满足时怎么办</th></tr></thead>
+        <tbody>
+          <tr><td><strong>听得懂一句指令</strong></td><td>能理解「看着做」「现在轮到你了」这类生活化短句</td><td>语音放慢、改成固定话术+大字提示，一次只说一件事</td></tr>
+          <tr><td><strong>跟得上示范</strong></td><td>能完成看一遍、跟做一遍的三段编码</td><td>降档为坐姿动作、缩短序列长度，不进入延迟提取</td></tr>
+          <tr><td><strong>撑得起 7 分钟会话</strong></td><td>不疲劳、不烦躁，愿意再来一次</td><td>询问当日状态后减量或结束，不硬推</td></tr>
+          <tr><td><strong>经得起「没做出来」</strong></td><td>失败时有台阶，不把记不住理解成能力退化</td><td>分级提示（口语要点 → 起始姿势 → 慢速示范），话术只说「我们再学一次」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这也是「不设账号、不打分、不倒计时」的依据：aMCI 老人足以完成「看—跟做—隔一会儿重做」这条主线，但难以再承受额外的界面学习与评价压力。复杂度留在判定与排期，给老人的操作尽量简单。</p>
+
+    <h3 id="ur-care">2.6 使用注意点与生活场景</h3>
+    <div class="grid g2">
+      <div class="card card-accent"><h4>不能造成的挫败</h4><ul><li>不催促、不倒计时，给足思考与跟做时间</li><li>不公开打分、不排名、不用「错了」措辞</li><li>识别不清时明确说「没看清」，不判、不编分数</li><li>一次只说一件事，不叠加两条以上指令</li></ul></div>
+      <div class="card"><h4>生活与照护场景</h4><p>居家客厅或社区活动室，正面单机位、无外部道具；动作名称与示例取自用餐、厨房、家务、起居、洗漱等熟悉场景。上午精神通常优于下午，久坐、睡眠不足或应激日更波动。平衡差或跌倒高风险者需陪同；家人与治疗师的判断用于确认「能否扶椅站立」，而不是把量表分数当安全承诺。</p></div>
+    </div>
+    <div class="note"><strong>关于「游戏性」的边界：</strong>调研中老人对「被测试、被评判」普遍抵触，因此 Studio 阶段刻意不放积分、闯关与排名；毕设阶段若加入激励，也只做不增加操作负担的轻度形式，服务于稳定坚持训练，而不是制造竞争。</div>
+    <div class="doc-nav"><a href="01-background.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：01 背景调研</a><a href="03-direction.html">下一步：03 方向探索与文献 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

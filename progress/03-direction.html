@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 03 · 方向探索与五条文献线索 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html" class="on">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#res-schemes">3.1 现有训练方案对照</a><a href="#res-tech">3.2 动作检测技术初调</a><a href="#res-lit">3.3 五条文献线索与证据表</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 03 / 10 · 10/25 – 11/11</div>
+      <h1>方向探索与文献：从「知道人群」到「选定动作作为记忆材料」</h1>
+      <p class="doc-lead">明确 aMCI 老人「哪里受损、哪里保留」之后，继续调研认知训练、记忆训练与现有干预方案，并初步核查动作检测的技术可行性，据此确定「用动作序列作为记忆材料 + 间隔延迟重做」的方向。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>采用「间隔提取＋动作编码」替代词表训练，不宣称迁移到日常功能，只报告系统内可核查的指标<a href="references.html#ref-12"><sup class="ref">[12]</sup></a><a href="references.html#ref-6"><sup class="ref">[6]</sup></a><a href="references.html#ref-13"><sup class="ref">[13]</sup></a><a href="references.html#ref-10"><sup class="ref">[10]</sup></a>。</mark></div>
+    <h3 id="res-schemes">3.1 现有训练方案对照：为什么动作仍是空位</h3>
+    <p>明确人群边界后，接下来看「已经有人在用什么方案训练」，按三类对照（PPT 第 3 页）：</p>
+    <div class="grid g3">
+      <div class="card"><h4>认知训练</h4><p>词语、人名、图形、数字分域反复练习，间隔延长、失败回退，数字干预总体中等效应 SMD=0.52。局限是看与点调用受损最重的编码与延迟提取，近迁移小（g=0.14），动作未被用作记忆材料。</p></div>
+      <div class="card"><h4>运动干预</h4><p>有氧、抗阻、太极、八段锦改善体能与注意，认知增强太极效果维持 48 周。局限是动作是锻炼载体而不是要记住的目标材料，缺延迟重做，结果由现场评估不便回看。</p></div>
+      <div class="card card-accent"><h4>认知—身体联合干预</h4><p>双任务体感游戏或先后组合，国内研究报告体感游戏对 MoCA 有中等改善。局限是动作多为反应触发载体，记忆材料仍是图文与指令，缺动作序列的保持与延迟提取。</p></div>
+    </div>
+    <div class="callout"><span class="cl-k">阶段小结</span><mark>现有方案的记忆材料多为词语、图形与数字，动作序列作为提取材料仍有较大空间。结合 aMCI 程序性学习保留、情景记忆受损的证据，确定「用日常动作序列作记忆材料 + 间隔撤掉示范重做 + 摄像头符号判定」的方向。</mark></div>
+    <figure class="full-figure"><img src="../assets/ppt/slide-03-existing-solutions.png" alt="现有训练方案对照（PPT 第 3 页）" data-no-zoom></figure>
+
+    <h3 id="res-tech">3.2 动作检测技术初调：前期可行性摸底</h3>
+    <p>前期同步调研了「不碰老人身体、不加硬件」的动作检测路线：单目摄像头 + 姿态关键点（MediaPipe Pose）、深度摄像头（Kinect / SilverFit）、手部追踪（Leap Motion）以及基于 DTW 的动作相似度比对。结论是家用笔记本上的浏览器本地推理已能稳定拿到 33 个关键点，足以支撑「做出来没有」与「做了哪几个」的判定；深度摄像头与手部设备带来额外硬件与佩戴负担，不适合居家无监督场景。</p>
+    <div class="grid g2">
+      <div class="card"><h4>当时要回答的问题</h4><ul><li>普通家用摄像头 + 笔记本能不能跑到可用帧率？</li><li>不训练模型、靠关键点与几何规则能否区分日常动作？</li><li>视频是否可以只在本地处理、不上传？</li></ul></div>
+      <div class="card card-accent"><h4>对方案方向的约束</h4><ul><li>动作必须是全身大幅度、正面机位可辨识的日常动作</li><li>判定要能解释「哪一步没做出来」，不能只给一个黑箱分</li><li>不做动作标准度评分，避免把身体能力差异误读成记忆差</li></ul></div>
+    </div>
+
+  <h3 id="res-lit">3.3 五条文献线索与证据表</h3>
+  <p>以"aMCI／MCI 与动作学习、间隔提取、数字干预、体感交互、适老化"为线索检索中英文数据库，按证据等级筛选，提取效应量、样本特征、失败原因与适用条件，形成文献综述与证据表。</p>
+
+  <h4 style="color:var(--orange-ink);margin:22px 0 12px">线索一 · 间隔提取</h4>
+  <div class="evidence"><h5>排期档位宜绑定来访节奏，不必追求理论最优曲线</h5><p>Cepeda 等通过 1,350 余人的实验刻画了最优间隔随目标保持时距延长的「时间脊线」，经验比例约为保持时距的 10%–20%（一周保持约 20%–40%，一年约 5%–10%）<a href="references.html#ref-80"><sup class="ref">[80]</sup></a>。但 Karpicke 等在控制总间隔后发现，扩张、等间隔、收缩三种排布对长期保持没有稳定差异，起作用的主要是绝对总跨度（长间隔相较无间隔集中重复提升约 200%）<a href="references.html#ref-81"><sup class="ref">[81]</sup></a>；老人与早期阿尔茨海默病直接证据同样未显示扩张优于等间隔<a href="references.html#ref-82"><sup class="ref">[82]</sup></a><a href="references.html#ref-83"><sup class="ref">[83]</sup></a>。因此具体档位不能照搬理论曲线，需结合到访节奏与个体差异<a href="references.html#ref-5"><sup class="ref">[5]</sup></a>。</p><p class="take"><b>对应取值：</b>按真实到访频率设三档——一周档 D+1、D+7；两周档 D+1、D+3、D+7、D+14（默认）；一月档 D+1、D+7、D+14、D+30。按 10%–20% 严格折算所需复习次数更多，此处压缩档位以兼顾依从性，并非理论最优。</p></div>
+  <div class="evidence"><h5>USMART：成功拉长、失败回退的数字化逻辑<a href="references.html#ref-12"><sup class="ref">[12]</sup></a></h5><p>Han 等把间隔提取改造成平板自助应用，间隔从 0.75 分钟按倍增方式延长至 12 分钟，MCI 患者言语回忆表现优于常规照护（效应量 0.49）。纳入 50 名 MCI 患者，两组各 25 名，干预 4 周、每周 2 次，2 周洗脱后交叉；回忆成功则拉长间隔，失败则回退一步。</p><p class="take"><b>可取之处与边界：</b>规则稳定、单次短、可自助完成；但间隔以分钟计、集中在一节之内，未跨越天与周。</p></div>
+  <div class="evidence"><h5>算法化排布提升延迟回忆<a href="references.html#ref-14"><sup class="ref">[14]</sup></a></h5><p>Smith 等引入算法化排布，每日 15 题、连续四周，参与者延迟回忆普遍提升。</p><p class="take"><b>对应取值：</b>保留算法化排期与失败回退，替换记忆材料与交互入口。</p></div>
+
+  <h4 style="color:var(--orange-ink);margin:22px 0 12px">线索二 · 数字认知干预</h4>
+  <div class="evidence"><h5>中等总体效应，但近迁移小、远迁移接近零</h5><p>He 等对 21 项 RCT 的 Meta 分析显示，数字干预对 MCI 患者总体认知功能具有中等效应（SMD=0.52），与身体锻炼结合、嵌入真实生活场景、提供即时反馈三类方案优于纯桌面任务<a href="references.html#ref-6"><sup class="ref">[6]</sup></a>。Luo 等纳入 8 项独立试验、722 名参与者，发现计算机化认知训练后近迁移效应较小（g=0.14），远迁移接近零，停训 12 周后进一步衰减<a href="references.html#ref-13"><sup class="ref">[13]</sup></a>。</p><p class="take"><b>边界：</b>Cochrane 综述指出体感游戏相对已知有效的主动干预并无明显优势，居家无监督使用的安全性尚缺证据<a href="references.html#ref-15"><sup class="ref">[15]</sup></a>；国内 11 项试验的 Meta 分析显示体感游戏对 MCI 老人 MoCA 评分有中等改善（MD=3.40）<a href="references.html#ref-16"><sup class="ref">[16]</sup></a>；国内锻炼游戏应用现状综述亦梳理了此类干预在老年轻度认知障碍人群中的使用<a href="references.html#ref-17"><sup class="ref">[17]</sup></a>。</p></div>
+  <p>认知训练、认知刺激与运动干预已写入诊疗共识<a href="references.html#ref-1"><sup class="ref">[1]</sup></a>，社区与养老机构普遍开展团体式干预，服务对象以已确诊 MCI 与早期痴呆患者为主。综合来看，数字干预的收益上限主要取决于方案设计；上述研究的记忆材料几乎都是词语、人名与图文配对（含 NIH Toolbox 图片序列记忆测验等标准化工具）<a href="references.html#ref-18"><sup class="ref">[18]</sup></a>，<strong>动作尚未被用作提取的材料</strong>。</p>
+
+  <h4 style="color:var(--orange-ink);margin:22px 0 12px">线索三 · 动作学习、保持与编码</h4>
+  <div class="evidence"><h5>动作通道仍可用，但长期保持研究近乎空白</h5><p>De Wit 等对 17 项研究的 Meta 分析显示，aMCI 与 AD 痴呆患者在程序性学习上的表现与健康老人差异微小，效应量接近于零<a href="references.html#ref-8"><sup class="ref">[8]</sup></a>；Ruitenberg 等沿 AD 连续谱分组，动作序列学习在各组均会发生，aMCI 组差异体现在初始学习速率<a href="references.html#ref-9"><sup class="ref">[9]</sup></a>。习得之后的保持是另一回事：Tomlin 等检索 6058 条记录、纳入 10 项研究，其中比较动作技能保持的仅 1 项，考察迁移的为 0 项<a href="references.html#ref-19"><sup class="ref">[19]</sup></a>。</p><p class="take"><b>对应取值：</b>用动作当记忆材料，绕开最脆弱的言语情景编码；记忆维与动作维分开记，避免互相混淆。</p></div>
+  <div class="evidence"><h5>编码方式：示范、执行与命名要放在一起</h5><p>Roberts 等元分析确认动作编码效应总体存在（g=1.23）<a href="references.html#ref-10"><sup class="ref">[10]</sup></a>；马嘉琳等发现老年人操作效应显著弱于年轻人，原因在于表象加工能力衰退，增强表象加工能够明显改善<a href="references.html#ref-20"><sup class="ref">[20]</sup></a>；Coats 与 Allen 报告老年人在"看示范"条件下表现优于"自己执行"<a href="references.html#ref-21"><sup class="ref">[21]</sup></a>。</p><p class="take"><b>对应取值：</b>只让老人自己动手不易建立稳固编码，编码期设"看—跟做—命名"三段，补一条言语通道。</p></div>
+
+  <h4 style="color:var(--orange-ink);margin:22px 0 12px">线索四 · 认知—运动联合干预</h4>
+  <div class="evidence"><h5>认知增强太极：身体活动与认知任务同一时段并行<a href="references.html#ref-22"><sup class="ref">[22]</sup></a></h5><p>Li 等招募并随机分组 320 名社区 MCI 老人，比较认知增强太极、标准太极与拉伸训练，24 周后认知增强太极组 MoCA 评分高出 1.5 至 2.8 分，并维持至 48 周。社区招募 633 名对象，筛查后 320 名随机分入三组、每组约 107 名。</p><p class="take"><b>可取之处与边界：</b>动作名称复述、顺序回忆与正反向切换嵌进练习，不需额外设备；但认知任务以附加挑战形式加在动作之上，没有"隔一段时间不看示范重做"的提取环节，完成情况由评估者现场判定。</p></div>
+  <div class="evidence"><h5>动作观察疗法：组织成本低，但只测"能不能看懂"<a href="references.html#ref-23"><sup class="ref">[23]</sup></a></h5><p>以观看示范为主，可在小组环境实施，研究报告认知、日常生活能力、步态与平衡方面的改善。从社区筛选 44 名潜在对象，36 名进入随机分组：观察治疗师动作 11 名、观察同伴动作 15 名、对照 10 名。</p><p class="take"><b>边界：</b>观看之后缺少亲自执行与延迟重做，尚未涉及"隔一段时间还能不能做出来"。</p></div>
+
+  <h4 style="color:var(--orange-ink);margin:22px 0 12px">线索五 · 动作识别与适老化交互</h4>
+  <div class="evidence"><h5>低维骨骼数据即可达到可用识别精度<a href="references.html#ref-24"><sup class="ref">[24]</sup></a><a href="references.html#ref-25"><sup class="ref">[25]</sup></a></h5><p>Yu 与 Xiong 仅取 8 根骨骼向量与身体朝向、以动态时间规整比对模板，即与专家评分达到 r=0.86，且不需要训练数据；Tunçgenç 等采用 Kinect 结合度量学习与 DTW，自动评估与人工编码一致性为 r=0.69 至 0.87。教练与练习者对应骨骼逐段计算夹角，再以 DTW 比对整段动作。</p><p class="take"><b>对本研究的启示：</b>既有系统多把这套能力用于评价执行质量；若只取动作身份、顺序与侧别，同一识别结果即可用于记忆判定。</p></div>
+  <div class="evidence"><h5>可用性评分常掩盖情感、无障碍与信任</h5><p>Cornide-Reyes 等对 96 项认知健康类严肃游戏用户体验研究的系统映射发现，情感体验、无障碍与信任长期被可用性指标掩盖<a href="references.html#ref-7"><sup class="ref">[7]</sup></a>；Han 等基于 COM-B 模型的综述识别出 18 项参与障碍与 15 项促进因素，强调按居住情境与认知水平分层设计<a href="references.html#ref-26"><sup class="ref">[26]</sup></a>；Chang 等显示体感游戏在老年 MCI 人群中的可接受性优于纸笔与桌面形式<a href="references.html#ref-27"><sup class="ref">[27]</sup></a>。</p><p class="take"><b>对应取值：</b>一次只教一个动作、一屏只给一个目标，不催促、不评分，让老人不必在画面中寻找说明或在多个选项间判断。</p></div>
+
+  <h4>文献证据总表（节选，编号按文中首次出现顺序）</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:12%">线索</th><th style="width:30%">关键证据</th><th style="width:30%">设计与结论</th><th style="width:14%">失败原因 / 边界</th><th>对应取值</th></tr></thead>
+      <tbody>
+        <tr><td>动作学习</td><td>程序性学习在 aMCI 相对保留，情景记忆受损更早<a href="references.html#ref-1"><sup class="ref">[1]</sup></a><a href="references.html#ref-8"><sup class="ref">[8]</sup></a><a href="references.html#ref-9"><sup class="ref">[9]</sup></a></td><td>用动作当记忆材料，绕开最脆弱的言语情景编码</td><td>保留的是程序性成分，不是"记忆总量"</td><td>材料选日常动作，不选词表</td></tr>
+        <tr><td>动作学习</td><td>动作序列学习各组均会发生，aMCI 差异在初始速率；长期保持研究极少<a href="references.html#ref-9"><sup class="ref">[9]</sup></a><a href="references.html#ref-19"><sup class="ref">[19]</sup></a></td><td>顺序错不等于忘了，做不准也不等于忘了</td><td>两维混淆会同时高估与低估</td><td>记忆维与动作维分开记</td></tr>
+        <tr><td>动作学习</td><td>操作编码存在表象衰退，老年人操作效应减弱<a href="references.html#ref-10"><sup class="ref">[10]</sup></a><a href="references.html#ref-20"><sup class="ref">[20]</sup></a></td><td>编码期增加"复述动作名"，补一条言语通道</td><td>只做不复述，编码通道单一</td><td>四段流程第二段单列命名</td></tr>
+        <tr><td>身体执行</td><td>动作编码（操作效应）元分析 g=1.23；看示范亦有助于编码<a href="references.html#ref-10"><sup class="ref">[10]</sup></a><a href="references.html#ref-21"><sup class="ref">[21]</sup></a></td><td>必须亲自做，不能只看示范</td><td>效应集中在编码期，不等于长期保持</td><td>编码期"跟做一遍"为必做段</td></tr>
+        <tr><td>延迟提取</td><td>间隔练习收益取决于保持时距，主动调取带来巩固<a href="references.html#ref-5"><sup class="ref">[5]</sup></a><a href="references.html#ref-12"><sup class="ref">[12]</sup></a></td><td>"重做"是提取，不是再放一遍示范</td><td>提取失败且无提示会伤完成感</td><td>失败走四级提示，不给红叉</td></tr>
+        <tr><td>延迟提取</td><td>算法化扩展间隔提取提升延迟回忆<a href="references.html#ref-12"><sup class="ref">[12]</sup></a><a href="references.html#ref-14"><sup class="ref">[14]</sup></a></td><td>拉长间隔可行，但要按真实到访频率设</td><td>间隔过长导致提取失败率上升</td><td>三档排期，默认两周档</td></tr>
+        <tr><td>间隔逻辑</td><td>USMART 平板扩展间隔提取，n=50 交叉 RCT<a href="references.html#ref-12"><sup class="ref">[12]</sup></a></td><td>成功拉长、失败回退的数字化逻辑成熟</td><td>材料是词表，没有身体动作</td><td>借用回退规则，换材料</td></tr>
+        <tr><td>数字干预</td><td>数字认知干预总体中等效应 SMD=0.52，但近迁移小、异质性大<a href="references.html#ref-6"><sup class="ref">[6]</sup></a><a href="references.html#ref-13"><sup class="ref">[13]</sup></a></td><td>数字形态可行，需固定流程降低异质性</td><td>泛化到日常功能的证据不足</td><td>不宣称迁移，只报系统内指标</td></tr>
+        <tr><td>联合干预</td><td>认知增强太极拳 n=320，24 周干预、48 周随访<a href="references.html#ref-22"><sup class="ref">[22]</sup></a></td><td>"身体+认知"可居家做，含动作名复述与顺序回忆</td><td>认知任务是附加挑战，不是延迟重做</td><td>借用形式，改造提取环节</td></tr>
+        <tr><td>联合干预</td><td>动作观察疗法 36 名随机分组 MCI 研究<a href="references.html#ref-23"><sup class="ref">[23]</sup></a></td><td>低成本示范可改善认知、ADL、步态</td><td>核心是"看"，不是执行后延迟重做</td><td>示范只作编码，提取必须自己做</td></tr>
+        <tr><td>体感交互</td><td>Kinect + DTW 动作质量评分与专家评分 r=0.86<a href="references.html#ref-24"><sup class="ref">[24]</sup></a></td><td>动作完成度可自动量化，且不需训练数据</td><td>只评动作，不评记忆</td><td>动作量化退为内部证据</td></tr>
+        <tr><td>体感交互</td><td>自动姿态估计的临床有效性尚未建立<a href="references.html#ref-24"><sup class="ref">[24]</sup></a><a href="references.html#ref-25"><sup class="ref">[25]</sup></a></td><td>置信度不足必须不判</td><td>遮挡、光照、衣着导致系统性偏差</td><td>置信度门控</td></tr>
+        <tr><td>自适应</td><td>自适应 VR 高难度层优于固定进阶，但样本小、周期短<a href="references.html#ref-28"><sup class="ref">[28]</sup></a></td><td>自适应方向可取，证据强度有限</td><td>健康老人、短周期</td><td>一次只改一个变量，设上下限</td></tr>
+        <tr><td>适老化</td><td>适老交互强调少输入、大目标、无惩罚反馈<a href="references.html#ref-7"><sup class="ref">[7]</sup></a><a href="references.html#ref-26"><sup class="ref">[26]</sup></a><a href="references.html#ref-27"><sup class="ref">[27]</sup></a></td><td>入口不用文字输入，反馈不用分数</td><td>通用适老原则未覆盖认知障碍</td><td>对话式进入 + 绝对量反馈</td></tr>
+      </tbody>
+    </table>
+  </div>
+    <div class="doc-nav"><a href="02-user-research.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：02 用户调研</a><a href="04-competitors.html">下一步：04 竞品与约束 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

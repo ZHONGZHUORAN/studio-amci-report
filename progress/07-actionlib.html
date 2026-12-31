@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 07 · 动作库调研与库结构 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css?v=20261229b">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html" class="on">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#al-why">7.1 为什么是这些动作</a><a href="#al-ev">7.2 证据总账 E01–E14</a><a href="#al-gates">7.3 准入四道门</a><a href="#al-exclude">7.4 排除清单与逐条依据</a><a href="#al-rules">7.5 六条硬规则</a><a href="#al-struct">7.6 库结构：标签、难度与字段</a><a href="#seq-rules">7.7 动作选择与序列生成规则</a><a href="#al-table">7.8 动作库总表与示范</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 07 / 10 · 12 月</div>
+      <h1>动作库调研与库结构</h1>
+      <p class="doc-lead">E01–E14 证据总账、准入四道门、排除清单与六条硬规则，以及库结构、难度 1–5 级、序列生成规则与 59 个动作总表（含 3D 示范）。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>动作准入依次经过安全红线、aMCI 可完成、关键点可识别、可形成记忆材料四道筛检；库结构按部位与难度组织，再由序列规则决定「今天选哪些、一次学几个、封顶几步」。</mark></div>
+<h3 id="al-why">7.1 为什么是这些动作</h3>
+  <p>运动干预对 MCI 有效已有充分证据：多组分运动、有氧、抗阻与身心运动都能改善认知与躯体功能<a href="references.html#ref-30"><sup class="ref">[30]</sup></a><a href="references.html#ref-31"><sup class="ref">[31]</sup></a><a href="references.html#ref-32"><sup class="ref">[32]</sup></a><a href="references.html#ref-1"><sup class="ref">[1]</sup></a><a href="references.html#ref-33"><sup class="ref">[33]</sup></a>；但 2025 年网状 Meta 提示，运动对步速等功能表现改善较明确，对 Berg 平衡等姿势控制指标尚无显著效果<a href="references.html#ref-34"><sup class="ref">[34]</sup></a>，说明不能拿运动处方代替记忆训练。T/CNAS 60—2026 则把「动作顺序记忆」明确列为可融入运动的安全认知参与内容<a href="references.html#ref-35"><sup class="ref">[35]</sup></a>。</p>
+  <div class="evidence"><h5>三条共同决定库取向的证据</h5><p>① 动作执行相对只读、只听有稳定的记忆优势，且在患者群体中同样成立<a href="references.html#ref-10"><sup class="ref">[10]</sup></a><a href="references.html#ref-36"><sup class="ref">[36]</sup></a>，早期 AD 中动作执行较朗读使自由回忆提升约 41%<a href="references.html#ref-37"><sup class="ref">[37]</sup></a>；② MCI 老人在动作命名与动词产出上存在语义提取困难<a href="references.html#ref-38"><sup class="ref">[38]</sup></a>；③ 在日常多步任务中主要表现为动作低效、变慢而非完全遗忘步骤，且与情景记忆显著相关<a href="references.html#ref-39"><sup class="ref">[39]</sup></a><a href="references.html#ref-40"><sup class="ref">[40]</sup></a>。</p><p class="take"><b>取向：</b>选用生活化、可命名、可区分的单步动作作为记忆材料，让身体参与编码，用记忆分衡量保持情况。</p></div>
+
+  
+<figure class="full-figure"><img src="../assets/rules/10-admission-gates.png?v=20261228" alt="动作准入四道门流程图" loading="lazy" data-no-zoom></figure>
+<h3 id="al-ev">7.2 证据总账 E01–E14</h3>
+  <p>下表是动作库全部准入规则的证据来源，E 编号供后文四道门与排除清单逐条回指。E01–E13 均有同行评议文献、国家标准或临床指南支撑；E14 为工程实现约束，明确定位为本系统边界而非文献结论。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">证据号</th><th style="width:18%">主题</th><th style="width:40%">文献怎么说（原结论摘述）</th><th>在本库中作为什么依据</th></tr></thead>
+      <tbody>
+        <tr><td><strong>E01</strong></td><td>安全红线与运动前筛查</td><td>T/CNAS 60—2026 第 6.1 条用 PAR-Q 做运动安全风险评估；急性疾病、明显胸痛胸闷或晕厥、急性损伤或近期跌倒疑骨折/头伤、激越冲动自伤倾向者不应开展运动并转诊；第 8.4 条列出胸痛、近晕厥、严重头晕、步态明显不稳、跌倒等立即停止指征；第 5.5 条要求平衡能力下降或跌倒高风险者提供陪同或监督。中国全科医学 2023 指南强调运动前咨询、个体化处方与热身—正式—拉伸。<a href="references.html#ref-35"><sup class="ref">[35]</sup></a><a href="references.html#ref-30"><sup class="ref">[30]</sup></a><a href="references.html#ref-41"><sup class="ref">[41]</sup></a></td><td>构成第①道门「安全可达」的硬红线，直接生成训练前今日红旗筛查问卷与停止规则。</td></tr>
+        <tr><td><strong>E02</strong></td><td>坐姿与坐站作为低门槛起点</td><td>Vivifrail A 级（SPPB 0–3 分、失能）整套以坐姿动作为主，步行须待肌力改善后开始；B 级加入坐姿椅上伸展手臂与扶桌模拟坐下；WS/T 887—2026 把坐位伸膝、起立坐下列为下肢肌力训练动作；Uchida 等（2023）对老年女性实施坐姿上肢＋认知训练，证实上肢功能与认知可同时改善。<a href="references.html#ref-42"><sup class="ref">[42]</sup></a><a href="references.html#ref-43"><sup class="ref">[43]</sup></a><a href="references.html#ref-44"><sup class="ref">[44]</sup></a><a href="references.html#ref-35"><sup class="ref">[35]</sup></a></td><td>支撑「坐姿为默认体位、站姿须有支撑」的库级策略，并为坐姿上肢/下肢动作提供直接方案出处。</td></tr>
+        <tr><td><strong>E03</strong></td><td>能力分层与支撑递减进阶</td><td>Vivifrail 以 SPPB 0–3 / 4–6 / 7–9 / 10–12 分对应 A（失能）/B（衰弱）/C（衰弱前期）/D（健壮）四级，并叠加跌倒风险＋档；Otago 方案对半蹲、提踵、侧抬腿、勾脚尖均设「扶支撑/无支撑」成对版本，由物理治疗师评估后逐级撤除支撑；2025 年两项 Meta 分析分别显示下肢力量 WMD=0.84、SPPB SMD=0.90、认知 SMD=0.60 的改善。<a href="references.html#ref-42"><sup class="ref">[42]</sup></a><a href="references.html#ref-45"><sup class="ref">[45]</sup></a><a href="references.html#ref-46"><sup class="ref">[46]</sup></a><a href="references.html#ref-47"><sup class="ref">[47]</sup></a><a href="references.html#ref-48"><sup class="ref">[48]</sup></a></td><td>支撑难度 1–5 级的分级骨架，以及「同一动作扶椅版与无扶版记作变体、相差一级」的记法。</td></tr>
+        <tr><td><strong>E04</strong></td><td>体能评估信度与跌倒切点</td><td>Lin 与 Song（2024）在 100 例 MCI 老人中报告 SPPB 总分日内/日间 ICC=0.73/0.76，5 次坐站时间 ICC=0.95/0.91；Lu 等（2025）对 215 名社区老人 3 年随访发现 SPPB 每降低 1 分跌倒风险升高（OR=0.84），切点 7 分；余游川等（2025）在 531 例住院老人中得 SPPB&lt;7.5 分提示跌倒高风险（AUC=0.85）；Chan 等（2024）证实 5 次坐站、Berg、SPPB 均能区分跌倒者与非跌倒者。<a href="references.html#ref-49"><sup class="ref">[49]</sup></a><a href="references.html#ref-50"><sup class="ref">[50]</sup></a><a href="references.html#ref-51"><sup class="ref">[51]</sup></a><a href="references.html#ref-52"><sup class="ref">[52]</sup></a><a href="references.html#ref-53"><sup class="ref">[53]</sup></a><a href="references.html#ref-54"><sup class="ref">[54]</sup></a></td><td>作为难度上限与「能否扶椅站立」资格判定的量化参照；同时提醒不可把量表分数当作诊断或绝对安全承诺。</td></tr>
+        <tr><td><strong>E05</strong></td><td>动作执行带来记忆编码优势</td><td>Roberts 等（2022）汇总 145 项行为、7 项神经影像与 31 项患者研究，动作执行较言语编码平均效应量 g=1.23，且阿尔茨海默病、帕金森病等记忆或运动受损患者同样受益；Noroozian 等（2023）发现执行编码获益能力伴随海马与运动皮层灰质体积；Bouvarel 等（2026，预印本）在早期 AD 中报告动作执行较朗读使自由回忆提升约 41%，并削弱背景音乐干扰。<a href="references.html#ref-10"><sup class="ref">[10]</sup></a><a href="references.html#ref-36"><sup class="ref">[36]</sup></a><a href="references.html#ref-37"><sup class="ref">[37]</sup></a></td><td>这决定了动作库的性质：收录标准是能否作为记忆材料，而非运动强度。</td></tr>
+        <tr><td><strong>E06</strong></td><td>老年人操作效应减弱须靠演示补偿</td><td>马嘉琳等（2026）发现老年人在表象编码下的操作效应显著低于年轻人，加入「操作＋观看」或「表象＋观看」增强表象加工后显著提高；Bouazzaoui 等（2024）发现点光运动学观察对老年人情景记忆增益大于年轻人；2025 年显示示范者与被试年龄匹配时收益更高；Wei 等（2025）在动态动作视频中再次验证优势。<a href="references.html#ref-20"><sup class="ref">[20]</sup></a><a href="references.html#ref-55"><sup class="ref">[55]</sup></a><a href="references.html#ref-56"><sup class="ref">[56]</sup></a><a href="references.html#ref-57"><sup class="ref">[57]</sup></a></td><td>直接支撑「3D 小人示范动画是记忆编码的必要组成」及「先示范后跟做、再记忆轮」的顺序。</td></tr>
+        <tr><td><strong>E07</strong></td><td>MCI 人群的动作观察与具身编码证据</td><td>Martin-Blazquez 等（2025）对 30 名 ≥65 岁 MCI 老人开展 5 周动作观察疗法 RCT，观察治疗师或同伴做动作的两组在认知、ADL、步态与平衡上均显著优于对照组；Tuena 等（2024）在 MCI 中开展具身沉浸式空间导航先导试验，10 次训练后 3 个月随访显示身体线索对空间回忆有增益；Chen 等（2025）Vivifrail Meta 分析显示认知功能 SMD=0.60。<a href="references.html#ref-23"><sup class="ref">[23]</sup></a><a href="references.html#ref-58"><sup class="ref">[58]</sup></a><a href="references.html#ref-48"><sup class="ref">[48]</sup></a></td><td>为 MCI 目标人群使用动作库提供邻近临床证据，说明动作库与多组分运动不冲突但目标不同。</td></tr>
+        <tr><td><strong>E08</strong></td><td>MCI 动词语义困难与生活化命名</td><td>Macoir 等（2024）比较 45 例 MCI 与 45 名对照，MCI 组动作命名总分更低、语义错误与泛指词更多，动作流畅性产出动词更少；McKniff 等（2026）对 111 名老人做早餐/午餐准备的自然动作任务，MCI 组微错误更多、每步耗时更长，且与情景记忆显著相关（r=-0.237 与 r=-0.300）；Rosahl 等（2025，预印本）发现 MCI 口述日常活动脚本的步骤更少，关键步骤数与情景记忆相关 r=0.33。<a href="references.html#ref-38"><sup class="ref">[38]</sup></a><a href="references.html#ref-39"><sup class="ref">[39]</sup></a><a href="references.html#ref-40"><sup class="ref">[40]</sup></a></td><td>支撑「动作名与语音指令必须是生活化动宾短语」「一轮序列可压成一句生活短句」与「记忆分而不是动作打分」。</td></tr>
+        <tr><td><strong>E09</strong></td><td>认知参与由简到繁与双任务安全</td><td>T/CNAS 60—2026 第 7.4 条建议对能理解执行指令者融入计数、方向转换、节律变化、动作顺序记忆，第 8.2 条要求认知参与由简到繁，出现步态明显减慢、动作不协调、注意力明显分散时先减轻或暂停认知任务；中国全科医学 2023 指南给出每周 3–5 天、中等强度 RPE 5–6 的总则；李永婧等（2025）网状 Meta 显示双任务运动对综合认知 SMD=1.8、执行功能 SUCRA 88.6%。<a href="references.html#ref-35"><sup class="ref">[35]</sup></a><a href="references.html#ref-30"><sup class="ref">[30]</sup></a><a href="references.html#ref-59"><sup class="ref">[59]</sup></a><a href="references.html#ref-32"><sup class="ref">[32]</sup></a><a href="references.html#ref-60"><sup class="ref">[60]</sup></a></td><td>认知负荷应加在「序列」与「状态适配」上，而不是堆进单个动作；一旦姿势不稳先撤认知任务。</td></tr>
+        <tr><td><strong>E10</strong></td><td>序列长度与短版流程</td><td>Mychajliw 等（2024）在平板序列反应时任务中主张「临床用序列范式须尽可能短以兼顾认知受损老人的耐力与动机」，采用 4 个序列 block＋1 个随机 block 的 5 block 短版；Tomlin 等（2025）系统综述纳入 10 篇 MCI 动作学习研究，仅 37.5% 显示技能获得显著落后，但唯一一项 24 h 无练习延迟保持研究观察到 MCI 相对下降，且无一篇考察迁移；《轻度认知损害的神经心理评估专家共识（2025 版）》强调解释须考虑练习效应与波动性。<a href="references.html#ref-61"><sup class="ref">[61]</sup></a><a href="references.html#ref-19"><sup class="ref">[19]</sup></a><a href="references.html#ref-54"><sup class="ref">[54]</sup></a></td><td>支撑默认序列长度 3 个（2 起步、4 进阶、封顶 5）、跨天复习比与次日保持测试的设计。</td></tr>
+        <tr><td><strong>E11</strong></td><td>间隔提取须与策略/情景线索联合</td><td>Hampstead 等（2023）单盲 RCT 比较助记策略训练（MST）与间隔提取训练（SRT），训练中正确率均约 95%，但数日至数周后仅 MST 保持优势并出现近迁移；Smith 等（2024）用算法化间隔提取 App 对 20 名 AD 源性 MCI 每日 15 题、4 周，20/20 新事实记忆改善且停用约 1 周无衰减；De la Rosa Gámiz 等（2023）Meta 分析指出 SR 单用与其他方法无显著差异，与另一方法联合时效应量提高。<a href="references.html#ref-62"><sup class="ref">[62]</sup></a><a href="references.html#ref-14"><sup class="ref">[14]</sup></a><a href="references.html#ref-63"><sup class="ref">[63]</sup></a></td><td>支撑「一句生活短句串联整轮」「提示按遗忘情况逐级退阶」「跨天间隔而非天天同一套」的序列与训练规则。</td></tr>
+        <tr><td><strong>E12</strong></td><td>依从性障碍与个体化决策的必要性</td><td>Han 等（2026）基于 COM-B 模型的系统综述指出 MCI/痴呆老人身体活动障碍涵盖身体能力、心理能力、机会（环境与照护者）与动机，应按居住场景、认知水平差异化设计；Li 等（2025）对 128 项 RCT 的网状 Meta 显示身心运动在认知（SMD=0.91）与依从性（OR=1.31）上均居首；Thompson 等（2024）发现高频手机测评依从性上午 90.2%、下午 77.9%，即时反馈可提升表现。<a href="references.html#ref-26"><sup class="ref">[26]</sup></a><a href="references.html#ref-32"><sup class="ref">[32]</sup></a><a href="references.html#ref-64"><sup class="ref">[64]</sup></a></td><td>统一处方必然造成依从性流失；当天状态、历史表现与反馈共同决定「今天做哪几个」。</td></tr>
+        <tr><td><strong>E13</strong></td><td>当日波动与昨日活动/睡眠的历史价值</td><td>Bloomberg 等（2024）对 76 名老人连续 8 天测得：前一天每多 30 min 中高强度活动，次日情景记忆 +0.15 SD、工作记忆 +0.16 SD；睡眠 ≥6 h 与次日多项认知更好相关；Yang 等（2025）对 96 名 AD 风险老人 14 天 EMA 发现个体内久坐时间增加与所有认知域波动性同步升高；Stuart 等（2024）发现应激日自评注意与记忆显著更低；Delobelle 等（2025）指出活动中的疲劳与情绪在事件级动态变化。<a href="references.html#ref-65"><sup class="ref">[65]</sup></a><a href="references.html#ref-66"><sup class="ref">[66]</sup></a><a href="references.html#ref-67"><sup class="ref">[67]</sup></a><a href="references.html#ref-68"><sup class="ref">[68]</sup></a></td><td>支撑「训练前了解今日状况」与「结合过往数据」的具体字段设计，并规定疲态/困倦/应激日降档。</td></tr>
+        <tr><td><strong>E14</strong></td><td>系统可判分与可动画（工程约束，非文献）</td><td>本系统采用正面单机位骨架关键点与 3D 小人示范动作；无外部道具、无手部以下精细关键点、无位移跟踪。</td><td>只有主信号为单一关节角度或相对位移、静止与到位差异足够大、且同轮互不重叠的动作才能稳定判分；导出判据族同轮去重规则。</td></tr>
+      </tbody>
+    </table>
+
+
+  </div>
+
+  <h3 id="al-gates">7.3 准入四道门：每道门从哪条证据推出来</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:14%">门</th><th style="width:18%">要回答的问题</th><th style="width:32%">可操作判定标准</th><th>从证据链推出的逻辑</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 安全可达</strong></td><td>老人做得到、不易摔吗</td><td>坐姿，或站姿有椅背/桌面/扶手；不要求维持平衡与位移；不做卧、跪、跳、跑、快速旋转、憋气用力；训练前过 PAR-Q 红旗</td><td>E01 给出不应运动的红旗与立即停止指征、高风险须陪同监督；E02 证明坐姿与扶支撑坐站是最低门槛起点；E03 证明「扶支撑→无支撑」可作为安全进阶。</td></tr>
+        <tr><td><strong>② 记忆材料适性</strong></td><td>值不值得被记住</td><td>能用一个生活化动宾短语命名（2–5 字）；有生活语义或物件锚点；与同轮其他动作在部位/方向/主信号上可分</td><td>E05 说明执行编码带来记忆优势；E06 指出老年人需「观看＋操作」补偿；E08 指出 MCI 动词语义提取困难，故命名必须生活化而不能是解剖术语。</td></tr>
+        <tr><td><strong>③ aMCI 可完成</strong></td><td>记得住、做得来吗</td><td>单步指令（一个动作只说一件事）；单次 2–6 秒；不依赖道具或精细手部；语音＋示范后可一次跟做；认知负荷加在序列上而不压进单动作</td><td>E09 的 T/CNAS 8.2 要求认知参与由简到繁、姿势不稳时先撤认知任务；E10 表明 MCI 能学动作序列但长度宜短、须再激活；E02 证实坐姿上肢加认知任务可行。</td></tr>
+        <tr><td><strong>④ 系统可判分与可动画</strong></td><td>摄像头与 3D 小人支持吗</td><td>正面机位关键点可见；主信号为 1 个关节角度或相对位移，静止与到位差异足够大；同轮主信号不重叠；骨架可表达、无需道具</td><td>E14 工程约束：当前为单机位正面骨架方案；E06 说明示范动画是编码的必要组成而非装饰。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="al-exclude">7.4 不收入的动作：排除清单与逐条依据</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">排除类型</th><th style="width:30%">例子</th><th>依据与理由</th></tr></thead>
+      <tbody>
+        <tr><td>无支撑平衡类</td><td>单腿站、串联站、闭眼站、踮脚走</td><td>E01：T/CNAS 5.5 要求平衡下降或跌倒高风险者陪同监督；E04：SPPB&lt;7.5 分提示跌倒高风险。无人监护居家场景收益不抵风险，且更像「测试」不是记忆材料。</td></tr>
+        <tr><td>深蹲 / 全蹲 / 跳跃 / 跑步</td><td>深蹲、开合跳、原地跑</td><td>E03：Otago 半蹲仅允许扶支撑小幅屈膝，进阶是撤支撑而非加深幅度；E01：大强度憋气用力增加心脑血管事件风险；正面机位也难判膝髋深度。</td></tr>
+        <tr><td>卧姿 / 跪姿 / 地面动作</td><td>仰卧抬腿、跪姿伸展</td><td>E01：起立困难、家中空间受限、独自做有风险；E02：坐姿即可达成同肌群低门槛激活。</td></tr>
+        <tr><td>行走 / 位移类</td><td>直线走、8 字走、侧向走、上下楼</td><td>E14：走出画面即无法判分；E01：位移伴随跌倒风险；且属于运动处方而非屏幕前记忆训练。</td></tr>
+        <tr><td>负重 / 器械 / 道具类</td><td>哑铃、弹力带、沙袋、毛巾、水瓶、握力球</td><td>E14：摄像头判不出负荷、3D 动画不画道具；E08：MCI 语义提取困难，附带道具会让「一句动作」变复杂。Vivifrail 的举水瓶在本库去道具化为「坐姿举杯」。</td></tr>
+        <tr><td>精细手部 / 手势</td><td>握拳、手指点触、挥手、捏取</td><td>E14：手腕以下关键点精度不足；本系统不单独做手势。</td></tr>
+        <tr><td>多步复合 / 整套</td><td>云手、八段锦整式、舞蹈组合</td><td>E09：认知负荷须由简到繁加在序列，不能压进单动作；E10：序列长度受短版与工作记忆限制。可拆成单动作收入。</td></tr>
+        <tr><td>快速 / 急变向</td><td>快速转头、突然转身、甩头</td><td>E01：眩晕与跌倒风险；仅保留慢速躯干转体。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="al-rules">7.5 由证据链推得的六条硬规则</h3>
+  <ol>
+    <li><strong>动作名与语音指令必须是生活化动宾短语</strong>（「擦桌子」而非「前臂旋前」）。依据 E08：MCI 动作命名和动词产出受损，语义错误和泛指词更多；日常动作脚本的关键步骤数与情景记忆相关。</li>
+    <li><strong>一个动作只说一件事</strong>（单步）。依据 E09：T/CNAS 8.2 要求由简到繁，出现步态明显减慢、动作不协调或注意力分散时先减轻或暂停认知任务。</li>
+    <li><strong>同轮动作在部位、方向和主信号上彼此可分</strong>。依据 E05 与 E14：项目特异性编码越清晰，越不会被误判成另一个动作。</li>
+    <li><strong>站立动作按「扶支撑 → 无支撑」分级，不靠加深蹲幅进阶</strong>。依据 E03：Otago 成对设计、Vivifrail 以 SPPB 分档。</li>
+    <li><strong>示范在前、操作在后、记忆轮最后</strong>。依据 E06：老年人操作编码的表象加工衰退，加入「操作＋观看」后操作效应显著提高；动态动作视频下 enactment 优势依然存在。</li>
+    <li><strong>序列默认 3 个，并以一句生活短句串联</strong>。依据 E10 与 E11：临床序列范式宜短；间隔提取单用的长期保持弱于叠加策略/情景线索。</li>
+  </ol>
+    <h3 id="al-struct">7.6 库结构：标签体系、难度与字段</h3>
+  <figure class="full-figure"><img src="../assets/rules/09-actionlib-structure.png?v=20261228p" alt="动作库结构思维导图" loading="lazy" data-no-zoom></figure>
+  <div class="note"><strong>库容与动作表述口径：</strong>共 <b>59 个</b>单步动作（S15、T11、S32 已删除，编号留空不复用），判据族 <b>31 族</b>、同轮同族最多 1 个；判据内核见 6.2。易混淆动作按主信号区分：<code>heel</code> 族（T06 站姿提踵、T20 不扶提踵）与 <code>heel-sit</code> 族（S25 坐姿提踵）以<strong>双脚共同上抬量</strong>为基本信号，脚掌俯仰只作封顶增幅，不按髋/肩上移判；主信号阈值由 0.045 收紧至 0.075，并要求在抬起位稳定停住 650 ms，侧平举、转身带来的单侧踝漂移与脚尖抖动不再触发提踵；S18 坐姿踩脚是先轻抬脚尖再双脚同时下踩，与 S25 坐姿提踵（抬脚跟、脚尖贴地不动）方向相反；T12 扶椅模拟坐下的语音指令为「扶着椅背，慢慢屈膝像要坐下」（椅子置于体侧）。v0.2.2 修订：在 v0.2.1 支撑与侧别修订基础上，删除 T11「扶椅转体」（与 T17 重复且扶椅左右各转一次不合理）与 S32「坐姿挺直回正」（回正属前屈动作的固有收尾，单独成节点会造成无源回正），相应移除 <code>trunk-upright</code> 判据族；T05、T10、T12 改为体侧单手扶椅，T01、T03、T06、T13、T14 调整为站姿动作并修正 9 处侧别与通过口径。支撑椅一律置于体侧单手扶握，全部动作的执行细则与通过口径逐条同侧核对。</div>
+
+<div class="ladder">
+  <div class="ld-head">难度 1–5 级 · 只衡量「需要多少身体控制」，不是力量负荷</div>
+  <div class="ld-bars">
+    <div class="ld-bar"><span>1</span><i style="width:20%"></i><em>坐姿 · 靠背 · 双侧同步</em></div>
+    <div class="ld-bar"><span>2</span><i style="width:38%"></i><em>幅度加大 / 单侧交替 / 保持</em></div>
+    <div class="ld-bar"><span>3</span><i style="width:56%"></i><em>站姿有支撑 / 扶扶手坐站</em></div>
+    <div class="ld-bar"><span>4</span><i style="width:76%"></i><em>站姿无支撑 / 独立起立</em></div>
+    <div class="ld-bar"><span>5</span><i style="width:96%"></i><em>单侧承重或保持 ≥2 s</em></div>
+  </div>
+</div>
+
+  <p>「部位」与「体位」设为两个正交标签，不合并；体能强度不进入分级，难度只衡量「完成这个动作需要多少身体控制」，与力量负荷、心率无关。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">静态标签（入库时确定，7 个）</th><th style="width:38%">取值</th><th>说明与依据</th></tr></thead>
+      <tbody>
+        <tr><td>部位 part</td><td>上半身 / 下半身 / 全身</td><td>与体位正交，不合并。</td></tr>
+        <tr><td>子部位 segment</td><td>肩与上臂 / 前臂与腕 / 躯干 / 髋与大腿 / 膝与小腿 / 踝与足 / 多关节联动</td><td>用于相邻动作不重复同一关节链，也用于历史表现统计。</td></tr>
+        <tr><td>体位 posture</td><td>坐 / 站 / 坐站</td><td>一轮内体位一致；「坐站」= 起立或坐下，只放序列末尾。</td></tr>
+        <tr><td>体位可迁移 posture_mobility</td><td>可坐可站 / 仅坐 / 仅站</td><td>上半身多为可坐可站；由前两标签派生，供排序时使用。</td></tr>
+        <tr><td>支撑 support</td><td>靠背椅 / 椅背或桌面 / 单手扶椅背 / 扶手 / 无支撑</td><td>直接决定安全资格与难度；依据 E01、E03。</td></tr>
+        <tr><td>难度 difficulty</td><td>1 / 2 / 3 / 4 / 5</td><td>定义见下方难度表。</td></tr>
+        <tr><td>判据族 family</td><td>共 31 族</td><td>同轮同族最多 1 个，防误判与记忆混淆。</td></tr>
+      </tbody>
+    </table>
+
+
+  </div>
+  <div class="note"><strong>语义与运行标签（4 个）：</strong><code>scene</code> 生活场景（用餐/厨房/家务/起居/洗漱/社交）、<code>semantic</code> 语义锚（动作所依附的生活事件）、<code>energy</code> 低能量可执行（是/否，依据 E13 当日波动）、<code>cog_load</code> 认知负荷 1–3（单步双侧=1，单侧交替=2，方向转换或双相位=3；依据 E09）。另有一套运行时画像字段不写死在动作上，按人按天滚动更新，包含今日状态向量（体位意愿、可扶站资格、PAR-Q 红旗、疲劳困倦疼痛、昨日活动与睡眠）与历史表现（记忆分趋势、提示级、顺序正确率、子部位偏好、冷却与间隔）。</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">级</th><th style="width:30%">定义</th><th style="width:26%">能力参照</th><th>依据链</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>坐姿、靠背椅、双侧同步、小幅度</td><td>SPPB 0–3；Berg &lt; 20</td><td>Vivifrail A；E02</td></tr>
+        <tr><td><strong>2</strong></td><td>坐姿、幅度加大 / 单侧交替 / 躯干参与 / 保持</td><td>SPPB 0–6</td><td>Vivifrail A–B；E02 E03</td></tr>
+        <tr><td><strong>3</strong></td><td>站姿有椅背/桌面/扶手支撑；或扶扶手坐站</td><td>SPPB 4–6；5STS 约 ≥12–14 s</td><td>Otago 起始档；Vivifrail B；E03 E04</td></tr>
+        <tr><td><strong>4</strong></td><td>站姿无支撑；或独立起立</td><td>SPPB 7–9</td><td>Otago 撤支撑后；Vivifrail C；E03</td></tr>
+        <tr><td><strong>5</strong></td><td>站姿无支撑、单侧承重或需保持 ≥2 s</td><td>SPPB 10–12；Berg &gt; 45</td><td>Vivifrail D；Otago 高阶；E03 E04</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">能力参照只回答「谁大致能做」，不是诊断，也不构成安全保证；SPPB 作为跌倒筛查工具在社区低风险人群中灵敏度偏低，最终以当场能否扶椅站立、今日 PAR-Q 红旗与家属/治疗师判断为准。同一动作因支撑不同差一级，在库里用「变体」记录，不另起新动作名。</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:28%">动作字段</th><th>含义与格式约定</th></tr></thead>
+      <tbody>
+        <tr><td>id / name / say</td><td>编号 / 动作名 / 语音指令（≤10 字，动宾短语）</td></tr>
+        <tr><td>part / segment</td><td>部位 / 子部位</td></tr>
+        <tr><td>posture / support / difficulty</td><td>体位 / 支撑 / 难度 1–5</td></tr>
+        <tr><td>family / signal</td><td>判据族 / 主信号（单一关节角度或相对位移）</td></tr>
+        <tr><td>side</td><td>侧别（双侧同步 / 单侧交替 / 左右分别）</td></tr>
+        <tr><td>scene / semantic / energy / cog_load</td><td>生活场景 / 语义锚 / 低能量可执行 / 认知负荷 1–3</td></tr>
+        <tr><td>hint</td><td>一句纠错提示</td></tr>
+        <tr><td>evidence / admission</td><td>证据链编号与准入理由（回指 E01–E14）</td></tr>
+        <tr><td>ready / batch</td><td>判据是否就绪 / 批次</td></tr>
+        <tr><td>reps</td><td>规定次数（主信号需完成的周期数，写死：1 / 2 / 4 次，不含糊）</td></tr>
+        <tr><td>sideDetail</td><td>精确侧别与顺序（先做哪边、哪只手扶椅、每边几次，以老人看到的 3D 示范画面实际位置为准）</td></tr>
+        <tr><td>passRule</td><td>判定通过口径（次数不足或只做一侧不通过）</td></tr>
+        <tr><td>guide</td><td>完整口语指引（＝sideDetail，≤28 字、两行内），语音播报与屏幕字幕逐字共用</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>左右与次数口径：</strong>示范画面保持原始朝向（不额外翻转），库内「左 / 右」一律以<strong>老人看到的 3D 示范画面实际位置</strong>为准——示范先出现的那一侧就先说哪一边；指引、语音、字幕、3D 示范与判定全部以示范为准、逐条同侧。次数写清「左右各 1 次，共 2 次」「不换手，做 2 次」「做 1 次」，不留「一只手」「转向一边」这类歧义表述。</div>
+  <div class="note"><strong>语音引导与序列 JSON 复用缓存：</strong><code>guide</code> 与 <code>say</code> 等固定台词按「路线|音色|语速|文本」落盘缓存（音色固定 Vivi），已校验的序列契约按「动作序列 ids＋体位＋支撑」缓存复用，存储层用全局唯一 <code>theme_key</code>（散步 / 散步一 / 散步二）区分不同组合、界面仍显示「散步」；开放式对话实时生成不缓存。详见 <a href="08-rules-data.html#rd-cache">8.1.4</a>。</div>
+  <h3 id="seq-rules">7.7 动作选择与序列生成规则</h3>
+  <div class="grid g2">
+    <div class="card"><h4>两层输入与硬过滤</h4><div class="table-wrap" style="margin:8px 0 0"><table style="min-width:0"><thead><tr><th style="width:26%">输入/步骤</th><th>字段与判定</th></tr></thead><tbody><tr><td>今日状态向量</td><td>体位意愿、可扶站资格、PAR-Q 红旗、疲劳/困倦/疼痛、昨日活动与睡眠、当天对话情绪偏好（训练前 60 秒采集）</td></tr><tr><td>历史表现画像</td><td>记忆分与趋势、提示级、顺序正确率、部位/子部位偏好、冷却与间隔、依从性与反馈</td></tr><tr><td>职责边界</td><td>LLM 把对话与历史翻译成约束向量并给自然语言解释；规则引擎执行硬过滤与安全兜底，对话推断不得突破红旗、体位资格与难度上限</td></tr><tr><td>硬过滤五步</td><td>① 红旗停训 → ② 意愿体位 → ③ 安全资格（能扶椅站→D≤3；独立站稳且近期无跌倒→D4；D5 须家属在场）→ ④ 能力上限（疲态再降 1 级、过滤 energy=否）→ ⑤ 判据就绪与冷却（同动作 48 h、同族 24 h 不重复）</td></tr></tbody></table></div></div>
+    <div class="card card-accent"><h4>序列生成约束（一次学完整序列）</h4><div class="table-wrap" style="margin:8px 0 0"><table style="min-width:0"><thead><tr><th>约束</th><th>取值</th></tr></thead><tbody><tr><td>长度 L</td><td>默认 3；疲态或新手 2；连续 3 次顺序全对 → 4；封顶 5（不再一天加一个）</td></tr><tr><td>去重与可分</td><td>同一动作不重复；同判据族最多 1 个；相邻动作子部位不同</td></tr><tr><td>体位与难度</td><td>全坐或全站；起立/坐下类（S34、S35、T15、T26）只放末尾；难度跨度 ≤1 级；同轮不出现同一动作的坐站两版</td></tr><tr><td>覆盖与叙事</td><td>至少 1 个上半身；长度 ≥3 时覆盖「上＋下」或「全身＋上」；整轮能压成一句生活化短句</td></tr><tr><td>跨天与保持</td><td>相邻两轮不重复同一动作；新老比约 1:2（新 1、复习 2）；每 3–5 天安排 1 次无提示保持测试</td></tr></tbody></table></div></div>
+  </div>
+  <p><strong>序列生成约束：</strong>以上约束以动作库 v0.2 第 3.3 节为基础，另放宽三条（L=3 不强制覆盖上下半身、起立/坐下类按事件自然顺序摆放、相邻子部位可让步），播报口径升级为 2–4 字主题词＋故事化播报，安全红线不变。下表六例仅作动作组合示例，实际文案以 10 组已校验序列为准。</p>
+  <p><strong>六种生成示例（场景锚公开、序列隐藏）：</strong></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th style="width:18%">示例</th><th style="width:32%">今日状态 / 画像</th><th style="width:22%">序列</th><th>一句话短句</th></tr></thead>
+    <tbody>
+      <tr><td>例 1（D1–D2，坐）</td><td>默认，上肢历史记忆分较好</td><td>S01 → S19 → S07</td><td>先举杯喝口水，再抬抬腿，最后擦擦桌子</td></tr>
+      <tr><td>例 2（D2，只坐）</td><td>「今天只想坐着」、略累</td><td>S02 → S17 → S07</td><td>先举高手，再勾勾脚，最后擦擦桌面</td></tr>
+      <tr><td>例 3（D2，只坐·练腿）</td><td>「想练腿」、下肢记忆分偏弱</td><td>S21 → S19 → S26</td><td>先抬抬膝盖，再伸直腿，最后轻轻踩踩脚</td></tr>
+      <tr><td>例 4（D3，扶站）</td><td>能扶椅站，昨日活动正常</td><td>T10 → T05 → T01</td><td>先扶着踏步，再慢慢蹲一下，最后把手举高</td></tr>
+      <tr><td>例 5（含起立）</td><td>坐姿为主、今天愿意站一下</td><td>S07 → S19 → S34</td><td>先擦擦桌子，再抬抬腿，最后扶着站起来</td></tr>
+      <tr><td>例 6（D4，状态好）</td><td>连续 3 次全对、家属在场</td><td>T15 → T16 → T10</td><td>先自己站起来，再举高手，最后原地踏步</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><span class="cl-k">进阶、降级与变体</span>连续 2 次整轮顺序全对且无安全事件 → 同族换更高一级变体（T05 扶椅半蹲 → T18 半蹲）或长度 +1；当日状态差或连续 2 次顺序错乱 → 自动降级为全坐、长度 2、D1–D2。变体检验保持「换序 / 换侧 / 增删」三种：区分「记住了内容」与「记住了顺序」，检验侧别是否进入符号串，调节负荷与链长；一次只调整一个变量，避免同时改动造成归因不清。</div>
+  <h3 id="al-table">7.8 动作库总表与示范（59 个动作）</h3>
+  <p>下表列出全部 59 个单步动作、31 个判据族与 384 个关键帧，含规定次数、精确侧别与顺序、通过口径，可按体位、部位、难度、批次与判据族分类检索。</p>
+  <div class="al-toolbar">
+    <input id="alQ" class="al-search" type="search" placeholder="搜编号 / 动作名 / 语音指令 / 判据族…" autocomplete="off">
+    <label>体位 <select id="alPosture"><option value="">全部</option><option value="坐">坐</option><option value="站">站</option><option value="坐站">坐站</option></select></label>
+    <label>部位 <select id="alPart"><option value="">全部</option><option value="上半身">上半身</option><option value="下半身">下半身</option><option value="全身">全身</option></select></label>
+    <label>难度 <select id="alDiff"><option value="">全部</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+    <label>批次 <select id="alBatch"><option value="">全部</option><option value="P0">P0</option><option value="P1">P1</option><option value="P2">P2</option></select></label>
+    <label>判据族 <select id="alFamily"><option value="">全部 31 族</option><option value="arm-curl">arm-curl</option><option value="arm-up">arm-up</option><option value="arm-side">arm-side</option><option value="arm-front">arm-front</option><option value="forearm-sweep">forearm-sweep</option><option value="forearm-push">forearm-push</option><option value="shoulder-back">shoulder-back</option><option value="shoulder-shrug">shoulder-shrug</option><option value="chest-open">chest-open</option><option value="forearm-rotate">forearm-rotate</option><option value="ankle">ankle</option><option value="knee-sit">knee-sit</option><option value="hip-flex-sit">hip-flex-sit</option><option value="hip-abduct-sit">hip-abduct-sit</option><option value="knee-flex-sit">knee-flex-sit</option><option value="heel-sit">heel-sit</option><option value="step-sit">step-sit</option><option value="leg-circle-sit">leg-circle-sit</option><option value="trunk-turn">trunk-turn</option><option value="trunk-lean">trunk-lean</option><option value="trunk-forward">trunk-forward</option><option value="tap-knee">tap-knee</option><option value="stand-rise">stand-rise</option><option value="sit-down">sit-down</option><option value="stand-hold">stand-hold</option><option value="squat">squat</option><option value="heel">heel</option><option value="knee-flex">knee-flex</option><option value="leg-abduct">leg-abduct</option><option value="hip-flex-stand">hip-flex-stand</option><option value="step">step</option></select></label>
+    <button id="alReset" type="button" class="al-reset">重置</button>
+    <span class="al-count" id="alCount">59 / 59</span>
+  </div>
+  <div class="table-wrap al-wrap">
+    <table class="al-table" data-stack="0">
+      <thead><tr>
+        <th style="width:5%">编号</th><th style="width:10%">动作名</th><th style="width:6%">示范</th><th style="width:15%">语音指令</th>
+        <th style="width:10%">体位 / 支撑</th><th style="width:11%">部位 / 子部位</th><th style="width:4%">难度</th>
+        <th style="width:5%">批次</th><th style="width:8%">判据族</th><th style="width:12%">主信号</th>
+        <th style="width:9%">场景 / 语义锚</th><th style="width:5%">次数</th>
+        <th style="width:18%">侧别与顺序</th><th style="width:15%">通过口径</th>
+      </tr></thead>
+      <tbody id="alRows">
+        <tr data-id="S01" data-q="s01 坐姿举杯 手肘弯起来，手抬到肩膀高 arm-curl 屈肘角（手到肩前距离） 用餐 端杯喝水 肩与上臂 1 双手同时端起杯子举到肩膀高，再放回；做 1 次 双手抬到肩高并放回，计 1 次" data-posture="坐" data-part="上半身" data-diff="1" data-batch="P0" data-family="arm-curl">
+          <td><b>S01</b></td>
+          <td><strong>坐姿举杯</strong></td>
+          <td><button type="button" class="al-demo" data-id="S01" data-name="坐姿举杯">▶ 示范</button></td>
+          <td>「手肘弯起来，手抬到肩膀高」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P0</td>
+          <td><code>arm-curl</code></td>
+          <td>屈肘角（手到肩前距离）</td>
+          <td>用餐 · 端杯喝水</td>
+          <td>1 次</td>
+          <td>双手同时端起杯子举到肩膀高，再放回；做 1 次</td>
+          <td>双手抬到肩高并放回，计 1 次</td>
+        </tr>
+        <tr data-id="S02" data-q="s02 坐姿双手上举 两只手慢慢举过头顶 arm-up 手腕相对肩抬举角 起居 起身与伸手 肩与上臂 2 双手同时慢慢举过头顶，再放回腿上；做 1 次 双腕相对肩抬举角达标并放回，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P0" data-family="arm-up">
+          <td><b>S02</b></td>
+          <td><strong>坐姿双手上举</strong></td>
+          <td><button type="button" class="al-demo" data-id="S02" data-name="坐姿双手上举">▶ 示范</button></td>
+          <td>「两只手慢慢举过头顶」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P0</td>
+          <td><code>arm-up</code></td>
+          <td>手腕相对肩抬举角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时慢慢举过头顶，再放回腿上；做 1 次</td>
+          <td>双腕相对肩抬举角达标并放回，计 1 次</td>
+        </tr>
+        <tr data-id="S03" data-q="s03 坐姿单手上举 一只手慢慢举过头顶 arm-up 单侧手腕抬举角 起居 起身与伸手 肩与上臂 2 先举右手过头顶再放下，再举左手；左右各 1 次 左手、右手各达标 1 次才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="arm-up">
+          <td><b>S03</b></td>
+          <td><strong>坐姿单手上举</strong></td>
+          <td><button type="button" class="al-demo" data-id="S03" data-name="坐姿单手上举">▶ 示范</button></td>
+          <td>「一只手慢慢举过头顶」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>arm-up</code></td>
+          <td>单侧手腕抬举角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>先举右手过头顶再放下，再举左手；左右各 1 次</td>
+          <td>左手、右手各达标 1 次才通过</td>
+        </tr>
+        <tr data-id="S04" data-q="s04 坐姿侧开合 两只手向两边慢慢打开 arm-side 手腕相对肩外展角 起居 起身与伸手 肩与上臂 2 双手同时向两边打开，再收回；做 1 次 双腕外展角达标并收回，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P0" data-family="arm-side">
+          <td><b>S04</b></td>
+          <td><strong>坐姿侧开合</strong></td>
+          <td><button type="button" class="al-demo" data-id="S04" data-name="坐姿侧开合">▶ 示范</button></td>
+          <td>「两只手向两边慢慢打开」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P0</td>
+          <td><code>arm-side</code></td>
+          <td>手腕相对肩外展角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时向两边打开，再收回；做 1 次</td>
+          <td>双腕外展角达标并收回，计 1 次</td>
+        </tr>
+        <tr data-id="S05" data-q="s05 坐姿前平举 两只手直直伸到前面 arm-front 手腕相对肩前伸水平位移 起居 起身与伸手 肩与上臂 2 双手同时直直伸到前面，停一下再收回；做 1 次 双腕前伸位移达标并收回，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="arm-front">
+          <td><b>S05</b></td>
+          <td><strong>坐姿前平举</strong></td>
+          <td><button type="button" class="al-demo" data-id="S05" data-name="坐姿前平举">▶ 示范</button></td>
+          <td>「两只手直直伸到前面」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>arm-front</code></td>
+          <td>手腕相对肩前伸水平位移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时直直伸到前面，停一下再收回；做 1 次</td>
+          <td>双腕前伸位移达标并收回，计 1 次</td>
+        </tr>
+        <tr data-id="S06" data-q="s06 坐姿屈肘摸肩 两只手轮流摸一下肩膀 arm-curl 屈肘角+手到肩距离 洗漱 摸肩整理 肩与上臂 2 左手摸右肩再放下，再换右手摸左肩；左右各 1 次 左手、右手各摸到对侧肩 1 次才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="arm-curl">
+          <td><b>S06</b></td>
+          <td><strong>坐姿屈肘摸肩</strong></td>
+          <td><button type="button" class="al-demo" data-id="S06" data-name="坐姿屈肘摸肩">▶ 示范</button></td>
+          <td>「两只手轮流摸一下肩膀」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>arm-curl</code></td>
+          <td>屈肘角+手到肩距离</td>
+          <td>洗漱 · 摸肩整理</td>
+          <td>2 次</td>
+          <td>左手摸右肩再放下，再换右手摸左肩；左右各 1 次</td>
+          <td>左手、右手各摸到对侧肩 1 次才通过</td>
+        </tr>
+        <tr data-id="S07" data-q="s07 坐姿擦桌子 手在身前，慢慢往前擦 forearm-sweep 屈肘角+手腕横移 厨房 擦桌面 前臂与腕 2 右手在身前向前擦两次再收回，不换手；做 2 次 右手向前擦到位并放回，连续 2 次才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P0" data-family="forearm-sweep">
+          <td><b>S07</b></td>
+          <td><strong>坐姿擦桌子</strong></td>
+          <td><button type="button" class="al-demo" data-id="S07" data-name="坐姿擦桌子">▶ 示范</button></td>
+          <td>「手在身前，慢慢往前擦」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P0</td>
+          <td><code>forearm-sweep</code></td>
+          <td>屈肘角+手腕横移</td>
+          <td>厨房 · 擦桌面</td>
+          <td>2 次</td>
+          <td>右手在身前向前擦两次再收回，不换手；做 2 次</td>
+          <td>右手向前擦到位并放回，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="S08" data-q="s08 坐姿抹窗户 手掌贴在前面，往中间再往两边抹 forearm-sweep 手腕水平往复位移 家务 抹窗擦玻璃 前臂与腕 2 双手贴在身前，往中间再往两边抹，做 2 个来回 双手水平往复 2 个来回才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="forearm-sweep">
+          <td><b>S08</b></td>
+          <td><strong>坐姿抹窗户</strong></td>
+          <td><button type="button" class="al-demo" data-id="S08" data-name="坐姿抹窗户">▶ 示范</button></td>
+          <td>「手掌贴在前面，往中间再往两边抹」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>forearm-sweep</code></td>
+          <td>手腕水平往复位移</td>
+          <td>家务 · 抹窗擦玻璃</td>
+          <td>2 次</td>
+          <td>双手贴在身前，往中间再往两边抹，做 2 个来回</td>
+          <td>双手水平往复 2 个来回才通过</td>
+        </tr>
+        <tr data-id="S09" data-q="s09 坐姿推窗 两只手往前轻轻推一下 forearm-push 肘伸直角度+手腕前推 起居 起身与伸手 前臂与腕 2 双手同时往前轻轻推一下，再收回；做 1 次 双肘伸直、手腕前推到位并收回，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="forearm-push">
+          <td><b>S09</b></td>
+          <td><strong>坐姿推窗</strong></td>
+          <td><button type="button" class="al-demo" data-id="S09" data-name="坐姿推窗">▶ 示范</button></td>
+          <td>「两只手往前轻轻推一下」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>forearm-push</code></td>
+          <td>肘伸直角度+手腕前推</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时往前轻轻推一下，再收回；做 1 次</td>
+          <td>双肘伸直、手腕前推到位并收回，计 1 次</td>
+        </tr>
+        <tr data-id="S10" data-q="s10 椅上伸展手臂 两只手往身后伸，挺起胸 shoulder-back 上臂后伸+肘伸直 起居 起身与伸手 肩与上臂 2 双手同时往身后伸、挺起胸，再回正；做 1 次 挺胸与上臂后伸到位并回正，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P2" data-family="shoulder-back">
+          <td><b>S10</b></td>
+          <td><strong>椅上伸展手臂</strong></td>
+          <td><button type="button" class="al-demo" data-id="S10" data-name="椅上伸展手臂">▶ 示范</button></td>
+          <td>「两只手往身后伸，挺起胸」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>shoulder-back</code></td>
+          <td>上臂后伸+肘伸直</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时往身后伸、挺起胸，再回正；做 1 次</td>
+          <td>挺胸与上臂后伸到位并回正，计 1 次</td>
+        </tr>
+        <tr data-id="S11" data-q="s11 坐姿耸肩放肩 肩膀慢慢抬起来，再放下 shoulder-shrug 双肩高度相对耳垂变化 起居 起身与伸手 肩与上臂 1 双肩同时抬起来，再放下；做 1 次 双肩抬起并放下，计 1 次" data-posture="坐" data-part="上半身" data-diff="1" data-batch="P2" data-family="shoulder-shrug">
+          <td><b>S11</b></td>
+          <td><strong>坐姿耸肩放肩</strong></td>
+          <td><button type="button" class="al-demo" data-id="S11" data-name="坐姿耸肩放肩">▶ 示范</button></td>
+          <td>「肩膀慢慢抬起来，再放下」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P2</td>
+          <td><code>shoulder-shrug</code></td>
+          <td>双肩高度相对耳垂变化</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双肩同时抬起来，再放下；做 1 次</td>
+          <td>双肩抬起并放下，计 1 次</td>
+        </tr>
+        <tr data-id="S12" data-q="s12 坐姿扩胸 两只手向两边打开，挺起胸 chest-open 肩线后展+躯干伸展 起居 起身与伸手 肩与上臂 2 双手同时向两边打开、挺起胸，再收回；做 1 次 肩线后展、挺胸到位并收回，计 1 次" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P2" data-family="chest-open">
+          <td><b>S12</b></td>
+          <td><strong>坐姿扩胸</strong></td>
+          <td><button type="button" class="al-demo" data-id="S12" data-name="坐姿扩胸">▶ 示范</button></td>
+          <td>「两只手向两边打开，挺起胸」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>chest-open</code></td>
+          <td>肩线后展+躯干伸展</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手同时向两边打开、挺起胸，再收回；做 1 次</td>
+          <td>肩线后展、挺胸到位并收回，计 1 次</td>
+        </tr>
+        <tr data-id="S13" data-q="s13 坐姿单手前伸取物 一只手慢慢伸到前面拿东西 arm-front 单侧手腕前伸位移 用餐 端杯喝水 前臂与腕 2 右手向前拿东西再收回，再换左手；左右各 1 次 左手、右手各前伸到位 1 次才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="arm-front">
+          <td><b>S13</b></td>
+          <td><strong>坐姿单手前伸取物</strong></td>
+          <td><button type="button" class="al-demo" data-id="S13" data-name="坐姿单手前伸取物">▶ 示范</button></td>
+          <td>「一只手慢慢伸到前面拿东西」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>arm-front</code></td>
+          <td>单侧手腕前伸位移</td>
+          <td>用餐 · 端杯喝水</td>
+          <td>2 次</td>
+          <td>右手向前拿东西再收回，再换左手；左右各 1 次</td>
+          <td>左手、右手各前伸到位 1 次才通过</td>
+        </tr>
+        <tr data-id="S14" data-q="s14 坐姿抬手打招呼 一只手举起来，轻轻摆一摆 arm-up 单侧抬举角+手腕摆动 社交 日常动作 肩与上臂 2 举右手摆一摆再放下，再举左手；左右各 1 次 左手、右手各抬举并摆动 1 次才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P2" data-family="arm-up">
+          <td><b>S14</b></td>
+          <td><strong>坐姿抬手打招呼</strong></td>
+          <td><button type="button" class="al-demo" data-id="S14" data-name="坐姿抬手打招呼">▶ 示范</button></td>
+          <td>「一只手举起来，轻轻摆一摆」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>arm-up</code></td>
+          <td>单侧抬举角+手腕摆动</td>
+          <td>社交 · 日常动作</td>
+          <td>2 次</td>
+          <td>举右手摆一摆再放下，再举左手；左右各 1 次</td>
+          <td>左手、右手各抬举并摆动 1 次才通过</td>
+        </tr>
+        <tr data-id="S16" data-q="s16 坐姿托掌上翻 两只手心慢慢翻向上 forearm-rotate 前臂旋后（掌心朝上角度） 用餐 端杯喝水 前臂与腕 1 双手手心同时慢慢翻向上，再翻回；做 1 次 双掌心翻向上并翻回，计 1 次" data-posture="坐" data-part="上半身" data-diff="1" data-batch="P2" data-family="forearm-rotate">
+          <td><b>S16</b></td>
+          <td><strong>坐姿托掌上翻</strong></td>
+          <td><button type="button" class="al-demo" data-id="S16" data-name="坐姿托掌上翻">▶ 示范</button></td>
+          <td>「两只手心慢慢翻向上」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P2</td>
+          <td><code>forearm-rotate</code></td>
+          <td>前臂旋后（掌心朝上角度）</td>
+          <td>用餐 · 端杯喝水</td>
+          <td>1 次</td>
+          <td>双手手心同时慢慢翻向上，再翻回；做 1 次</td>
+          <td>双掌心翻向上并翻回，计 1 次</td>
+        </tr>
+        <tr data-id="S17" data-q="s17 坐姿勾脚 脚尖慢慢往上勾 ankle 脚尖相对踝背屈角 起居 起身与伸手 踝与足 1 双脚脚尖同时慢慢往上勾，再放回；做 1 次 双脚尖背屈到位并放回，计 1 次" data-posture="坐" data-part="下半身" data-diff="1" data-batch="P1" data-family="ankle">
+          <td><b>S17</b></td>
+          <td><strong>坐姿勾脚</strong></td>
+          <td><button type="button" class="al-demo" data-id="S17" data-name="坐姿勾脚">▶ 示范</button></td>
+          <td>「脚尖慢慢往上勾」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P1</td>
+          <td><code>ankle</code></td>
+          <td>脚尖相对踝背屈角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双脚脚尖同时慢慢往上勾，再放回；做 1 次</td>
+          <td>双脚尖背屈到位并放回，计 1 次</td>
+        </tr>
+        <tr data-id="S18" data-q="s18 坐姿踩脚 双脚先轻轻抬起脚尖，再同时踩回地面 ankle 脚尖轻抬后双脚同时下踩 起居 起身与伸手 踝与足 1 双脚先同时轻轻抬起脚尖，再同时踩回地面；做 1 次 双脚尖轻抬后同时落地，计 1 次" data-posture="坐" data-part="下半身" data-diff="1" data-batch="P2" data-family="ankle">
+          <td><b>S18</b></td>
+          <td><strong>坐姿踩脚</strong></td>
+          <td><button type="button" class="al-demo" data-id="S18" data-name="坐姿踩脚">▶ 示范</button></td>
+          <td>「双脚先轻轻抬起脚尖，再同时踩回地面」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P2</td>
+          <td><code>ankle</code></td>
+          <td>脚尖轻抬后双脚同时下踩</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双脚先同时轻轻抬起脚尖，再同时踩回地面；做 1 次</td>
+          <td>双脚尖轻抬后同时落地，计 1 次</td>
+        </tr>
+        <tr data-id="S19" data-q="s19 坐姿伸膝 坐直，一条腿慢慢抬平 knee-sit 膝/踝上抬高度 起居 起身与伸手 膝与小腿 2 坐直，右腿抬平再放下，再抬左腿；左右各 1 次 左腿、右腿各抬平 1 次才通过" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P0" data-family="knee-sit">
+          <td><b>S19</b></td>
+          <td><strong>坐姿伸膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S19" data-name="坐姿伸膝">▶ 示范</button></td>
+          <td>「坐直，一条腿慢慢抬平」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 膝与小腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P0</td>
+          <td><code>knee-sit</code></td>
+          <td>膝/踝上抬高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>坐直，右腿抬平再放下，再抬左腿；左右各 1 次</td>
+          <td>左腿、右腿各抬平 1 次才通过</td>
+        </tr>
+        <tr data-id="S20" data-q="s20 坐姿双腿伸膝 两条腿一起慢慢抬平 knee-sit 双膝上抬高度 起居 起身与伸手 膝与小腿 2 两条腿同时慢慢抬平，再一起放下；做 1 次 双膝同时上抬到位并放下，计 1 次" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P1" data-family="knee-sit">
+          <td><b>S20</b></td>
+          <td><strong>坐姿双腿伸膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S20" data-name="坐姿双腿伸膝">▶ 示范</button></td>
+          <td>「两条腿一起慢慢抬平」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 膝与小腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>knee-sit</code></td>
+          <td>双膝上抬高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>两条腿同时慢慢抬平，再一起放下；做 1 次</td>
+          <td>双膝同时上抬到位并放下，计 1 次</td>
+        </tr>
+        <tr data-id="S21" data-q="s21 坐姿抬膝 一条腿的膝盖慢慢抬向胸口 hip-flex-sit 髋屈角（膝上抬+膝前移） 起居 起身与伸手 髋与大腿 2 右膝抬向胸口再放下，再抬左膝；左右各 1 次 左膝、右膝各抬向胸口 1 次才通过" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P1" data-family="hip-flex-sit">
+          <td><b>S21</b></td>
+          <td><strong>坐姿抬膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S21" data-name="坐姿抬膝">▶ 示范</button></td>
+          <td>「一条腿的膝盖慢慢抬向胸口」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>hip-flex-sit</code></td>
+          <td>髋屈角（膝上抬+膝前移）</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右膝抬向胸口再放下，再抬左膝；左右各 1 次</td>
+          <td>左膝、右膝各抬向胸口 1 次才通过</td>
+        </tr>
+        <tr data-id="S22" data-q="s22 坐姿分膝 两个膝盖慢慢向两边打开 hip-abduct-sit 双膝间距变化 起居 起身与伸手 髋与大腿 2 两个膝盖同时向两边打开，再并回；做 1 次 双膝间距变大并收回，计 1 次" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P1" data-family="hip-abduct-sit">
+          <td><b>S22</b></td>
+          <td><strong>坐姿分膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S22" data-name="坐姿分膝">▶ 示范</button></td>
+          <td>「两个膝盖慢慢向两边打开」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>hip-abduct-sit</code></td>
+          <td>双膝间距变化</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>两个膝盖同时向两边打开，再并回；做 1 次</td>
+          <td>双膝间距变大并收回，计 1 次</td>
+        </tr>
+        <tr data-id="S23" data-q="s23 坐姿并膝 两个膝盖慢慢并拢夹紧 hip-abduct-sit 双膝间距缩小 起居 起身与伸手 髋与大腿 2 两个膝盖同时并拢夹紧，再放松；做 1 次 双膝间距缩小并放松，计 1 次" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P2" data-family="hip-abduct-sit">
+          <td><b>S23</b></td>
+          <td><strong>坐姿并膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S23" data-name="坐姿并膝">▶ 示范</button></td>
+          <td>「两个膝盖慢慢并拢夹紧」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>hip-abduct-sit</code></td>
+          <td>双膝间距缩小</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>两个膝盖同时并拢夹紧，再放松；做 1 次</td>
+          <td>双膝间距缩小并放松，计 1 次</td>
+        </tr>
+        <tr data-id="S24" data-q="s24 坐姿屈膝后收 脚跟慢慢往椅子下面收 knee-flex-sit 膝角减小+脚跟后移 起居 起身与伸手 膝与小腿 2 右脚跟往椅下收再放回，再收左脚；左右各 1 次 左脚跟、右脚跟各后收 1 次才通过" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P2" data-family="knee-flex-sit">
+          <td><b>S24</b></td>
+          <td><strong>坐姿屈膝后收</strong></td>
+          <td><button type="button" class="al-demo" data-id="S24" data-name="坐姿屈膝后收">▶ 示范</button></td>
+          <td>「脚跟慢慢往椅子下面收」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 膝与小腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>knee-flex-sit</code></td>
+          <td>膝角减小+脚跟后移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右脚跟往椅下收再放回，再收左脚；左右各 1 次</td>
+          <td>左脚跟、右脚跟各后收 1 次才通过</td>
+        </tr>
+        <tr data-id="S25" data-q="s25 坐姿提踵 脚跟慢慢抬起来 heel-sit 脚跟离地高度 起居 起身与伸手 踝与足 2 双脚脚跟同时慢慢抬起来，再放下；做 1 次 双脚跟离地再落地，计 1 次" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P1" data-family="heel-sit">
+          <td><b>S25</b></td>
+          <td><strong>坐姿提踵</strong></td>
+          <td><button type="button" class="al-demo" data-id="S25" data-name="坐姿提踵">▶ 示范</button></td>
+          <td>「脚跟慢慢抬起来」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>heel-sit</code></td>
+          <td>脚跟离地高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双脚脚跟同时慢慢抬起来，再放下；做 1 次</td>
+          <td>双脚跟离地再落地，计 1 次</td>
+        </tr>
+        <tr data-id="S26" data-q="s26 坐姿交替踩踏 两只脚轮流轻轻抬起落下 step-sit 左右膝交替上抬 起居 起身与伸手 髋与大腿 2 先抬右脚落下，再抬左脚落下；左右各 1 次，共 2 次 左脚、右脚各抬落 1 次才通过" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P1" data-family="step-sit">
+          <td><b>S26</b></td>
+          <td><strong>坐姿交替踩踏</strong></td>
+          <td><button type="button" class="al-demo" data-id="S26" data-name="坐姿交替踩踏">▶ 示范</button></td>
+          <td>「两只脚轮流轻轻抬起落下」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>step-sit</code></td>
+          <td>左右膝交替上抬</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>先抬右脚落下，再抬左脚落下；左右各 1 次，共 2 次</td>
+          <td>左脚、右脚各抬落 1 次才通过</td>
+        </tr>
+        <tr data-id="S27" data-q="s27 坐姿脚跟点地 一只脚的脚跟轻轻往前点一下地 ankle 脚跟着地前后位移 起居 起身与伸手 踝与足 2 右脚跟点地再收回，再点左脚跟；左右各 1 次 左脚跟、右脚跟各前点 1 次才通过" data-posture="坐" data-part="下半身" data-diff="2" data-batch="P2" data-family="ankle">
+          <td><b>S27</b></td>
+          <td><strong>坐姿脚跟点地</strong></td>
+          <td><button type="button" class="al-demo" data-id="S27" data-name="坐姿脚跟点地">▶ 示范</button></td>
+          <td>「一只脚的脚跟轻轻往前点一下地」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P2</td>
+          <td><code>ankle</code></td>
+          <td>脚跟着地前后位移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右脚跟点地再收回，再点左脚跟；左右各 1 次</td>
+          <td>左脚跟、右脚跟各前点 1 次才通过</td>
+        </tr>
+        <tr data-id="S28" data-q="s28 坐姿抬腿画小圈 一条腿伸直，脚尖慢慢画个小圈 leg-circle-sit 踝点绕髋轨迹 起居 起身与伸手 髋与大腿 3 右腿伸直，脚尖慢慢画一个小圈再放下；做 1 次，不换腿 右脚尖绕髋画完整 1 圈才通过" data-posture="坐" data-part="下半身" data-diff="3" data-batch="P2" data-family="leg-circle-sit">
+          <td><b>S28</b></td>
+          <td><strong>坐姿抬腿画小圈</strong></td>
+          <td><button type="button" class="al-demo" data-id="S28" data-name="坐姿抬腿画小圈">▶ 示范</button></td>
+          <td>「一条腿伸直，脚尖慢慢画个小圈」</td>
+          <td>坐 · 靠背椅</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P2</td>
+          <td><code>leg-circle-sit</code></td>
+          <td>踝点绕髋轨迹</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>右腿伸直，脚尖慢慢画一个小圈再放下；做 1 次，不换腿</td>
+          <td>右脚尖绕髋画完整 1 圈才通过</td>
+        </tr>
+        <tr data-id="S29" data-q="s29 坐姿左右转身 叉腰，身子慢慢转向一边 trunk-turn 双肩连线宽度/肩高差 起居 起身与伸手 躯干 2 双手叉腰，向左转回正、向右转回正，左右各 2 次 左右两侧各完成 2 次转体并回正才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="trunk-turn">
+          <td><b>S29</b></td>
+          <td><strong>坐姿左右转身</strong></td>
+          <td><button type="button" class="al-demo" data-id="S29" data-name="坐姿左右转身">▶ 示范</button></td>
+          <td>「叉腰，身子慢慢转向一边」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 躯干</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>trunk-turn</code></td>
+          <td>双肩连线宽度/肩高差</td>
+          <td>起居 · 起身与伸手</td>
+          <td>4 次</td>
+          <td>双手叉腰，向左转回正、向右转回正，左右各 2 次</td>
+          <td>左右两侧各完成 2 次转体并回正才通过</td>
+        </tr>
+        <tr data-id="S30" data-q="s30 坐姿左右侧倾 身子慢慢向左边弯，再回正 trunk-lean 肩中点相对骨盆横移 起居 起身与伸手 躯干 2 向右弯回正、向左弯回正，左右各 2 次 左右两侧各完成 2 次侧倾并回正才通过" data-posture="坐" data-part="上半身" data-diff="2" data-batch="P1" data-family="trunk-lean">
+          <td><b>S30</b></td>
+          <td><strong>坐姿左右侧倾</strong></td>
+          <td><button type="button" class="al-demo" data-id="S30" data-name="坐姿左右侧倾">▶ 示范</button></td>
+          <td>「身子慢慢向左边弯，再回正」</td>
+          <td>坐 · 靠背椅</td>
+          <td>上半身 · 躯干</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>trunk-lean</code></td>
+          <td>肩中点相对骨盆横移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>4 次</td>
+          <td>向右弯回正、向左弯回正，左右各 2 次</td>
+          <td>左右两侧各完成 2 次侧倾并回正才通过</td>
+        </tr>
+        <tr data-id="S31" data-q="s31 坐姿前倾 上身慢慢往前倾，双手往前伸 trunk-forward 肩相对髋前移/躯干倾角 起居 起身与伸手 躯干 2 上身慢慢往前倾、双手往前伸，再坐直回正；做 1 次 躯干前倾到位并回正，计 1 次" data-posture="坐" data-part="全身" data-diff="2" data-batch="P1" data-family="trunk-forward">
+          <td><b>S31</b></td>
+          <td><strong>坐姿前倾</strong></td>
+          <td><button type="button" class="al-demo" data-id="S31" data-name="坐姿前倾">▶ 示范</button></td>
+          <td>「上身慢慢往前倾，双手往前伸」</td>
+          <td>坐 · 靠背椅</td>
+          <td>全身 · 躯干</td>
+          <td><span class="al-d d2">D2</span></td>
+          <td>P1</td>
+          <td><code>trunk-forward</code></td>
+          <td>肩相对髋前移/躯干倾角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>上身慢慢往前倾、双手往前伸，再坐直回正；做 1 次</td>
+          <td>躯干前倾到位并回正，计 1 次</td>
+        </tr>
+        <tr data-id="S33" data-q="s33 坐姿双手拍膝 两只手轮流轻轻拍一下膝盖 tap-knee 手腕与膝距离/接触时序 起居 起身与伸手 多关节联动 1 左手轻拍左膝，再换右手拍右膝；左右各 1 次 左手、右手各拍到同侧膝 1 次才通过" data-posture="坐" data-part="全身" data-diff="1" data-batch="P1" data-family="tap-knee">
+          <td><b>S33</b></td>
+          <td><strong>坐姿双手拍膝</strong></td>
+          <td><button type="button" class="al-demo" data-id="S33" data-name="坐姿双手拍膝">▶ 示范</button></td>
+          <td>「两只手轮流轻轻拍一下膝盖」</td>
+          <td>坐 · 靠背椅</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d1">D1</span></td>
+          <td>P1</td>
+          <td><code>tap-knee</code></td>
+          <td>手腕与膝距离/接触时序</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>左手轻拍左膝，再换右手拍右膝；左右各 1 次</td>
+          <td>左手、右手各拍到同侧膝 1 次才通过</td>
+        </tr>
+        <tr data-id="S34" data-q="s34 扶扶手起立 扶着椅子扶手，慢慢站起来 stand-rise 髋部上升高度 起居 起身与伸手 多关节联动 3 双手扶着椅子扶手，慢慢站起来，站稳；做 1 次 髋部上升到站直并稳定，计 1 次" data-posture="坐站" data-part="全身" data-diff="3" data-batch="P0" data-family="stand-rise">
+          <td><b>S34</b></td>
+          <td><strong>扶扶手起立</strong></td>
+          <td><button type="button" class="al-demo" data-id="S34" data-name="扶扶手起立">▶ 示范</button></td>
+          <td>「扶着椅子扶手，慢慢站起来」</td>
+          <td>坐站 · 扶手</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P0</td>
+          <td><code>stand-rise</code></td>
+          <td>髋部上升高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>双手扶着椅子扶手，慢慢站起来，站稳；做 1 次</td>
+          <td>髋部上升到站直并稳定，计 1 次</td>
+        </tr>
+        <tr data-id="S35" data-q="s35 扶扶手坐下 扶着扶手，慢慢坐回椅子上 sit-down 髋部下降高度 起居 起身与伸手 多关节联动 3 扶着扶手，慢慢坐回椅子上，坐稳；做 1 次 髋部下降至坐稳，计 1 次" data-posture="坐站" data-part="全身" data-diff="3" data-batch="P1" data-family="sit-down">
+          <td><b>S35</b></td>
+          <td><strong>扶扶手坐下</strong></td>
+          <td><button type="button" class="al-demo" data-id="S35" data-name="扶扶手坐下">▶ 示范</button></td>
+          <td>「扶着扶手，慢慢坐回椅子上」</td>
+          <td>坐站 · 扶手</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>sit-down</code></td>
+          <td>髋部下降高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>扶着扶手，慢慢坐回椅子上，坐稳；做 1 次</td>
+          <td>髋部下降至坐稳，计 1 次</td>
+        </tr>
+        <tr data-id="S36" data-q="s36 扶扶手起立并保持 扶着扶手站起来，站稳两秒 stand-hold 髋上升+保持时长 起居 起身与伸手 多关节联动 4 扶着扶手站起来，站稳 2 秒；做 1 次 髋部上升到站直并保持 ≥2 秒，计 1 次" data-posture="坐站" data-part="全身" data-diff="4" data-batch="P2" data-family="stand-hold">
+          <td><b>S36</b></td>
+          <td><strong>扶扶手起立并保持</strong></td>
+          <td><button type="button" class="al-demo" data-id="S36" data-name="扶扶手起立并保持">▶ 示范</button></td>
+          <td>「扶着扶手站起来，站稳两秒」</td>
+          <td>坐站 · 扶手</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>stand-hold</code></td>
+          <td>髋上升+保持时长</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>扶着扶手站起来，站稳 2 秒；做 1 次</td>
+          <td>髋部上升到站直并保持 ≥2 秒，计 1 次</td>
+        </tr>
+        <tr data-id="T01" data-q="t01 站姿单手上举 一只手慢慢举过头顶 arm-up 手腕相对肩抬举角 起居 起身与伸手 肩与上臂 4 先举右手过头顶再放下，再举左手；左右各 1 次 左手、右手各抬举过头顶 1 次才通过" data-posture="站" data-part="上半身" data-diff="4" data-batch="P0" data-family="arm-up">
+          <td><b>T01</b></td>
+          <td><strong>站姿单手上举</strong></td>
+          <td><button type="button" class="al-demo" data-id="T01" data-name="站姿单手上举">▶ 示范</button></td>
+          <td>「一只手慢慢举过头顶」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P0</td>
+          <td><code>arm-up</code></td>
+          <td>手腕相对肩抬举角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>先举右手过头顶再放下，再举左手；左右各 1 次</td>
+          <td>左手、右手各抬举过头顶 1 次才通过</td>
+        </tr>
+        <tr data-id="T02" data-q="t02 扶椅侧平举 一只手扶椅背，另一只手向旁边抬平 arm-side 单侧外展角 起居 起身与伸手 肩与上臂 3 右手扶椅背，左臂向旁边抬平再放下；左臂做 2 次，不换手 左臂外展到位并放下，连续 2 次才通过" data-posture="站" data-part="上半身" data-diff="3" data-batch="P1" data-family="arm-side">
+          <td><b>T02</b></td>
+          <td><strong>扶椅侧平举</strong></td>
+          <td><button type="button" class="al-demo" data-id="T02" data-name="扶椅侧平举">▶ 示范</button></td>
+          <td>「一只手扶椅背，另一只手向旁边抬平」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>arm-side</code></td>
+          <td>单侧外展角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右手扶椅背，左臂向旁边抬平再放下；左臂做 2 次，不换手</td>
+          <td>左臂外展到位并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T03" data-q="t03 站姿双手前平举 两只手直直伸到前面 arm-front 手腕前伸位移 起居 起身与伸手 肩与上臂 4 站直，双手同时向前平举，停一下再收回；做 1 次 双腕前伸到位并收回，计 1 次" data-posture="站" data-part="上半身" data-diff="4" data-batch="P1" data-family="arm-front">
+          <td><b>T03</b></td>
+          <td><strong>站姿双手前平举</strong></td>
+          <td><button type="button" class="al-demo" data-id="T03" data-name="站姿双手前平举">▶ 示范</button></td>
+          <td>「两只手直直伸到前面」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P1</td>
+          <td><code>arm-front</code></td>
+          <td>手腕前伸位移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>站直，双手同时向前平举，停一下再收回；做 1 次</td>
+          <td>双腕前伸到位并收回，计 1 次</td>
+        </tr>
+        <tr data-id="T04" data-q="t04 扶椅屈肘举物 扶着椅背，手肘弯起来抬到肩高 arm-curl 屈肘角 用餐 端杯喝水 肩与上臂 3 右手扶椅背，左肘抬物到肩高再放下；左臂 2 次，不换手 左肘屈曲抬到肩高并放下，连续 2 次才通过" data-posture="站" data-part="上半身" data-diff="3" data-batch="P1" data-family="arm-curl">
+          <td><b>T04</b></td>
+          <td><strong>扶椅屈肘举物</strong></td>
+          <td><button type="button" class="al-demo" data-id="T04" data-name="扶椅屈肘举物">▶ 示范</button></td>
+          <td>「扶着椅背，手肘弯起来抬到肩高」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>arm-curl</code></td>
+          <td>屈肘角</td>
+          <td>用餐 · 端杯喝水</td>
+          <td>2 次</td>
+          <td>右手扶椅背，左肘抬物到肩高再放下；左臂 2 次，不换手</td>
+          <td>左肘屈曲抬到肩高并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T05" data-q="t05 扶椅半蹲 扶着椅背，慢慢往下蹲一点 squat 髋部下沉幅度（小） 起居 起身与伸手 髋与大腿 3 右手扶椅背，慢慢往下蹲一点再站直；做 1 次 髋部小幅下沉再站直，计 1 次" data-posture="站" data-part="下半身" data-diff="3" data-batch="P0" data-family="squat">
+          <td><b>T05</b></td>
+          <td><strong>扶椅半蹲</strong></td>
+          <td><button type="button" class="al-demo" data-id="T05" data-name="扶椅半蹲">▶ 示范</button></td>
+          <td>「扶着椅背，慢慢往下蹲一点」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P0</td>
+          <td><code>squat</code></td>
+          <td>髋部下沉幅度（小）</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>右手扶椅背，慢慢往下蹲一点再站直；做 1 次</td>
+          <td>髋部小幅下沉再站直，计 1 次</td>
+        </tr>
+        <tr data-id="T06" data-q="t06 站姿提踵 两只脚的脚跟慢慢抬起来 heel 脚跟离地高度（脚尖贴地） 起居 起身与伸手 踝与足 4 自然站直，双脚脚跟同时抬起来再放下；做 1 次 双脚跟离地再落地，计 1 次" data-posture="站" data-part="下半身" data-diff="4" data-batch="P1" data-family="heel">
+          <td><b>T06</b></td>
+          <td><strong>站姿提踵</strong></td>
+          <td><button type="button" class="al-demo" data-id="T06" data-name="站姿提踵">▶ 示范</button></td>
+          <td>「两只脚的脚跟慢慢抬起来」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P1</td>
+          <td><code>heel</code></td>
+          <td>脚跟离地高度（脚尖贴地）</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>自然站直，双脚脚跟同时抬起来再放下；做 1 次</td>
+          <td>双脚跟离地再落地，计 1 次</td>
+        </tr>
+        <tr data-id="T07" data-q="t07 扶椅屈膝后勾 扶着椅背，脚跟慢慢往后勾 knee-flex 脚跟相对膝上抬 起居 起身与伸手 膝与小腿 3 右手扶椅背，左脚跟往后勾再放回；左腿 2 次，不换腿 左脚跟后勾到位并放回，连续 2 次才通过" data-posture="站" data-part="下半身" data-diff="3" data-batch="P2" data-family="knee-flex">
+          <td><b>T07</b></td>
+          <td><strong>扶椅屈膝后勾</strong></td>
+          <td><button type="button" class="al-demo" data-id="T07" data-name="扶椅屈膝后勾">▶ 示范</button></td>
+          <td>「扶着椅背，脚跟慢慢往后勾」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>下半身 · 膝与小腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P2</td>
+          <td><code>knee-flex</code></td>
+          <td>脚跟相对膝上抬</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右手扶椅背，左脚跟往后勾再放回；左腿 2 次，不换腿</td>
+          <td>左脚跟后勾到位并放回，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T08" data-q="t08 扶椅侧抬腿 扶着椅背，一条腿向旁边抬 leg-abduct 膝/踝向体侧偏移 起居 起身与伸手 髋与大腿 3 右手扶椅背，左腿向旁边抬再放下；左腿做 2 次，不换腿 左腿侧抬到位并放下，连续 2 次才通过" data-posture="站" data-part="下半身" data-diff="3" data-batch="P1" data-family="leg-abduct">
+          <td><b>T08</b></td>
+          <td><strong>扶椅侧抬腿</strong></td>
+          <td><button type="button" class="al-demo" data-id="T08" data-name="扶椅侧抬腿">▶ 示范</button></td>
+          <td>「扶着椅背，一条腿向旁边抬」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>leg-abduct</code></td>
+          <td>膝/踝向体侧偏移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右手扶椅背，左腿向旁边抬再放下；左腿做 2 次，不换腿</td>
+          <td>左腿侧抬到位并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T09" data-q="t09 扶椅前抬腿 扶着椅背，一条腿慢慢抬到前面 hip-flex-stand 膝上抬高度 起居 起身与伸手 髋与大腿 3 右手扶椅背，左腿抬到前面再放下；左腿 2 次，不换腿 左腿前抬到位并放下，连续 2 次才通过" data-posture="站" data-part="下半身" data-diff="3" data-batch="P1" data-family="hip-flex-stand">
+          <td><b>T09</b></td>
+          <td><strong>扶椅前抬腿</strong></td>
+          <td><button type="button" class="al-demo" data-id="T09" data-name="扶椅前抬腿">▶ 示范</button></td>
+          <td>「扶着椅背，一条腿慢慢抬到前面」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>hip-flex-stand</code></td>
+          <td>膝上抬高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右手扶椅背，左腿抬到前面再放下；左腿 2 次，不换腿</td>
+          <td>左腿前抬到位并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T10" data-q="t10 扶椅原地踏步 扶着椅背，左右脚交替抬起来 step 左右大腿交替前抬 起居 起身与伸手 多关节联动 3 右手扶椅背，先抬右脚落下，再抬左脚；左右各 1 次 左脚、右脚各交替抬起落下 1 次才通过" data-posture="站" data-part="全身" data-diff="3" data-batch="P0" data-family="step">
+          <td><b>T10</b></td>
+          <td><strong>扶椅原地踏步</strong></td>
+          <td><button type="button" class="al-demo" data-id="T10" data-name="扶椅原地踏步">▶ 示范</button></td>
+          <td>「扶着椅背，左右脚交替抬起来」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P0</td>
+          <td><code>step</code></td>
+          <td>左右大腿交替前抬</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>右手扶椅背，先抬右脚落下，再抬左脚；左右各 1 次</td>
+          <td>左脚、右脚各交替抬起落下 1 次才通过</td>
+        </tr>
+        <tr data-id="T12" data-q="t12 扶椅模拟坐下 扶着椅背，慢慢屈膝像要坐下 squat 髋部下沉幅度（控制性） 起居 起身与伸手 髋与大腿 3 右手扶椅背，慢慢屈膝像要坐下，再站直；做 1 次 髋部小幅下沉并控制站直，计 1 次" data-posture="站" data-part="下半身" data-diff="3" data-batch="P1" data-family="squat">
+          <td><b>T12</b></td>
+          <td><strong>扶椅模拟坐下</strong></td>
+          <td><button type="button" class="al-demo" data-id="T12" data-name="扶椅模拟坐下">▶ 示范</button></td>
+          <td>「扶着椅背，慢慢屈膝像要坐下」</td>
+          <td>站 · 单手扶椅背</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P1</td>
+          <td><code>squat</code></td>
+          <td>髋部下沉幅度（控制性）</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>右手扶椅背，慢慢屈膝像要坐下，再站直；做 1 次</td>
+          <td>髋部小幅下沉并控制站直，计 1 次</td>
+        </tr>
+        <tr data-id="T13" data-q="t13 站姿交替勾脚 脚尖轮流上下勾一勾 ankle 单侧脚尖背屈角 起居 起身与伸手 踝与足 4 自然站直，先勾右脚尖再放回，再勾左脚尖；左右各 1 次 左脚尖、右脚尖各背屈 1 次才通过" data-posture="站" data-part="下半身" data-diff="4" data-batch="P2" data-family="ankle">
+          <td><b>T13</b></td>
+          <td><strong>站姿交替勾脚</strong></td>
+          <td><button type="button" class="al-demo" data-id="T13" data-name="站姿交替勾脚">▶ 示范</button></td>
+          <td>「脚尖轮流上下勾一勾」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>ankle</code></td>
+          <td>单侧脚尖背屈角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>自然站直，先勾右脚尖再放回，再勾左脚尖；左右各 1 次</td>
+          <td>左脚尖、右脚尖各背屈 1 次才通过</td>
+        </tr>
+        <tr data-id="T14" data-q="t14 站姿左右侧倾 叉腰，身子慢慢向旁边弯一点 trunk-lean 肩中点相对骨盆横移 起居 起身与伸手 躯干 4 双手叉腰，向右弯回正、向左弯回正，左右各 2 次 左右两侧各完成 2 次侧倾并回正才通过" data-posture="站" data-part="全身" data-diff="4" data-batch="P2" data-family="trunk-lean">
+          <td><b>T14</b></td>
+          <td><strong>站姿左右侧倾</strong></td>
+          <td><button type="button" class="al-demo" data-id="T14" data-name="站姿左右侧倾">▶ 示范</button></td>
+          <td>「叉腰，身子慢慢向旁边弯一点」</td>
+          <td>站 · 无支撑</td>
+          <td>全身 · 躯干</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>trunk-lean</code></td>
+          <td>肩中点相对骨盆横移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>4 次</td>
+          <td>双手叉腰，向右弯回正、向左弯回正，左右各 2 次</td>
+          <td>左右两侧各完成 2 次侧倾并回正才通过</td>
+        </tr>
+        <tr data-id="T15" data-q="t15 独立起立 不扶椅子，慢慢站起来 stand-rise 髋部上升高度 起居 起身与伸手 多关节联动 4 不扶椅子，慢慢站起来，站稳；做 1 次 髋部上升到站直并稳定，计 1 次" data-posture="坐站" data-part="全身" data-diff="4" data-batch="P0" data-family="stand-rise">
+          <td><b>T15</b></td>
+          <td><strong>独立起立</strong></td>
+          <td><button type="button" class="al-demo" data-id="T15" data-name="独立起立">▶ 示范</button></td>
+          <td>「不扶椅子，慢慢站起来」</td>
+          <td>坐站 · 无支撑</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P0</td>
+          <td><code>stand-rise</code></td>
+          <td>髋部上升高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>不扶椅子，慢慢站起来，站稳；做 1 次</td>
+          <td>髋部上升到站直并稳定，计 1 次</td>
+        </tr>
+        <tr data-id="T16" data-q="t16 站姿双手上举 两只手举过头顶，伸直 arm-up 抬举角+重心稳定 起居 起身与伸手 肩与上臂 4 站直，两只手举过头顶伸直，再放回身侧；做 1 次 双腕抬举过头顶并放回，计 1 次" data-posture="站" data-part="上半身" data-diff="4" data-batch="P1" data-family="arm-up">
+          <td><b>T16</b></td>
+          <td><strong>站姿双手上举</strong></td>
+          <td><button type="button" class="al-demo" data-id="T16" data-name="站姿双手上举">▶ 示范</button></td>
+          <td>「两只手举过头顶，伸直」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P1</td>
+          <td><code>arm-up</code></td>
+          <td>抬举角+重心稳定</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>站直，两只手举过头顶伸直，再放回身侧；做 1 次</td>
+          <td>双腕抬举过头顶并放回，计 1 次</td>
+        </tr>
+        <tr data-id="T17" data-q="t17 站姿转体 叉腰，身子慢慢转向一边 trunk-turn 双肩连线宽度变化 起居 起身与伸手 躯干 4 双手叉腰，向左转回正、向右转回正，左右各 2 次 左右两侧各完成 2 次转体并回正才通过" data-posture="站" data-part="上半身" data-diff="4" data-batch="P2" data-family="trunk-turn">
+          <td><b>T17</b></td>
+          <td><strong>站姿转体</strong></td>
+          <td><button type="button" class="al-demo" data-id="T17" data-name="站姿转体">▶ 示范</button></td>
+          <td>「叉腰，身子慢慢转向一边」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 躯干</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>trunk-turn</code></td>
+          <td>双肩连线宽度变化</td>
+          <td>起居 · 起身与伸手</td>
+          <td>4 次</td>
+          <td>双手叉腰，向左转回正、向右转回正，左右各 2 次</td>
+          <td>左右两侧各完成 2 次转体并回正才通过</td>
+        </tr>
+        <tr data-id="T18" data-q="t18 半蹲 不扶东西，慢慢往下蹲一点 squat 髋部下沉幅度 起居 起身与伸手 髋与大腿 4 不扶东西，慢慢往下蹲一点再站直；做 1 次 髋部小幅下沉再站直，计 1 次" data-posture="站" data-part="下半身" data-diff="4" data-batch="P2" data-family="squat">
+          <td><b>T18</b></td>
+          <td><strong>半蹲</strong></td>
+          <td><button type="button" class="al-demo" data-id="T18" data-name="半蹲">▶ 示范</button></td>
+          <td>「不扶东西，慢慢往下蹲一点」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>squat</code></td>
+          <td>髋部下沉幅度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>不扶东西，慢慢往下蹲一点再站直；做 1 次</td>
+          <td>髋部小幅下沉再站直，计 1 次</td>
+        </tr>
+        <tr data-id="T19" data-q="t19 站姿侧平举 两只手向两边慢慢抬平 arm-side 外展角 起居 起身与伸手 肩与上臂 4 站直，两只手向两边慢慢抬平，再放下；做 1 次 双腕外展到肩高并放下，计 1 次" data-posture="站" data-part="上半身" data-diff="4" data-batch="P2" data-family="arm-side">
+          <td><b>T19</b></td>
+          <td><strong>站姿侧平举</strong></td>
+          <td><button type="button" class="al-demo" data-id="T19" data-name="站姿侧平举">▶ 示范</button></td>
+          <td>「两只手向两边慢慢抬平」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 肩与上臂</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>arm-side</code></td>
+          <td>外展角</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>站直，两只手向两边慢慢抬平，再放下；做 1 次</td>
+          <td>双腕外展到肩高并放下，计 1 次</td>
+        </tr>
+        <tr data-id="T20" data-q="t20 不扶提踵 两只脚的脚跟抬起来停两秒 heel 脚跟离地高度（脚尖贴地）+保持时长 起居 起身与伸手 踝与足 5 站直，双脚脚跟同时抬起停 2 秒，再放下；做 1 次 双脚跟离地保持 ≥2 秒再落地，计 1 次" data-posture="站" data-part="下半身" data-diff="5" data-batch="P2" data-family="heel">
+          <td><b>T20</b></td>
+          <td><strong>不扶提踵</strong></td>
+          <td><button type="button" class="al-demo" data-id="T20" data-name="不扶提踵">▶ 示范</button></td>
+          <td>「两只脚的脚跟抬起来停两秒」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 踝与足</td>
+          <td><span class="al-d d5">D5</span></td>
+          <td>P2</td>
+          <td><code>heel</code></td>
+          <td>脚跟离地高度（脚尖贴地）+保持时长</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>站直，双脚脚跟同时抬起停 2 秒，再放下；做 1 次</td>
+          <td>双脚跟离地保持 ≥2 秒再落地，计 1 次</td>
+        </tr>
+        <tr data-id="T21" data-q="t21 不扶侧抬腿 手叉腰，一条腿向旁边抬起 leg-abduct 膝踝向体侧偏移 起居 起身与伸手 髋与大腿 5 双手叉腰，左腿向旁边抬起再放下；左腿做 2 次，不换腿 左腿侧抬到位并放下，连续 2 次才通过" data-posture="站" data-part="下半身" data-diff="5" data-batch="P2" data-family="leg-abduct">
+          <td><b>T21</b></td>
+          <td><strong>不扶侧抬腿</strong></td>
+          <td><button type="button" class="al-demo" data-id="T21" data-name="不扶侧抬腿">▶ 示范</button></td>
+          <td>「手叉腰，一条腿向旁边抬起」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d5">D5</span></td>
+          <td>P2</td>
+          <td><code>leg-abduct</code></td>
+          <td>膝踝向体侧偏移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>双手叉腰，左腿向旁边抬起再放下；左腿做 2 次，不换腿</td>
+          <td>左腿侧抬到位并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T22" data-q="t22 独立原地踏步 左右脚交替慢慢抬起来 step 左右大腿交替前抬 起居 起身与伸手 多关节联动 4 左右脚交替抬：先抬右脚落下，再抬左脚；左右各 1 次 左脚、右脚各交替抬起落下 1 次才通过" data-posture="站" data-part="全身" data-diff="4" data-batch="P2" data-family="step">
+          <td><b>T22</b></td>
+          <td><strong>独立原地踏步</strong></td>
+          <td><button type="button" class="al-demo" data-id="T22" data-name="独立原地踏步">▶ 示范</button></td>
+          <td>「左右脚交替慢慢抬起来」</td>
+          <td>站 · 无支撑</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>step</code></td>
+          <td>左右大腿交替前抬</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>左右脚交替抬：先抬右脚落下，再抬左脚；左右各 1 次</td>
+          <td>左脚、右脚各交替抬起落下 1 次才通过</td>
+        </tr>
+        <tr data-id="T23" data-q="t23 站姿前抬腿 不扶，一条腿慢慢抬到前面 hip-flex-stand 膝上抬高度 起居 起身与伸手 髋与大腿 5 双手叉腰，左腿慢慢抬到前面再放下；左腿做 2 次，不换腿 左腿前抬到位并放下，连续 2 次才通过" data-posture="站" data-part="下半身" data-diff="5" data-batch="P2" data-family="hip-flex-stand">
+          <td><b>T23</b></td>
+          <td><strong>站姿前抬腿</strong></td>
+          <td><button type="button" class="al-demo" data-id="T23" data-name="站姿前抬腿">▶ 示范</button></td>
+          <td>「不扶，一条腿慢慢抬到前面」</td>
+          <td>站 · 无支撑</td>
+          <td>下半身 · 髋与大腿</td>
+          <td><span class="al-d d5">D5</span></td>
+          <td>P2</td>
+          <td><code>hip-flex-stand</code></td>
+          <td>膝上抬高度</td>
+          <td>起居 · 起身与伸手</td>
+          <td>2 次</td>
+          <td>双手叉腰，左腿慢慢抬到前面再放下；左腿做 2 次，不换腿</td>
+          <td>左腿前抬到位并放下，连续 2 次才通过</td>
+        </tr>
+        <tr data-id="T24" data-q="t24 站姿双手前推 两只手往前轻轻推一下 forearm-push 肘伸角+手腕前移 起居 起身与伸手 前臂与腕 4 站直，两只手往前轻轻推一下，再收回；做 1 次 双肘伸直、手腕前推到位并收回，计 1 次" data-posture="站" data-part="上半身" data-diff="4" data-batch="P2" data-family="forearm-push">
+          <td><b>T24</b></td>
+          <td><strong>站姿双手前推</strong></td>
+          <td><button type="button" class="al-demo" data-id="T24" data-name="站姿双手前推">▶ 示范</button></td>
+          <td>「两只手往前轻轻推一下」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>forearm-push</code></td>
+          <td>肘伸角+手腕前移</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>站直，两只手往前轻轻推一下，再收回；做 1 次</td>
+          <td>双肘伸直、手腕前推到位并收回，计 1 次</td>
+        </tr>
+        <tr data-id="T25" data-q="t25 站姿擦窗 手掌贴在前面，慢慢上下擦 forearm-sweep 手腕纵向往复位移 家务 抹窗擦玻璃 前臂与腕 4 手掌贴在前面，慢慢往上擦再往下擦，做 2 个来回 双手纵向往复 2 个来回才通过" data-posture="站" data-part="上半身" data-diff="4" data-batch="P2" data-family="forearm-sweep">
+          <td><b>T25</b></td>
+          <td><strong>站姿擦窗</strong></td>
+          <td><button type="button" class="al-demo" data-id="T25" data-name="站姿擦窗">▶ 示范</button></td>
+          <td>「手掌贴在前面，慢慢上下擦」</td>
+          <td>站 · 无支撑</td>
+          <td>上半身 · 前臂与腕</td>
+          <td><span class="al-d d4">D4</span></td>
+          <td>P2</td>
+          <td><code>forearm-sweep</code></td>
+          <td>手腕纵向往复位移</td>
+          <td>家务 · 抹窗擦玻璃</td>
+          <td>2 次</td>
+          <td>手掌贴在前面，慢慢往上擦再往下擦，做 2 个来回</td>
+          <td>双手纵向往复 2 个来回才通过</td>
+        </tr>
+        <tr data-id="T26" data-q="t26 扶椅坐下再起立 扶着扶手坐下，再扶着站起来 stand-rise 髋部下降再上升双相位 起居 起身与伸手 多关节联动 3 扶着扶手坐下去，再扶着站起来，站稳；坐—起连做 1 轮 髋部下降再上升完整 1 个相位，计 1 次" data-posture="坐站" data-part="全身" data-diff="3" data-batch="P2" data-family="stand-rise">
+          <td><b>T26</b></td>
+          <td><strong>扶椅坐下再起立</strong></td>
+          <td><button type="button" class="al-demo" data-id="T26" data-name="扶椅坐下再起立">▶ 示范</button></td>
+          <td>「扶着扶手坐下，再扶着站起来」</td>
+          <td>坐站 · 扶手</td>
+          <td>全身 · 多关节联动</td>
+          <td><span class="al-d d3">D3</span></td>
+          <td>P2</td>
+          <td><code>stand-rise</code></td>
+          <td>髋部下降再上升双相位</td>
+          <td>起居 · 起身与伸手</td>
+          <td>1 次</td>
+          <td>扶着扶手坐下去，再扶着站起来，站稳；坐—起连做 1 轮</td>
+          <td>髋部下降再上升完整 1 个相位，计 1 次</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">编号 S15、T11、S32 已删除、留空不复用；59 个动作的示范动图由 3D 骨架关键帧动画逐帧渲染生成（共 384 帧），可离线循环播放。</div>
+  <div class="al-modal" id="alModal" role="dialog" aria-modal="true" aria-label="动作示范">
+    <div class="al-pop">
+      <div class="al-pop-head"><b id="alModalTitle">动作示范</b><button type="button" id="alModalClose" aria-label="关闭">✕</button></div>
+      <div class="al-pop-stage"><img id="alModalImg" src="" alt="动作 3D 示范"></div>
+      <div class="al-pop-foot"><button type="button" id="alPrev">← 上一个</button><span id="alIdx">1 / 59</span><button type="button" id="alNext">下一个 →</button></div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var $ = function (s) { return document.querySelector(s); };
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#alRows tr'));
+    var fields = { '#alQ': 'q', '#alPosture': 'posture', '#alPart': 'part', '#alDiff': 'diff', '#alBatch': 'batch', '#alFamily': 'family' };
+    function apply() {
+      var vals = {};
+      Object.keys(fields).forEach(function (k) { vals[fields[k]] = $(k).value.trim().toLowerCase(); });
+      var n = 0;
+      rows.forEach(function (tr) {
+        var ok = Object.keys(vals).every(function (k) {
+          if (!vals[k]) return true;
+          if (k === 'q') return tr.dataset.q.indexOf(vals[k]) >= 0;
+          return tr.dataset[k] === vals[k];
+        });
+        tr.style.display = ok ? '' : 'none';
+        if (ok) n++;
+      });
+      $('#alCount').textContent = n + ' / ' + rows.length;
+    }
+    Object.keys(fields).forEach(function (k) { $(k).addEventListener('input', apply); $(k).addEventListener('change', apply); });
+    $('#alReset').addEventListener('click', function () {
+      Object.keys(fields).forEach(function (k) { $(k).value = ''; });
+      apply();
+    });
+
+    var modal = $('#alModal'), img = $('#alModalImg'), title = $('#alModalTitle'), idx = $('#alIdx');
+    var curRow = null;
+    function visible() { return rows.filter(function (tr) { return tr.style.display !== 'none'; }); }
+    function show(row) {
+      var vis = visible(), pos = vis.indexOf(row);
+      if (pos < 0) return;
+      curRow = row;
+      var id = row.querySelector('.al-demo').dataset.id;
+      title.textContent = id + ' ' + row.querySelector('td:nth-child(2) strong').textContent;
+      img.src = '../assets/actions/' + encodeURIComponent(id) + '.webp';
+      idx.textContent = (pos + 1) + ' / ' + vis.length;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() { modal.classList.remove('open'); img.removeAttribute('src'); document.body.style.overflow = ''; curRow = null; }
+    function step(delta) {
+      var vis = visible(), i = vis.indexOf(curRow);
+      if (i < 0 || !vis.length) return;
+      show(vis[(i + delta + vis.length) % vis.length]);
+    }
+    document.querySelectorAll('.al-demo').forEach(function (btn) {
+      btn.addEventListener('click', function () { show(btn.closest('tr')); });
+    });
+    $('#alPrev').addEventListener('click', function () { step(-1); });
+    $('#alNext').addEventListener('click', function () { step(1); });
+    $('#alModalClose').addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+  })();
+  </script>
+  <div class="doc-nav"><a href="06-tech-research.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：06 技术调研</a><a href="08-rules-data.html">下一步：08 规则细化与数据呈现 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

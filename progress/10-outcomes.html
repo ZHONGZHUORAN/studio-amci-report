@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 10 · 成果、验收与毕设预期 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html" class="on">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#out-six">10.1 六项阶段成果总览</a><a href="#out-limits">10.2 当前进度</a><a href="#out-docs">10.3 开题报告与答辩 PPT</a><a href="#exp-list">10.4 毕设阶段待完善</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 10 / 10 · 12/10 – 12/22 · 毕设阶段预期</div>
+      <h1>成果、验收与毕设预期</h1>
+      <p class="doc-lead">六项承诺产出对照、当前进度清单、开题原件，以及毕设阶段继续完善与补齐的方向。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>六项承诺产出均有对应内容；动作库与序列流程为初版，规则与库结构后续可继续增补。</mark></div>
+    <h3 id="out-six">10.1 六项阶段成果总览</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:8%">序号</th><th style="width:34%">承诺产出</th><th>现状</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><strong>调研报告与约束清单</strong></td><td>结构已立，证据与竞品已填，约束已推导</td></tr>
+        <tr><td>02</td><td><strong>动作库与动作链集</strong></td><td>59 动作 / 31 判据族 / 384 关键帧已定稿，序列规则与 3D 示范就绪</td></tr>
+        <tr><td>03</td><td><strong>训练方案文档</strong></td><td>五部分齐备，2–4 字主题词＋故事化播报脚本已排</td></tr>
+        <tr><td>04</td><td><strong>记忆判定与自适应规则文档</strong></td><td>v2.0 连续记忆分公式、同场/跨天间隔队列已确定</td></tr>
+        <tr><td>05</td><td><strong>可交互原型</strong></td><td>V3 正式版与 V3.1 测试版已跑通主流程、间隔提取、下钻大屏与定期量表</td></tr>
+        <tr><td>06</td><td><strong>设计过程记录与迭代日志</strong></td><td>已按四栏整理 13 条，附 V1–V3.1 版本对照与截图</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="out-limits">10.2 当前进度</h3>
+  <div class="prog-cols">
+    <div class="prog-col">
+      <div class="prog-col-head on">已完成</div>
+      <div class="prog-item"><b>主流程</b><small>首页 → 今日练习 → 语音确认 → 主题序列编码与提取 → 完成反馈</small></div>
+      <div class="prog-item"><b>语音引导接入</b><small>音色固定 Vivi（豆包），TTS 与序列契约复用缓存</small></div>
+      <div class="prog-item"><b>动作识别接入</b><small>姿态关键点＋31 判据族，低置信度/红旗/遮挡只留日志不入分</small></div>
+      <div class="prog-item"><b>分级提示规则</b><small>L0 无提示 → 动作提示一（场景线索）→ 动作提示二（当前动作 3D 慢动作示范与动作说明，全组一次）→ 退出记忆轮重学</small></div>
+      <div class="prog-item"><b>记忆判定</b><small>v2.0 连续记忆分（准确度分＋能力分），v2.1 MAP 暂缓</small></div>
+      <div class="prog-item"><b>记录与呈现</b><small>本地数据大屏（3 卡＋2 折线＋逐层下钻）＋12 题定期量表</small></div>
+      <div class="prog-item"><b>练习对象</b><small>2–5 动作主题序列（默认 3），59 动作 3D 示范库</small></div>
+    </div>
+    <div class="prog-col">
+      <div class="prog-col-head">待完善</div>
+      <div class="prog-item"><b>真人标定与阈值</b><small>判据门槛只在合成关键点上验过，缺真人数据</small></div>
+      <div class="prog-item"><b>动作适配调研</b><small>老人适合的动作仍缺系统调研依据</small></div>
+      <div class="prog-item"><b>后端与用户档案</b><small>数据目前仅存本地浏览器，示例用户写死</small></div>
+      <div class="prog-item"><b>历史数据积累</b><small>跨次真实训练数据尚待试用展开</small></div>
+      <div class="prog-item"><b>v2.1 能力分启用</b><small>有效试次 ≥40 后再切 MAP 参数化模型</small></div>
+      <div class="prog-item"><b>游戏性</b><small>Studio 阶段刻意不做积分、闯关、排名</small></div>
+    </div>
+  </div>
+
+  <h3 id="out-docs">10.3 开题报告与答辩 PPT</h3>
+  <p>开题阶段的完整文字与答辩叙事原件，可作为本研究结论的出处：</p>
+  <div class="grid g2">
+    <div class="card card-accent"><h4>钟焯然开题报告（Word）</h4><p>权威文本口径：研究背景、核心概念界定、国内外研究现状、研究内容、预期结果与 29 条参考文献。</p><p><a class="btn-dl" href="../assets/docs/钟焯然开题报告.doc" download>下载 .doc</a></p></div>
+    <div class="card"><h4>钟焯然开题答辩 PPT</h4><p>最新叙事与结构口径：16 页精炼答辩，含背景、人群、方案、技术选型、原型进展与进度安排。</p><p><a class="btn-dl" href="../assets/docs/钟焯然开题答辩.pptx" download>下载 .pptx</a></p></div>
+  </div>
+
+  <h3 id="exp-list">10.4 毕设阶段待完善</h3>
+  <p>以下项目在 Studio 阶段尚未完成，留待毕设阶段补齐：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">项目</th><th style="width:36%">Studio 阶段现状</th><th>毕设预期</th></tr></thead>
+      <tbody>
+        <tr><td><strong>动作库</strong></td><td>59 动作 / 31 判据族已定稿</td><td>继续扩充库容与变体，补老人动作能力调研依据</td></tr>
+        <tr><td><strong>序列流程</strong></td><td>2–4 字主题词＋故事化播报、同场/跨天间隔队列已跑通</td><td>按真人实测继续完善，校准排期与提示策略</td></tr>
+        <tr><td><strong>判定公式</strong></td><td>v2.0 连续记忆分公式已落盘并实测通过</td><td>≥40 次有效试次后启用 v2.1 MAP，持续跟进公式迭代</td></tr>
+        <tr><td><strong>判定阈值与数据积累</strong></td><td>门槛只在合成关键点上验过，缺真人数据</td><td>用真人数据标定阈值，积累跨次训练记录</td></tr>
+        <tr><td><strong>记录与呈现</strong></td><td>本地数据大屏（首屏＋逐层下钻）与定期量表已成型</td><td>继续完善历史趋势与跨次回看</td></tr>
+        <tr><td><strong>身份与档案</strong></td><td>未做，示例用户名字写死</td><td>补齐用户数据库，记录偏好、准入等级与训练历史</td></tr>
+        <tr><td><strong>游戏性</strong></td><td>Studio 阶段刻意不做积分、闯关、排名</td><td>补齐不增加操作负担的轻度激励</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2 card-grid" style="margin-top:22px">
+    <div class="card card-accent"><h4>动作库扩容与适老化适配</h4><p>在已有初步动作库上继续补齐坐站姿动作，覆盖上肢、下肢与躯干；补充老人动作能力调研依据与变体支持。</p></div>
+    <div class="card"><h4>序列流程继续完善</h4><p>在已有初步序列流程上继续打磨，按实测与使用反馈迭代，让单次训练扩展为完整记忆训练。</p></div>
+    <div class="card"><h4>真人标定与数据积累</h4><p>采集老人训练视频以标定判定阈值，同步积累跨次训练数据，用于观察间隔提取与记忆变化。</p></div>
+    <div class="card"><h4>记录与呈现深化</h4><p>在现有本地数据大屏基础上补充历史趋势与跨次回看，不只呈现单次结果。</p></div>
+    <div class="card"><h4>用户数据库与身份档案</h4><p>建立老人档案与身份区分，记录偏好、准入等级与训练历史，替换当前写死的示例用户。</p></div>
+    <div class="card"><h4>适度游戏性激励</h4><p>Studio 阶段刻意不放积分、闯关与排名；毕设阶段补齐轻度激励，帮助老人稳定坚持训练。</p></div>
+  </div>
+
+  <div class="doc-nav"><a href="09-iterations.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：09 原型迭代</a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

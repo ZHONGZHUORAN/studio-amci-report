@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 06 · 技术调研 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html" class="on">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc"><div class="dt-k">CONTENTS · 目录</div><a href="#tr-matrix">6.1 从功能到技术：五行选型矩阵</a><a href="#tr-pose">6.2 动作识别：摄像头与关键点</a><a href="#tr-voice">6.3 语音引导与 3D 示范</a><a href="#tr-score">6.4 记忆判定与数据记录</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 06 / 10 · 11 月下旬 – 12 月</div>
+      <h1>技术调研：从功能到可实现</h1>
+      <p class="doc-lead">把五个功能逐项拆成技术选型。</p>
+    </div>
+    <div class="callout"><span class="cl-k">本节要点</span><mark>技术选型以「老人家里跑得动、结果可解释、不依赖额外硬件」为前提：姿态识别采用本地浏览器推理，视频不出机器；手势方案在后续迭代中全部撤掉；记忆判定只以动作数据为原料，不把动作标准度当作记忆分。</mark></div>
+
+    <h3 id="tr-matrix">6.1 从功能到技术：五行选型矩阵</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:18%">功能</th><th style="width:42%">候选方案与取舍</th><th>最终选型</th></tr></thead>
+        <tbody>
+          <tr><td><strong>语音引导</strong></td><td>自由对话容易发散、换音色会打断老人；纯规则 TTS 生硬。用话术规则约束大模型，只让它在固定槽位里回话</td><td>云端豆包 Vivi TTS 为主，本地 piper 断网兜底，音色 strict 不降级</td></tr>
+          <tr><td><strong>动作示范</strong></td><td>真人录像改一版动作就要重拍；纯文字指令对 aMCI 不友好。3D 骨骼动画轨迹可调、版本可锁</td><td>MakeHuman CC0 人偶 + 代码驱动骨骼动画</td></tr>
+          <tr><td><strong>动作识别</strong></td><td>OpenPose 要 CUDA、Kinect 要额外硬件、Leap Motion 只覆盖手部、自训模型缺老人标注数据</td><td>MediaPipe Pose 单目摄像头，浏览器本地推理 33 关键点</td></tr>
+          <tr><td><strong>记忆判定</strong></td><td>DTW 轨迹相似度里混着「记不记得 / 做不做得动 / 拍得清不清」，不能当记忆分</td><td>动作数据只用于判断动作是否成立，提示层级与反应时单独记录；具体计分见后文公式</td></tr>
+          <tr><td><strong>记录与反馈</strong></td><td>云端账号与后端在 Studio 阶段不引入；反馈交给大模型自由发挥会失控</td><td>本地记录 + 数据大屏，反馈由练习事实模板生成</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="full-figure"><img src="../assets/ppt/slide-11-tech-selection.png" alt="技术选型对比" data-no-zoom></figure>
+    <figure class="full-figure"><img src="../assets/ppt/slide-12-feasibility.png" alt="技术可行性与实现" data-no-zoom></figure>
+
+    <h3 id="tr-pose">6.2 动作识别：摄像头与关键点</h3>
+    <p>采用 MediaPipe Pose Landmarker，单目摄像头输出 33 个关键点（x/y/z + visibility），WASM + GPU delegate 在浏览器本地跑，普通家用笔记本可达 30fps，视频流不出机器。静态姿势误差可接受，动态动作误差会放大——有对比研究测得纯 RGB 方案在动态手部角度上 MediaPipe 22.5°、Leap Motion 14.8°，因此设了置信度门槛，低置信度试次不参与判定。</p>
+    <div class="grid g2">
+      <div class="card"><h4>为什么没选其他方案</h4><ul><li>OpenPose：精度略高但需 CUDA、模型数百兆，旧笔记本跑不动</li><li>Kinect / Azure Kinect：额外硬件、供电与 USB3 负担，一代已停产</li><li>Leap Motion：只覆盖手部，看不到躯干与腿</li><li>自训关键点模型：没有标注数据，aMCI 老人数据更难获取</li></ul></div>
+      <div class="card card-accent"><h4>特征与判据</h4><ul><li>One-Euro 滤波去抖，缺失点线性插值上限 0.5 秒；肩宽 / 髋宽归一化，消除身高与站位差异</li><li>31 个判据族按主信号分为关节角、相对位移、踝上抬、躯干前移等类型，同轮同族最多 1 个，避免两个动作共用同一信号互相误认</li><li>静止基线自适应建立，帧值经 EMA（权重 0.68）去抖，同时锁存原始帧峰值并留 15% 幅度容差——只平滑抖动，不把老人做慢的幅度抹平</li><li>单遍动作按「明显回落 / 到位保持 / 停住兜底」三路收口，多遍动作计满规定遍数且分侧齐才通过；做一半停住 2.6–3.2 s 静默重开，避免进度条卡在半高</li><li>双脚动作取双脚共同上抬量并要求到位停住（提踵 650 ms），侧平举、转身带来的单侧踝漂移和脚尖抖动不触发完成；成立度不足的弱收口同样重开，不计完成</li><li>摄像头实时画面按镜像显示，画面左边即身体左边，左右侧判据与指引统一按画面坐标口径核对（3D 示范画面保持原始朝向，以老人看到的示范画面位置为准）</li></ul></div>
+    </div>
+    <div class="note"><strong>手势调研结论：</strong>曾测试 Hand Landmarker（每手 21 点）配合几何规则识别「捏、握、托、递、张开」，并按速度与停顿切分原子动作；但该方案对遮挡敏感，居家环境适应性不足，后续已撤掉手势技术，只保留 Pose 一套。</div>
+
+    <h3 id="tr-voice">6.3 语音引导与 3D 示范</h3>
+    <div class="grid g2">
+      <div class="card"><h4>语音链路</h4><p>本地意图识别 + 大模型两层：说「想练腿」「今天坐着练」会改流程走向；云端 Vivi 逐句合成，实测 /api/tts 返回 200 且音色不中途更换，断网时用 piper 本地兜底。话术槽位按「时机 + 状态」固定：一次只给一个指令、不用术语、不说「你错了」；音色可懂度 A/B 测得 piper huayan 字错率 0.37 vs Kokoro 0.67。</p></div>
+      <div class="card"><h4>3D 示范</h4><p>MakeHuman CC0 人偶、代码驱动骨骼，动作轨迹可复现、版本可锁定。示范按「看一遍 → 跟做一遍 → 隔一会儿撤掉示范自己重做」三段组织；提示分级与语音话术同步，便于后续扩充动作库。</p></div>
+    </div>
+
+    <h3 id="tr-score">6.4 记忆判定与数据记录</h3>
+    <p>动作维与记忆维用同一份关键点数据，但判的东西不同：动作维按判据族看「这一下有没有成立」（主信号幅度、规定遍数、到位保持与成立度门槛，只用于流程推进）；记忆维看「做了哪几个、顺序对不对、是不是自己想起来的」，动作标准度不计入记忆分。记忆分的具体形式、参数取值与重算示例见后文公式，本节只说明两维在技术上的分工。</p>
+    <div class="grid g3">
+      <div class="card"><h4>置信度门槛</h4><p>visibility 均值、抖动、帧率、遮挡比例合成 capture_confidence；低于 0.6 记 scored=false，只存骨架摘要，不进统计与趋势。</p></div>
+      <div class="card"><h4>不评动作标准度</h4><p>训练过程中不给老人看任何数字；动作分只在数据页与导出中出现，映射到 0–100 只为画曲线。</p></div>
+      <div class="card card-accent"><h4>本地记录</h4><p>每条试次存动作 id、做出来没有、提示层级、思考时间、达成度、时长、时间戳；数据页按天画趋势，没练的那天曲线断开、不补 0。</p></div>
+    </div>
+
+    <div class="doc-nav"><a href="05-framework.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：05 方案总体框架与规则</a><a href="07-actionlib.html">下一步：07 动作库 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>

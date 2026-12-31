@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress 08 · 规则细化与数据呈现 · Studio MCI</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="doc-bar">
+  <a href="../index.html#progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 返回主页 · Progress</a>
+  <div class="doc-tabs"><a href="01-background.html">01 背景调研</a><a href="02-user-research.html">02 用户调研</a><a href="03-direction.html">03 方向探索与文献</a><a href="04-competitors.html">04 竞品与约束</a><a href="05-framework.html">05 方案总体框架与规则</a><a href="06-tech-research.html">06 技术调研</a><a href="07-actionlib.html">07 动作库</a><a href="08-rules-data.html" class="on">08 规则细化与数据呈现</a><a href="09-iterations.html">09 原型迭代</a><a href="10-outcomes.html">10 成果与毕设预期</a></div>
+</div>
+<div class="doc-shell">
+  <aside class="doc-toc has-sub"><div class="dt-k">CONTENTS · 目录</div><a href="#rd-seq">8.1 序列生成规则</a><a class="sub" href="#rd-today">8.1.1 今日训练内容</a><a class="sub" href="#rd-theme">8.1.2 主题词与故事化播报</a><a class="sub" href="#rd-llm">8.1.3 LLM 约束与示例库</a><a href="#rd-score">8.2 记忆评判规则</a><a class="sub" href="#rd-v1">8.2.1 v1 快照与问题</a><a class="sub" href="#rd-route">8.2.2 v2 路线与结论</a><a class="sub" href="#rd-param">8.2.3 参数盘点</a><a class="sub" href="#rd-split">8.2.4 两个连续分</a><a class="sub" href="#rd-formula">8.2.5 定稿公式</a><a href="#rd-dash">8.3 数据大屏呈现内容</a><a href="#rd-scale">8.4 定期记忆量表</a><a href="#rd-test">8.5 测试版快捷入口</a></aside>
+  <main class="doc-body">
+    <div class="doc-head">
+      <div class="eyebrow">PROGRESS 08 / 10 · 12 月</div>
+      <h1>规则细化与数据呈现</h1>
+      <p class="doc-lead">记忆评判只有两个基础分，都不含动作标准度：<strong>记忆准确度 <code>S_acc^seq</code></strong> 记录结果（想起来几个、顺序对不对、是否独立提取做出），<strong>记忆能力 <code>S_abl^seq</code></strong> 由准确度乘以相对个人基线的过程效率系数 E 得到，可高于也可低于准确度。大屏只有一套视图：首屏 3 卡＋2 折线、两层下钻、三层数值严格同源；序列以 2–4 字主题词为检索键，编码与提取共用、屏幕常驻、不换说法。</p>
+    </div>
+
+    <h3 id="rd-seq">8.1 序列生成规则</h3>
+
+    <h4 id="rd-today">8.1.1 今日训练内容怎么来：个性化推荐 + 间隔提取</h4>
+    <p>输入沿用 v0.2 的两组向量：<code>today_state</code>（体位意愿、扶站资格、PAR-Q 红旗、疲劳/困倦/疼痛、昨日活动与睡眠、当天对话情绪）与 <code>history_profile</code>（记忆分趋势、提示级目标区、顺序正确率、子部位偏好、冷却间隔）。<strong>分工</strong>：LLM 只把对话与历史摘要翻译成约束向量与解释，规则引擎执行安全兜底（红旗停训、意愿体位、安全资格、能力上限与疲态降档、判据就绪与冷却），再按个性化打分排序。</p>
+    <figure class="full-figure"><img src="../assets/rules/01-today-content.png?v=20261228s" alt="今日内容 = 新学 + 到期间隔提取图解" loading="lazy" data-no-zoom></figure>
+    <p><strong>今日内容 = 新学 + 到期间隔提取。</strong>新学从硬过滤后的候选集中选新动作或新组合，每天最多多学一组，可询问老人意愿；不想新学就只做到期间隔提取。</p>
+    <figure class="full-figure"><img src="../assets/rules/11-spaced-timeline.png?v=20261228t" alt="间隔提取时间轴：当日同场与跨天排期" loading="lazy" data-no-zoom></figure>
+    <ul>
+      <li><strong>同场间隔提取（编码日 D0）</strong>：编码结束后静默 30 s 做第 1 次提取（30 s 档），随后间隔 2 min、5 min 各做 1 次提取（共 3 轮）；屏幕常驻同一主题词、不换说法；卡住按动作提示一（场景线索）→ 动作提示二（当前动作 3D 慢动作示范＋动作说明，全组仅一次）→ 退出记忆轮重学逐级处理。记忆提取阶段只报序号、不报动作名称，开场句期间不判、发令与判定同刻启动；等待页只播报一次等待时长并显示剩余秒数，页前不重复播报。不再另设「咱们先歇半分钟」。</li>
+      <li><strong>跨天间隔提取（D+1 及以后）</strong>：按真实到访频率选档——一周档 D+1、D+7；两周档 D+1、D+3、D+7、D+14（默认）；一月档 D+1、D+7、D+14、D+30。按实际间隔记录，不补课、不标超期。档期依据是「最优间隔随目标保持时距增长」<a href="references.html#ref-80"><sup class="ref">[80]</sup></a>与「总跨度比扩张/等间隔排布更关键」<a href="references.html#ref-81"><sup class="ref">[81]</sup></a><a href="references.html#ref-82"><sup class="ref">[82]</sup></a><a href="references.html#ref-83"><sup class="ref">[83]</sup></a>，并结合 USMART 成功拉长、失败回退的算法化逻辑<a href="references.html#ref-12"><sup class="ref">[12]</sup></a>与算法化间隔提取的长时保持证据<a href="references.html#ref-14"><sup class="ref">[14]</sup></a>；四至七次复习点按 10%–20% 比例折算更密，这里压缩为 2–4 个点是兼顾老人依从性的工程折中，不作理论最优宣称。</li>
+      <li><strong>保持测试与归类</strong>：每 3–5 天安排 1 次 L0 无提示保持测试，作为进阶/降级与能力分的关键观测量；同场 30 s / 2 min / 5 min 归入短期记忆 <code>S_short</code>，跨天 D+1 及以后归入长期记忆 <code>S_long</code>。<strong>每次提取为 1 个有效提取轮 trial</strong>，各自独立出 <code>S_acc^seq</code> 与 <code>S_abl^seq</code>。</li>
+    </ul>
+    <p>算法化间隔提取在阿尔茨海默病中可提升长期记忆<a href="references.html#ref-14"><sup class="ref">[14]</sup></a>，间隔提取对轻中度认知障碍学习能力有 meta 分析层面的稳定收益<a href="references.html#ref-63"><sup class="ref">[63]</sup></a>；变换检索线索虽比固定线索更利于即时与 24 h 后保持<a href="references.html#ref-69"><sup class="ref">[69]</sup></a>，但本系统为保障 aMCI 老人辨识度与编码绑定，提取期固定同一主题词、不换说法，作为后续可验证的取舍。MCI 老人在 24 h 无练习延迟上仍可能下降<a href="references.html#ref-19"><sup class="ref">[19]</sup></a>，操作编码较言语编码也有稳定记忆优势<a href="references.html#ref-10"><sup class="ref">[10]</sup></a>，因此同场多次提取与跨天保持测试缺一不可。</p>
+
+    <h4 id="rd-theme">8.1.2 怎么组成序列：主题词与故事化播报</h4>
+    <p>序列长度 L 取 2–5（默认 3），生成约束沿用 v0.2 第 3.3 节：同一动作不重复、同一判据族最多 1 个、相邻动作子部位不同、体位一致、难度跨度 ≤1、至少 1 个上半身、L≥3 覆盖上＋下、场景与序列联合生成、全部动作判据与动画就绪。</p>
+    <p><strong>为使动作串成一件生活小事，本节放宽三条约束：</strong>① L=3 不再强制覆盖上下半身（喝水、招呼客人都只用手臂与躯干）；② 起立/坐下类按事件自然顺序摆放，不再机械固定在末位（原「体位一致（起立/坐下类仅放末位）」以此条为准）；③ 相邻子部位不同在个别连续动作上可让步，以生活叙事顺为先。<strong>安全红线（红旗停训、意愿体位、扶站资格、难度上限）不动。</strong></p>
+    <figure class="full-figure"><img src="../assets/rules/02-sequence.png?v=20261228s" alt="序列组成与主题词故事化播报图解" loading="lazy" data-no-zoom></figure>
+    <p><strong>给一组动作定一个 2–4 字主题词，编码期把动作编成一件生活小事，提取期只给这个词。</strong>此前试过「一句 10–18 字的具体生活时刻」和「氛围描写」，均未奏效：背景句与动作之间缺少可推断的联系，老人即使记住句子也想不起动作。主题词起「检索键」的作用，而非给出答案：它给这件事的大方向（「喝水」自然会让人想到杯子），不报具体几个动作、不报顺序。</p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:18%">层级</th><th style="width:36%">禁用</th><th>允许 / 写法</th></tr>
+      <tr><td><strong>主题词</strong><br><code>theme_label</code><br>编码与提取共用、屏幕常驻</td><td>本轮动作名与核心动词、部位词、顺序词、数量词；时间与天气、心情与氛围词；与已有主题同场景或只换一两个字</td><td>2–4 字生活小事标签，如「喝水」「来客人了」「收衣服」「脚麻了」；取自吃喝、待客、家务、起居、身体感受、出行等不同场景；允许事件目标里的物件（杯子、衣服、窗、桌），但不报动作步骤</td></tr>
+      <tr><td><strong>故事化播报</strong><br><code>story_script</code><br>仅编码期播放</td><td>报幕式措辞（「第 N 个动作」「动作名称：」「现在演示」「请您跟做一遍」）；AI 元指令（「记住这句」「等会儿我只说这一句」「现在请您回想」「今天要考核/评分」「做对了/错了」）；动作名称</td><td>一段连贯口语，把 <code>say</code> 改写成生活动作，用因果与情绪桥把几个动作接成一件事（如「喝完水很满意，把手抬起来……」）；用「接着」「……完了，……」自然过渡</td></tr>
+      <tr><td><strong>提取期文案</strong><br>只在提取时出现</td><td><code>story_script</code> 的任何内容、动作名、顺序、数量、提示规则解释</td><td>屏幕常驻主题词亮起；语音至多一句「来，再做一遍『{theme_label}』。」，不解释、不复述故事、不给动作线索</td></tr>
+      <tr><td><strong>卡住时引导</strong><br>L0→提示一→提示二→重学</td><td>L1 阶段就给 3D 示范与动作文字、整轮顺序、空泛发问；提取期报动作名与做法</td><td>L0 无提示→动作提示一（针对当前卡住动作给一句场景线索，不报动作名）→动作提示二（当前动作 3D 慢动作示范＋动作名与要点，仍在记忆轮 <code>h_i=2、c_i=1</code>，全组一次额度）→L4 退出记忆轮重学（<code>h_i=4、c_i=0</code>）；计分公式兼容 <code>h_i∈{0,1,2,3,4}</code>，实际取值 0 / 1 / 2 / 4</td></tr>
+    </table></div>
+    <p>编码期开场固定为「我们今天要做的一组动作是『{theme_label}』。」→ 整段故事落在同一主题下 → 3D 小人常速＋0.7× 慢速示范并跟做 → 跟做后不要求复述口号。示范开头只报主题词，每个动作按「主题第 k 步、场景描述、动作名、动作要点」逐条播报、动作间留 1.2 s 间隔；跟做阶段报动作序号、动作名与要点，做完报「第 k 个动作做完了」。进入自己做时，间隔提取先说「来，再做一遍『{theme_label}』。」（新学提取为「现在开始，自己做吧。」），随后逐槽发令「开始做第 k 个动作吧。」，做完只报序号，全程不报动作名与做法；发令与判定、进度条同一刻启动。常规日常情境线索虽对认知障碍人群有记忆收益，但高龄 MCI 获益较小，所以仍须配「动作提示一（场景线索）＋动作提示二（慢动作示范与说明，全组一次）＋退出记忆轮重学」兜底<a href="references.html#ref-70"><sup class="ref">[70]</sup></a>；与旧版「同场景换说法」不同，本版主题词编码与提取完全一致、屏幕常驻，避免老人把「记住某句话」当成额外负担，也不让相近措辞互相混淆。</p>
+
+    <h4 id="rd-llm">8.1.3 给 LLM 的约束、提示词与示例库</h4>
+    <p><strong>定位：</strong>LLM 只负责把规则引擎硬过滤后的动作组合，写一个 2–4 字主题词、一段编码期故事化播报、提取期一句话与 L1–L2 引导文案（L4 为固定重学口径）；动作筛选、安全兜底、间隔排期仍由规则引擎执行。输出必须过自动校验，校验不过不得进入界面。</p>
+    <div class="formula">输入契约：session_id / used_themes / posture / support（与动作库两字段分离一致）/ sequence（id、name、say、family、segment、signal、scene、difficulty）/ L / learner_tone<br>输出契约：theme_label · story_script{opening, body} · retrieval_prompt · l1_to_l4{L1, L2}（L1 场景线索、L2 空间收窄；交互中的动作提示二由库内动作说明与慢动作示范生成，L4 为固定重学口径）</div>
+    <p><strong>主提示词硬约束 T1–T8：</strong>T1 主题词 2–4 字、与 <code>used_themes</code> 不得同场景或只换一两个字、禁时间天气心情氛围词；T2 禁本轮动作名与核心动词/部位/顺序/数量词，允许事件目标物件；T3 故事稿禁报幕式措辞与动作名称；T4 禁 AI 元指令；T5 提取期开场语音严格等于「来，再做一遍『{theme_label}』。」（仅约束 LLM 输出的提取句；后续逐槽发令与完成反馈由规则模板生成）；T6 L1 禁动作名、整轮顺序、3D 示范与动作文字；L2 仅对当前卡住动作给 3D 慢动作示范与动作说明、不报整轮顺序；动作提示二仍做不出或全组示范额度用尽时直接 L4 退出记忆轮；T7 口语短句、正向、称呼「您」，不提分数与诊断；T8 不得新增动作或改变顺序与数量。</p>
+    <p><strong>自动校验与回退：</strong>① 主题词长度 2–4 字、场景类目与字面相似度检查，并对定稿动作库 <code>action-library.js</code>（59 动作）本轮动作的 <code>name / say / signal / segment / scene</code> 中的动作指令短语（如「抬手」「向前伸」「勾脚尖」「拍膝」「擦桌面」「推窗」「转体」）整理成禁用词表，<strong>按词表词命中，不做单字子串命中</strong>；物件词（杯子、衣服、窗、桌）允许作为事件目标，库内 <code>semantic</code> 字段 50/59 为「起身与伸手」无区分力，不作禁词依据，库里不存在 <code>target_joint</code> 字段。② 故事稿跑「报幕禁用表」与「AI 元指令禁用表」＋本轮动作名命中检查。③ 提取期严格白名单匹配。④ 命中词、提示级、重写次数与回退原因写入试次日志，供建立「AI 腔与报幕漏检测试集」。命中即回传具体命中词让 LLM 重写，最多 2 次，仍不过回退到 <code>theme_bank</code> 已验证条目。</p>
+    <p><strong>10 组真实动作序列示例（取自定稿 59 动作库，主题词彼此场景不撞）：</strong>编码期按「开场 → body → 3D 常速 3–5 s → 0.7× 慢速示范 → 跟做（不计入记忆分）」逐动作播放；编码结束后按 8.1.1 执行静默 30 s → 2 min → 5 min 共 3 轮同场提取，不再另设「咱们先歇半分钟」。</p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:10%">主题词</th><th style="width:32%">序列（动作库编号）</th><th>编码期故事化播报（仅编码期播放）</th></tr>
+      <tr><td><strong>喝水</strong></td><td>S13 → S01 → S16<br>坐 / L=3 / 2-1-1</td><td>我们今天要做的一组动作是「喝水」。要喝水了，先把杯子拿过来：坐在椅子上，单手向前伸，再慢慢收回来。接着把杯子端起来，喝一口水。喝完水很满意，把手抬起来，手心向下，再慢慢翻成手心向上。</td></tr>
+      <tr><td><strong>来客人了</strong></td><td>S14 → S29 → S01<br>坐 / L=3 / 2-2-1</td><td>我们今天要做的一组动作是「来客人了」。门铃响了，客人进门，您抬起一只手，轻轻摆一摆，跟客人打声招呼。客人走到旁边，您叉着腰，身子慢慢转向客人那边。招呼完了，端起杯子慢慢聊，屋里一下就热闹起来。</td></tr>
+      <tr><td><strong>收衣服</strong></td><td>T04 → T14 → S35<br>扶椅站→扶扶手坐 / L=3 / 2-4-1</td><td>我们今天要做的一组动作是「收衣服」。阳台的衣服收下来了，扶着椅背，手肘弯起来抬到肩高，把衣服取下来搭好。搭完侧身弯一弯叠一叠，把衣服搁到一边。都归置好了，扶着扶手，慢慢坐回椅子上歇一歇。</td></tr>
+      <tr><td><strong>擦桌子</strong></td><td>S31 → S07 → S03<br>坐 / L=3 / 2-2-1</td><td>我们今天要做的一组动作是「擦桌子」。桌上有点灰，您往前探一点身子，两只手往前伸。拿过抹布，手掌按在桌上，往前慢慢擦一遍。擦干净了，再抬手把抹布放好，屋里亮堂了不少。</td></tr>
+      <tr><td><strong>开窗</strong></td><td>S29 → S09 → S16<br>坐 / L=3 / 2-2-1</td><td>我们今天要做的一组动作是「开窗」。屋里有点闷，您叉着腰，身子慢慢转向窗户那边。两只手往前轻轻一推，把窗户推开透透气。风进来了，再翻翻手掌歇口气。</td></tr>
+      <tr><td><strong>够高处</strong></td><td>T06 → T03 → T01<br>站 / L=3 / 1-1-2</td><td>我们今天要做的一组动作是「够高处」。东西搁得高，站直踮起脚，脚跟抬起来够一够。接着双手往前把柜子高处的东西够下来。最后一只手稳稳举高，把东西放好。</td></tr>
+      <tr><td><strong>伸懒腰</strong></td><td>S11 → S30 → S03<br>坐 / L=3 / 1-2-1</td><td>我们今天要做的一组动作是「伸懒腰」。太阳照进屋里，肩膀慢慢抬起来，再放下，松一松。顺着往旁边舒展舒展，身子慢慢向左边弯，再回正。伸舒服了，再把手举高伸个懒腰，整个人都轻快了。</td></tr>
+      <tr><td><strong>脚麻了</strong></td><td>S20 → S26 → S17<br>坐 / L=3 / 2-2-1</td><td>我们今天要做的一组动作是「脚麻了」。坐久了腿有点发沉，两条腿一起慢慢抬平，伸一伸。放下来轻轻交替抬一抬，活动开。最后脚尖慢慢往上勾一勾，麻劲儿就过去了。</td></tr>
+      <tr><td><strong>拍拍腿</strong></td><td>S33 → S17<br>坐 / L=2 / 1-1</td><td>我们今天要做的一组动作是「拍拍腿」。坐了一阵子，两只手轮流轻轻拍一拍膝盖，拍松快些。接着脚尖慢慢往上勾一勾，腿也跟着松一松。</td></tr>
+      <tr><td><strong>散步</strong></td><td>T22 → T19 → T20<br>独立站 / L=3 / 4-4-5</td><td>我们今天要做的一组动作是「散步」。不扶东西，左右脚交替慢慢抬起来，先活动开。走顺了，两只手向两边慢慢抬平，舒展开。最后脚跟抬起来停两秒，站得稳稳的再走。</td></tr>
+    </table></div>
+    <p><strong>示例库核对标注：</strong>10 组编号全部存在、判据族无重复、难度跨度均 ≤1；「来客人了」S14→S01 与「伸懒腰」S11→S03 同属上肢举臂（依据放宽条款③），「收衣服」T04→T14→S35 从站到坐站（依据放宽条款②），开发时勿误判为生成器 bug。</p>
+    <p><strong>示例「喝水」的提取与动作提示阶梯（其他组照此模式生成）：</strong></p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:15%">提示级</th><th style="width:42%">呈现 / 引导文案</th><th>为什么这样写 / 校验口径</th></tr>
+      <tr><td>L0 自己做（无提示）</td><td>屏幕「喝水」常驻；开场「来，再做一遍『喝水』。」（新学提取为「现在开始，自己做吧。」），发令「开始做第一个动作吧。」，做完只报「第 1 个动作做完了。开始做第 2 个动作吧。」</td><td>记忆提取阶段只报序号、不报动作名与做法；开场句期间不判、不拉进度条，发令与判定、进度条同一刻启动。主题词不换说法、不复述故事、不给动作顺序；作为 <code>V^seq</code> 相对速度、<code>I^seq</code> 无提示独立度与 <code>S_abl^seq</code> 能力分的观测条件（<code>R_L0</code> 已删，不再作为命中条件）</td></tr>
+      <tr><td>动作提示一（L1，场景线索）</td><td>要喝水了，先想想杯子在哪儿。</td><td>只把主题带向生活场景一步，不报动作名、不空泛发问；按当前卡住的那一个动作给，不是整组固定文案。同一轮里提示一不限次数，做出来即回到自己做、保留已完成槽位进度，发下一令并开判</td></tr>
+      <tr><td>动作提示二（L2，慢动作示范＋说明）</td><td>还是在「喝水」里，……跟着慢动作来。同时语音播报「第 k 个动作，动作名＋动作要点」，附 3D 慢动作小窗</td><td>给当前卡住动作看示范并说清做法，<strong>仍在记忆轮内</strong>，记 <code>h_i=2、c_i=1</code>；一组里只有一次「动作提示二」额度，进入即消耗（自动升阶与手动下一步同口径，返回不退还）。做出后原地撤掉提示继续下一个动作，前面进度保留</td></tr>
+      <tr><td>L4 退出记忆轮（重学）</td><td>今天先不考您，咱们一起看一遍示范，再跟着做一遍「喝水」。</td><td>动作提示二之后仍做不出，或全组示范额度已用尽、再有动作需提示二时，直接退出记忆轮重学，记 <code>h_i=4、c_i=0</code>。计分公式仍兼容 <code>h_i∈{0,1,2,3,4}</code>，实际交互取值 0 / 1 / 2 / 4</td></tr>
+    </table></div>
+    <figure class="hint-flow-figure"><img src="../assets/rules/08-hint-flow.png" alt="分级提示流程图：L0 → 动作提示一 L1 → 动作提示二 L2 → L4 退出记忆轮重学" loading="lazy" data-no-zoom><figcaption>分级提示与重学流程：L0 自己做 → 动作提示一（场景线索）→ 动作提示二（慢示范＋说明，全组一次）→ L4 退出记忆轮重学</figcaption></figure>
+    <p>待补：把主题词表扩到覆盖不同生活场景的 ≥40 组（2–4 字、彼此语义距离远），补齐每组提示与「AI 腔禁用表／报幕禁用表」漏检测试集；先做 3 组盲测（遮住动作链只读主题词，看能否猜出大方向），通过后再批量扩库。</p>
+
+    <h4 id="rd-cache">8.1.4 复用缓存与主题词唯一代号（省 token、可迁库）</h4>
+    <p><strong>原则：凡是确定性的、已经生成过的，就复用，不重复调云端；只有每次都可能不一样的开放式对话才实时生成。</strong></p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:22%">复用对象</th><th style="width:32%">缓存键 / 唯一标识</th><th>存储与命中规则</th></tr>
+      <tr><td><strong>语音合成（TTS）</strong></td><td><code>路线|音色|语速|文本</code> 的哈希；音色固定 Vivi（豆包）</td><td>服务端 <code>.cache/tts/</code> 落盘 + 浏览器内存缓存；同句同音色直接回放，不再请求云端 TTS，响应头标 <code>X-Tts-Cache: hit</code></td></tr>
+      <tr><td><strong>序列契约 JSON</strong></td><td><code>动作序列 ids|体位|支撑</code></td><td>已通过 T1–T8 校验的 <code>theme_label / story_script / retrieval_prompt / l1_to_l4</code> 写入本机 <code>localStorage</code> 与服务端 <code>.cache/sequences/</code>；命中即直接复用，不再调 compose 档大模型；将来接后端数据库时直接换成序列缓存表，所有用户可共享</td></tr>
+      <tr><td><strong>主题词代号</strong></td><td><code>theme_key</code>（存储层全局唯一） vs <code>theme_label</code>（界面显示）</td><td>不同动作组合若都适合「散步」，存储层依次记「散步」「散步一」「散步二」，界面仍显示「散步」以便老人识别；同一序列再次命中缓存拿回原 <code>theme_key</code>，不重复占位；已登记主题词进入 <code>used_themes</code> 降低新序列撞词概率</td></tr>
+      <tr><td><strong>已验证稳定序列留档</strong></td><td>主题词＋动作序列 ids＋体位</td><td>经实机试用表现稳定的组合单独留档（如「散步」T22→T19→T20，站姿），再次使用直接按留档定稿，不再经过云端重新生成；与动作库已校验序列同源，避免复现时组合漂移</td></tr>
+      <tr><td><strong>开放式对话</strong></td><td>不缓存</td><td>量表后与小忆聊两句、实时语音应答每次都按当下内容生成，不落复用缓存</td></tr>
+    </table></div>
+
+    <h3 id="rd-score">8.2 记忆评判规则</h3>
+
+    <h4 id="rd-v1">8.2.1 v1 公式快照与问题诊断</h4>
+    <p>v1 是未做系统调研时的工程初版：<code>记忆分 = 100 × ( 0.15 + 0.85 × Q^0.60 · I^0.45 · L^0.20 )</code>，序列（≥2 个动作）再乘 <code>( 1 − 0.35 × 顺序错乱度 )</code>；每多一级提示 I 减半，4 秒内不罚、之后指数衰减，序列全倒序 ×0.65。</p>
+    <figure class="full-figure"><img src="../assets/rules/03-v1-formula.png?v=20261228s" alt="v1 记忆分公式拆解图解" loading="lazy" data-no-zoom></figure>
+    <p><strong>四个主要问题：</strong>① 三个指数之和 1.25、0.15 底噪与顺序罚分 0.35 均属人为设定，缺少校准依据；② 提示级「I 减半」硬折与反应时衰减彼此独立，没区分「慢是因为记忆弱，还是动作执行慢」；③ 顺序以独立乘法罚分进入，与三项输入不共享尺度，跨 L 档位可比性有限；④ 未充分利用单目摄像头过程数据，且「动作做得标不标准」与「记没记住」混在成立度 Q 里，不满足「不评动作准确度，只评记忆准确度与记忆能力」的目标。</p>
+
+    <h4 id="rd-route">8.2.2 v2 计算方式调研：三条候选路线与结论</h4>
+    <div class="table-wrap"><table>
+      <tr><th style="width:20%">候选</th><th style="width:28%">计算方式</th><th style="width:28%">优势 / 证据</th><th>局限与定位</th></tr>
+      <tr><td><strong>A 加权几何平均改良</strong></td><td>保留乘法结构，重新标定权重、底噪、顺序项与提示衰减；以个人历史基线归一化，输出连续 0–100</td><td>连续、可解释、无需大样本训练，工程上可立即落地</td><td>参数仍须小样本校准；适合作为 v1→v2 的<strong>过渡方案</strong></td></tr>
+      <tr><td><strong>B 速度—准确性联合骨架</strong></td><td>RCS（正确数 / 平均反应时）、LISAS（速度与正确率按 SD 加权），或用随机森林把 accuracy 与 RT 合成综合分</td><td>把「做对且及时」合为连续量；MyCog 验证中记忆准确率与执行效率均为最强预测因子<a href="references.html#ref-71"><sup class="ref">[71]</sup></a>；含 RT 的综合分较纯正确率更能反映早期变化<a href="references.html#ref-72"><sup class="ref">[72]</sup></a></td><td>沿用「乘法联合 + 槽位均值」骨架，但<strong>速度项剥离给能力分</strong>；第三轮用于记忆准确度分（纯结果）</td></tr>
+      <tr><td><strong>C 计算认知模型参数化</strong></td><td>ACT-R / SGMA 思路：用正确率与反应时联合估计遗忘速度（SoF）与记忆激活，把非记忆时间 t0 与记忆检索分离</td><td>SGMA 在 24 名 aMCI + 27 名对照的一年远程周测中，重测相关 r=0.70、MCI 识别准确率 87%、练习效应 0.2%/次<a href="references.html#ref-73"><sup class="ref">[73]</sup></a>；心理测量 ICC3=0.68，与主观记忆评分相关很弱<a href="references.html#ref-74"><sup class="ref">[74]</sup></a></td><td>需足够重复试次做极大似然估计，实现与调参成本高；适合<strong>记忆能力分</strong>与中长期升级</td></tr>
+    </table></div>
+    <div class="evidence"><h5>结论：B 类骨架只算纯结果准确度，速度—准确性权衡整体移交能力分；C 作中长期升级，A 只保留工程兜底</h5>
+      <p>B 类骨架只用单目摄像头已稳定采集的「是否想起、顺序、提取启动延迟、提示级」，不需大样本训练即可输出 0–100 连续分，满足「连续分、不评动作准确度」两条硬要求；反应时变异性对早期认知变化敏感<a href="references.html#ref-64"><sup class="ref">[64]</sup></a>。第三轮分工：<strong>准确度只回答「这次做成了多少」，速度、提示依赖与间隔保持在能力分中以相对个人基线的偏差校正系数 E 进入</strong>；C 类方向最理想但 Studio 阶段样本量不足，先把 B 类的试次日志攒规范，累计 ≥40 次有效试次后再拟合 C 类能力分。落地节奏：<strong>v2.0＝准确度分 ＋ 工程近似能力分；v2.1 用 C 类 MAP 参数化模型替换能力分，准确度分不变、界面无需改版。</strong></p>
+    </div>
+
+    <h4 id="rd-param">8.2.3 参数盘点：只用单目摄像头能拿到的过程数据</h4>
+    <p>约束：不评价动作标准度（不做轨迹相似度 / 关节角度达标判定），所有参数只服务「记住了什么」「多久想起来」「需要多少帮助」「忘得多快」。</p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:15%">类别</th><th style="width:43%">候选字段</th><th>来源与用途</th></tr>
+      <tr><td><strong>结果正确</strong></td><td>动作命中/漏做、序列顺序与逆序对数、动作命名是否正确</td><td>关键点时序 + 语音识别；回答「记住了几个、顺序对不对」</td></tr>
+      <tr><td><strong>提取过程</strong></td><td>启动延迟、逐动作反应时、动作间停顿、犹豫/回看次数、总完成时长、RT 变异性</td><td>关键点时序；回答「想起来花了多久、顺不顺」；RT 变异性是早期认知变化敏感指标<a href="references.html#ref-64"><sup class="ref">[64]</sup></a></td></tr>
+      <tr><td><strong>提示依赖</strong></td><td>提示级别 L0–L4、提示后响应时延、是否触发重学、救援后是否成功</td><td>规则引擎日志；回答「需要多少帮助才想起来」；动作提示二仍做不出、或全组示范额度已用尽而直接进重学的同样记 4</td></tr>
+      <tr><td><strong>间隔保持</strong></td><td>30 s / 2 min / 5 min 同场保持率与 D+1 / D+3 / D+7 / D+14 跨天保持率、衰减斜率</td><td>排期日志；回答「忘得多快」，是能力分间隔保持加成与 C 类模型估计 SoF 的核心观测量</td></tr>
+      <tr><td><strong>非记忆协变量</strong></td><td>动作幅度/轨迹平滑度、非提取时间 t0、当日疲劳与睡眠、关键点置信度与遮挡</td><td>只用于剔除、控制或数据质量标记，<strong>不进入记忆分</strong>，避免把动作执行能力与设备误差算成记忆问题</td></tr>
+    </table></div>
+
+    <h4 id="rd-split">8.2.4 关键取舍：拆成两个连续分</h4>
+    <p><strong>拆，且两个都必须连续、都不含动作准确度，共用同一份试次日志。</strong></p>
+    <ol>
+      <li><strong>记忆准确度分（<code>S_acc^seq</code>，结果维）</strong>：在允许提示与不要求动作标准度的前提下，只综合「记住了几个、顺序对不对、是否独立提取做出」，沿用 B 类乘法联合 + 槽位均值骨架，连续 0–100；速度、提示依赖与间隔保持全部移交能力分，避免两线同源重复。用于单次会话反馈与数据大屏的结果纵轴。</li>
+      <li><strong>记忆能力分（<code>S_abl^seq</code>，能力/过程维）</strong>：以 <code>S_acc^seq</code> 为第一输入，再乘相对个人基线的过程效率系数 E（无提示独立度、相对速度、间隔保持的偏差校正），连续 0–100；E 围绕 1.0 上下浮动，能力可高于也可低于准确度，读作「以本次结果为基准、经过程校正的稳定水平估计」。用于跨天趋势、个性化排期与量表对照，能有效抵抗练习效应<a href="references.html#ref-73"><sup class="ref">[73]</sup></a><a href="references.html#ref-64"><sup class="ref">[64]</sup></a>。</li>
+    </ol>
+    <p><strong>展示口径：</strong>老人完成页公布「本次序列」两个分（同场标「本次短期记忆」、跨天标「本次长期记忆」），并配一句正向反馈、不与任何人比较；前 2–4 周标「本次参考分（初值校准中）」，不展示 21 天窗口分与趋势结论。定期量表反馈仍不报分。短期 / 长期卡片按能力分计算，21 天窗口能力估计 <code>S_abl^win</code>（≥10 轮）只在每 2–4 周阶段综合反馈中与主观量表 <code>S_subj</code> 并列，不单独出现在大屏首屏或完成页。</p>
+
+    <h4 id="rd-formula">8.2.5 定稿公式（可直接实现）</h4>
+    <p>两个分都连续、都在 0–100、<strong>都不包含动作标准度</strong>，共用同一份试次日志；另给出首屏卡片所需的「短期记忆评分」与「长期记忆评分」。</p>
+    <p><strong>① 共同前提与数据质量门：</strong>一次提取轮含 L 个动作槽位 i=1…L；判定 <code>c_i</code> 只看「是否想起并做出该动作」，不看关节角度、轨迹相似度、幅度是否达标。关键点置信度 &lt; 0.6、触发红旗、明显遮挡的试次标为 invalid，只留日志、不入任何分数与趋势线；无对应试次的日子记为空、不补 0，invalid 轮在当日详情中仍可查看并打标「数据质量不足，不计分」，完成页对该轮不显示分数、只给鼓励。<strong><code>RT_i</code></strong>：L0 从「主题词亮起 / 上一动作完成提示」起算，L1–L4 从当前生效提示给出之后起算（等待提示的时间不计入反应时），到「老人开始做出该动作」；不含 3D 示范、动作执行时长与非记忆时间 <code>t0</code>；&gt; 30 s 记未想起。个人基线 <code>RT̄_p</code> 取近 14 天同难度档、L0 条件下中位 <code>RT_i</code>，冷启动取 <strong>8 s</strong>。提示级 <code>h_i ∈ {0,1,2,3,4}</code>：L0–L3 按实际提示级记；触发 L4 退出记忆轮或最终未想起记 4（动作提示二仍做不出、或全组示范额度已用尽而直接进重学的同样记 4）。本方案实际交互为 L0 无提示 → 动作提示一（场景线索，<code>h_i=1</code>）→ 动作提示二（当前动作 3D 慢动作示范与动作说明，<code>h_i=2</code>，仍在记忆轮内、<code>c_i=1</code>，全组仅一次额度）→ L4 退出记忆轮重学（<code>h_i=4、c_i=0</code>）；计分公式兼容 <code>h_i∈{0,1,2,3,4}</code>，实际取值 0 / 1 / 2 / 4，公式口径与计算不变。</p>
+
+    <h5>② 记忆准确度分 <code>S_acc^seq</code>（纯结果，B 类骨架，0–100 连续）</h5>
+    <figure class="full-figure"><img src="../assets/rules/home/04-sacc.png?v=20261228u" alt="记忆准确度分 S_acc 纯结果与公式图解" loading="lazy" data-no-zoom></figure>
+    <figure class="full-figure formula-figure formula-after-diagram"><img src="../assets/formulas/01-accuracy.png" alt="记忆准确度分 S_acc 公式式" loading="lazy" data-no-zoom></figure>
+    <div class="formula">c_i = 1.0   L0、动作提示一或动作提示二后在记忆轮内想起并做出（h_i∈{0,1,2}；提示二给当前动作慢动作示范后做出仍记 c_i=1）
+    = 0.0   未想起 / 触发 L4 退出记忆轮后重学做出（L4 已退出记忆轮，不计结果分）
+
+o_i = 1 − 0.70 × inv_i / (L − 1)
+    inv_i 只在 c_i = 1 的已想起槽位之间计算逆序对；未想起槽位不参与，也不误伤其他槽位
+
+u_i = c_i × o_i                    （∈[0,1]，纯结果维单项）
+S_acc^seq = 100 × ( Σ_{i=1..L} u_i ) / L</div>
+    <p><strong>读法：</strong>准确度只回答「这次做成了多少」——想起几个、顺序对不对、是否独立提取做出；不掺快慢，也不因 L4 重学给分。<code>d_i</code> 已删除、不再乘速度项，速度、提示依赖与间隔保持全部在能力分中体现，避免同一因素重复扣。</p>
+
+    <h5>③ 记忆能力分 <code>S_abl^seq</code> 与 <code>S_abl^win</code>（0–100 连续）</h5>
+    <p>准确度作为能力的第一输入，过程因素以<strong>相对个人基线的偏差校正系数 E</strong> 进入，E 围绕 1.0 上下浮动，可 &gt;1 可 &lt;1。</p>
+    <figure class="full-figure"><img src="../assets/rules/home/05-sabl-v20.png?v=20261228u" alt="记忆能力分 S_abl 准确度乘过程效率系数 E 图解" loading="lazy" data-no-zoom></figure>
+    <figure class="full-figure formula-figure formula-after-diagram"><img src="../assets/formulas/02-ability-seq.png" alt="单提取轮记忆能力分 S_abl^seq 公式式" loading="lazy" data-no-zoom></figure>
+    <figure class="full-figure formula-figure"><img src="../assets/formulas/03-ability-win.png" alt="21 天窗口能力估计 S_abl^win 公式式" loading="lazy" data-no-zoom></figure>
+    <div class="formula">【A】单提取轮能力分 S_abl^seq（完成页 / 当日详情逐条，不受 10 轮门槛）
+  A^seq = S_acc^seq / 100
+  I^seq = 1 − Σ h_i / (4L)                                   （无提示独立度，∈[0,1]）
+  V^seq = mean_{L0命中}( clamp(RT̄_p / max(RT_i,1), 0, 2) ) / 2  （相对速度∈[0,1]；无 L0 命中取 V̄，不置 0）
+  G^seq = 1 + 0.15 × ln(1 + Δt)                              （间隔保持加成；同场 1.00，D+1 1.10，D+7 1.31）
+  Ĩ = 个人近 14 天同难度档【各有效提取轮】的 I 均值（全槽位口径，与 I^seq 同口径，不是只统计 L0 命中轮）
+  V̄ = 同档 L0 命中槽位的 V 均值（与 V^seq 同口径）；冷启动 Ĩ = 0.80、V̄ = 0.50
+  λ = min( clamp((n_valid − 10)/10, 0, 1), clamp(days_since_start/14, 0, 1) )
+      （10→20 轮线性渐变启用速度项，无达标日跳变；基线未满 14 天时 λ=0）
+  E^seq = 1 + 0.25 × (I^seq − Ĩ) + λ × 0.15 × (V^seq − V̄) + 0.15 × (G^seq − 1)
+  S_abl^seq = clip( 100 × A^seq × E^seq, 0, 100 )
+
+【B】21 天窗口能力估计 S_abl^win（仅每 2–4 周阶段综合反馈 / 排期 / 详细数据；≥10 次有效提取轮）
+  Δt_j = 该次提取距上次编码/提取的间隔（天；同场 30 s/2 min/5 min 计 0.02 天）
+  w_j  = exp( Δt_j / 14 )     （间隔越长、成败都更有信息量）
+  A^win = Σ w_j · A_j^seq / Σ w_j；I^win、V^win、G^win 同口径按 21 天间隔加权聚合
+  E^win = 1 + 0.25 × (I^win − Ĩ) + λ × 0.15 × (V^win − V̄) + 0.15 × (G^win − 1)
+  S_abl^win = clip( 100 × A^win × E^win, 0, 100 )</div>
+    <p><strong>两条线能够分离的原因：</strong>旧式 <code>0.65·A + 0.35·(1−H̄)</code> 因两项正相关且同在 [0,1]，必然把能力压在准确度附近；改为相对个人基线的偏差校正后，今天更不靠提示、更快、隔天还记得 → E&gt;1，能力高于准确度；更依赖提示、更慢、只在同场 → E&lt;1，能力低于准确度。两条线因此可分开、可交叉。<code>c_i</code> 与 <code>I^seq</code> 不重复扣结果：前者看是否独立做出，后者看相对个人独立度的偏离。空集与平滑：无 L0 命中槽位时 <code>V^seq</code> 取 <code>V̄</code>（冷启动 0.50），不置 0 不除零；λ 在 10→20 轮线性渐变，切换日无跳变。</p>
+
+    <p><strong>v2.1 参数化升级（≥ 40 次有效试次后替换，界面不用改）：</strong>用近 30 天试次做 MAP 估计，先验 <code>θ_p ~ N(0, 2²)</code>、<code>κ_p ~ LogNormal(0, 0.5²)</code>，防止小样本过拟合。</p>
+    <figure class="full-figure"><img src="../assets/rules/home/06-sabl-v21.png?v=20261228s" alt="记忆能力分 S_abl v2.1 参数化模型图解" loading="lazy" data-no-zoom></figure>
+    <figure class="full-figure formula-figure formula-after-diagram-tight"><img src="../assets/formulas/04-v21-map.png" alt="v2.1 MAP 参数化模型公式式" loading="lazy" data-no-zoom></figure>
+    <div class="formula">logit P(c_j = 1) = θ_p − κ_p · ln(1 + Δt_j) − γ · h_j − δ · zRT_j
+  θ_p：个人记忆能力    κ_p：个人遗忘速率(&gt;0)    γ：提示补偿系数    δ：速度敏感系数
+S_abl = 100 × σ( θ̂_p − κ̂_p · ln(1 + Δt_ref) )     Δt_ref = 7 天</div>
+    <p><strong>读法：</strong>v2.1 的语义是「<strong>隔一周后无提示仍能想起来的概率</strong>」，比单次正确率更能抵抗练习效应，适合跨天趋势、个性化排期与量表对照<a href="references.html#ref-73"><sup class="ref">[73]</sup></a><a href="references.html#ref-74"><sup class="ref">[74]</sup></a><a href="references.html#ref-64"><sup class="ref">[64]</sup></a>。动作幅度、非提取时间 t0、当日疲劳/睡眠、关键点置信度与遮挡只作控制或剔除，<strong>一律不入分</strong>。</p>
+
+    <h5>④ 短期 / 长期记忆评分 <code>S_short</code>、<code>S_long</code>（供首屏分数卡，按能力分）</h5>
+    <p>按自然日 d 分别聚合，同一天分两套提取轮：<code>B_d^short</code> 为当日「学完休息后同场提取（静默 30 s / 2 min / 5 min）」的 <code>S_abl^seq</code> 均值，<code>B_d^long</code> 为当日「跨天间隔提取（D+1 及以后）」的 <code>S_abl^seq</code> 均值；无对应试次为空、invalid 剔除。时间衰减权重 <code>w_d = exp(−ln2 × (d_now − d) / H)</code>，<code>H = 7 天</code>（半衰期初值），仅纳入距今天数 ≤ <code>T = 21 天</code> 的日期，超出阈值不计。</p>
+    <figure class="full-figure"><img src="../assets/rules/home/07-short-long.png?v=20261228s" alt="短期与长期记忆评分按能力分计算图解" loading="lazy" data-no-zoom></figure>
+    <figure class="full-figure formula-figure formula-after-diagram-tight"><img src="../assets/formulas/05-short-long.png" alt="短期 / 长期记忆评分公式式" loading="lazy" data-no-zoom></figure>
+    <div class="formula">S_short = Σ w_d · B_d^short / Σ w_d
+S_long  = Σ w_d · B_d^long  / Σ w_d    （仅对有数据的日子归一化；B_d 已是 0–100 能力分，不再乘 100）</div>
+    <p>这两张卡就是「<strong>当下分数</strong>」：首屏只显示卡片，点进去看到的按日折线，用的是同一公式逐日滚动重算的结果（每个日点窗口为「截至该日及前 21 天」，最后一点＝卡片）。明确<strong>先按日求均值、再按日加权</strong>（非按试次加权）；「较上周变化」＝当前卡片分 − 7 天前同公式滚动分；当日无对应类型试次时折线断开、卡片仍按窗口内有数据的日期加权，一周内完全没有某类试次显示「—」而不是 0。完成页是「本次」的 <code>S_acc^seq / S_abl^seq</code>，不是近 21 天加权的 <code>S_short / S_long</code>，界面标签必须写清「本次」与「近 21 天」。</p>
+
+    <h5>⑤ 算例核对与 ⑥ 参数校准路径</h5>
+    <p><strong>第三轮重算：</strong>序列 S01→S19→S07，L=3，<code>h=[0,1,4]</code>，同场 <code>Δt=0</code>，顺序全对，<code>RT̄_p=6 s</code>（满 14 天个人中位基线示例值，冷启动常数仍为 8 s），L0 槽位 <code>V=0.70</code>。① S01 L0 命中、顺序对 → c=1, o=1 → u₁=1；② S19 L1 后想起、顺序对 → c=1, o=1 → u₂=1；③ S07 触发 L4 退出记忆轮 → c₃=0, h₃=4 → u₃=0。<strong><code>S_acc^seq = 100×(1+1+0)/3 = 66.7</code></strong>；<code>I = 1 − 5/12 = 0.5833</code>，<code>Ĩ=0.80</code> → 0.25×(0.5833−0.80) = −0.0542；G = 1.00 → 0。冷启动（λ=0）：E=0.9458，<strong><code>S_abl^seq = 66.7×0.9458 = 63.1</code></strong>；达标后（λ=1，V=0.70，V̄=0.50）：E=0.9758，<strong><code>S_abl^seq = 65.1</code></strong>。若第 3 个动作经动作提示二的慢动作示范后做出，则 <code>h_3=2、c_3=1</code>，仍按同一公式逐槽计算。</p>
+    <p><strong>对照例（两线可分开）：</strong>同样 <code>S_acc^seq = 66.7</code>，但为跨天 D+7 提取（G=1.3119）、I=0.75、V=0.85、λ=1，则 E = 1 − 0.0125 + 0.0525 + 0.0468 = 1.0868，<strong><code>S_abl^seq = 72.5 &gt; 66.7</code></strong> —— 隔了一周还能独立想起且速度较快，能力估计高于当次结果分，符合「能力是稳定水平估计」的语义。若第 3 个动作幅度偏小但确实想起，不扣分。</p>
+    <p><strong>校准路径：</strong>前 2–4 周用初值跑，完成页只显示「本次参考分」并注明初值校准中，不展示 21 天窗口分与趋势结论，只导出试次日志 → 检查分数是否集中在满分或零分附近、与家属/研究者的定性判断是否一致、同条件下两次 L0 提取的重测相关 → 按年龄、受教育程度、基线能力分层检查系统性偏差，再微调 <code>Ĩ</code>、<code>V̄</code>、E 系数 <code>0.25 / 0.15 / 0.15</code>、顺序系数 <code>0.70</code>、<code>H</code> 与 <code>T</code> → 有效试次 ≥40 时切到 v2.1 MAP 能力分，保留 v2.0 结果作对照。</p>
+
+    <h3 id="rd-dash">8.3 数据大屏呈现内容</h3>
+    <p>同一块屏面向老人、家属与研究者三类读者，按各自所需信息分层呈现，以免信息过载：老人端看「这次想起了几个」与鼓励；家属/看护看趋势、依从与异常；研究者看完整过程量与参数。只有一套数据大屏，沿用现有大屏入口，首屏 3 卡＋2 折线，通过逐层下钻满足细查需求。数字化干预研究强调全周期过程数据采集与「定量 + 定性」混合评估<a href="references.html#ref-6"><sup class="ref">[6]</sup></a>；国内 2025 专家共识建议建立个人基线、关注反应时显著延长与变异性大，并把单次测试时长控制在 5–10 min<a href="references.html#ref-75"><sup class="ref">[75]</sup></a>；数字筛查综述提示数字素养、隐私与长期验证是落地约束<a href="references.html#ref-7"><sup class="ref">[7]</sup></a>。单次训练总时长不定，不规定合计，按当日新学/间隔提取安排与老人状态灵活伸缩；上述 5–10 min 仅指单次测试，不构成整次训练上限。</p>
+
+    <h4>8.3.1 改造方案（看得懂、可下钻）</h4>
+    <p><strong>首屏沿用现有大屏，不增加术语与第四类卡片</strong>：第一行三张卡，第二行两张按天折线，全部可点进去。ISD、SoF、κ、LISAS、RT 变异性、逆序对、置信度等全部收进「详细数据」，首屏只留看得懂的指标。</p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:18%">位置</th><th style="width:32%">呈现什么</th><th style="width:30%">大白话说明</th><th>交互</th></tr>
+      <tr><td><strong>第一行 · 三个卡片</strong></td><td><strong>累计完成动作序列数</strong>（整数） · <strong>短期记忆</strong>（0–100） · <strong>长期记忆</strong>（0–100，带较上周变化）</td><td>一共做过多少组（按 <code>valid=true</code> 的不同主题序列去重，同一主题当天多次提取只计 1 组）/ 刚学完无提示能稳稳记住多少 / 隔了几天还能稳稳记住多少（两卡均按 <code>S_abl^seq</code> 近 21 天按日加权当下分）</td><td>点「累计序列数」→ 序列清单；点「短期记忆」「长期记忆」→ 各自近 21 天按天折线</td></tr>
+      <tr><td><strong>下钻 1 · 短期 / 长期按天折线</strong></td><td>每张卡各自一条近 21 天折线，每个日点＝截至该日及前 21 天同公式滚动重算的分，每天新增一点，最后一点＝卡片（不是当天单日分）</td><td>看短期 / 长期记忆最近三周每天是怎么变化的</td><td>点任意一天 → 当日详情（当天各提取轮逐条，顶部可左右切换日期）</td></tr>
+      <tr><td><strong>第二行 · 两个折线图</strong></td><td><strong>记忆准确度（按天）</strong> · <strong>记忆能力（按天）</strong></td><td>每天一个点＝当日各有效提取轮 <code>S_acc^seq</code> / <code>S_abl^seq</code> 的按日均值（单日值，不是 21 天滚动值）；X 轴为自然日，不写公式符号</td><td>两张图都能点进去，点任意一天 → 当日详情（当天各提取轮逐条），顶部可左右切换上一天 / 下一天</td></tr>
+      <tr><td><strong>下钻 2 · 当日详情（逐条提取轮）</strong></td><td>当天每个提取轮单独一行：主题词、序列动作列表、同场 30 s/2 min/5 min 或跨天 D+n 标签、<strong>本次准确度分 <code>S_acc^seq</code></strong>、<strong>本次能力分 <code>S_abl^seq</code></strong>（与老人完成页两分完全一致）、逐动作是否想起/顺序/提示级/<code>RT_i</code>/<code>inv_i</code>/<code>c_i</code>/<code>o_i</code>/<code>h_i</code>、详细参数</td><td>今天做的每一组各自独立得多少分、具体怎么做出来的</td><td>首屏折线日点＝当日各行对应分的均值；invalid 轮打标「不计分」但仍可查看</td></tr>
+      <tr><td><strong>下钻 · 序列清单</strong></td><td><strong>一个序列一条</strong>：主题词＋动作列表＋已做次数；条内多个日期 tag —— 橙色「做 M/D」带当次准确度/能力分，虚线「预计 M/D」标当前档与后续档</td><td>这一组序列哪几天做过、各得多少分、接下来哪几天还要温习</td><td>点整条 → 该序列每一次的详细参数与分数；点某个「做 M/D」tag → 该次当日详情</td></tr>
+      <tr><td><strong>隐藏层 · 详细数据</strong></td><td>ISD、SoF、κ、LISAS、RT 变异性、逆序对、提示级占比、关键点置信度、红旗次数、定期量表 5 维摘要；另含 21 天窗口能力估计 <code>S_abl^win</code> 与 v2.1 MAP 结果、逐日加权权重明细</td><td>供研究者核对，不占首屏</td><td>仅在「详细数据」入口展开</td></tr>
+      <tr><td><strong>右下角两个入口</strong></td><td><strong>复习安排</strong>（左）＋ <strong>定期自测</strong>（右）</td><td>复习安排＝看每条序列排了哪几个复习档、今天到期哪一条；定期自测＝12 题主观量表后和小忆聊两句、看三段式反馈</td><td>点「复习安排」→ 复习安排表；点「定期自测」→ 量表。下钻页与量表页均沿用顶部栏的返回键与动态标题，不再多出一行「返回大屏」</td></tr>
+      <tr><td><strong>设置（右上角齿轮）</strong></td><td>两页：<strong>练习</strong>（默认间隔档：一周 / 两周 / 一个月；默认姿势：站着练 / 坐着练）＋ <strong>账号</strong>（用户01、练习记录、退出登录）</td><td>声音固定 Vivi（豆包），不做语音切换；不设隐私页</td><td>账号里的「练习记录」直接跳数据大屏；顶栏返回键回大屏。全站不显示解释性灰色小字，界面保持一眼可读</td></tr>
+    </table></div>
+    <p><strong>返回层级（固定，不记来源栈）：</strong>顶部返回键与遥控器左键按层级逐级回退——<strong>数据大屏 → 主页</strong>；<strong>下钻详情 / 定期量表 → 数据大屏</strong>。从下钻退回大屏后不再反跳回刚退出的下钻页（避免用「大屏来源页」记录造成来回弹跳）。</p>
+    <div class="evidence"><h5>三层验收标准（任一层都能一路对上即无漏洞）</h5>
+      <p>① 首屏短期 / 长期卡片 ＝ 对应按天折线最后一点；② 首屏准确度 / 能力折线某日点 ＝ 当日详情各行对应分的均值；③ 当日详情某行 ＝ 老人完成页那次显示的两个分。</p>
+    </div>
+    <p><strong>异常标记：</strong>置信度不足或触发红旗的试次单独打标、不入趋势线；该日无有效数据时折线断开、不补 0，但当日详情仍保留该轮记录、只是不显示分数。大屏界面见 <a href="09-iterations.html#pro-hifi">9.2 高保真界面</a>。</p>
+
+    <h3 id="rd-scale">8.4 定期记忆量表（初版）</h3>
+
+    <h4>8.4.1 调研结论</h4>
+    <p>定位：Studio 阶段做出一个<strong>可点选的初版</strong>，每 2–4 周定期收集老人主观变化与体验，与客观训练记录并列呈现，不做临床诊断。</p>
+    <ol>
+      <li><strong>主观与客观不能互相替代。</strong>主观记忆评分与客观记忆表现仅呈很小但稳定的相关（53 项研究元分析 r≈0.06）<a href="references.html#ref-74"><sup class="ref">[74]</sup></a>；主观记忆主诉经条目筛选与经验加权后可提升早期识别价值（SMCQ-R 9 项，AUC 0.868，联合 MMSE 达 0.895）<a href="references.html#ref-76"><sup class="ref">[76]</sup></a>。所以量表要单独留一条主观纵轴。</li>
+      <li><strong>作答质量是主要风险。</strong>针对 10 项 aging 队列、157,844 名 50 岁以上成人的个体数据元分析显示，认知得分更低者漏答、随机测量误差、Guttman 错误、默许偏差显著更多<a href="references.html#ref-77"><sup class="ref">[77]</sup></a>。对应约束：题量小、单句直问、一屏一题、不用反向计分、配生活化锚点、允许语音读题。</li>
+      <li><strong>5 级点选形式可行。</strong>国内 2025 共识主张本土化、5–10 min、AUC≥0.8 的数字化工具并建立个人基线<a href="references.html#ref-75"><sup class="ref">[75]</sup></a>；面向认知障碍老人的简版数字素养量表亦采用 10 项 5 级 Likert，内部一致性 α=0.874 且三组间递减<a href="references.html#ref-78"><sup class="ref">[78]</sup></a>。默许与居中倾向仍需靠题型与锚点控制。</li>
+      <li><strong>与客观日志联动有先例。</strong>EMA 与计算机化训练数据结合，能捕捉真实世界功能变化并反映训练迁移<a href="references.html#ref-79"><sup class="ref">[79]</sup></a>；高频数字认知筛查需专门处理心理测量与依从性<a href="references.html#ref-64"><sup class="ref">[64]</sup></a>。</li>
+    </ol>
+
+    <h4>8.4.2 初版交互与反馈生成</h4>
+    <figure class="full-figure"><img src="../assets/rules/home/08-scale-feedback.png?v=20261228s" alt="定期量表与三段式反馈生成图解" loading="lazy" data-no-zoom></figure>
+    <ul>
+      <li><strong>交互：</strong>全部 5 级点选（「完全没有 / 很少 / 有时 / 经常 / 总是」或配套表情刻度），一屏一题、大字号、可语音读题；<strong>不打字、不开放填空、不反向题</strong>，总题量 12 题、≤5 分钟。</li>
+      <li><strong>维度（5 维 × 2–3 题）：</strong>① 近两周主观记忆变化；② 对「自己能想起来」的信心；③ 提示与情绪；④ 训练内容向日常生活的迁移；⑤ 睡眠与精力。</li>
+      <li><strong>语音助手补充与主动提问规则：</strong>第 12 题答完后进入可选的「和小忆聊两句」页，<strong>由小忆主动开口</strong>（不等老人先按键），按量表里最需要关心的一个具体条目挑一句生活场景问出来（如「最近哪件小事容易忘，跟我说说？」「最近睡得不太踏实，是哪几晚呀？」），不提题号、维度名或分数。规则：① <strong>主动提问最多两轮</strong>——开场一句＋老人回答后追问一句具体情形（哪件事、当时在哪、当时什么感觉），之后只倾听接话，不连续追问、不盘问；② <strong>一次一句、≤15 字、一次只问一个问题</strong>，语气温和、用「咱们」；③ <strong>只聊近两周具体小事</strong>，避开钱、病、家庭矛盾等隐私，不提疾病名、不做诊断、不评价好坏、不提分数或排名；④ <strong>不安排动作、不催练、不报分</strong>；⑤ 听不清或没听清时只温和重复一次，老人说不想聊或沉默时立刻停、不挽留；⑥ 底部「上一步」回第 12 题改答案，「下一步」随时可跳过，点后弹温和确认「直接看反馈，不聊了吗？」再出三段式反馈；⑦ 这段对话由规则模板生成、不交给大模型自由发挥，也不接训练流程指令，保证每句都守住上面的边界、离线可复现；⑧ 转写内容只打成结构化标签，不把开放式表达变成打字负担，也不进 <code>S_acc</code> / <code>S_abl</code> / <code>S_subj</code> 计算。常开语音对讲沿用训练助手页的视觉结构（话音一落即开识别、识别流常驻，按钮呼吸与实际收音同步，不设「正在听 / 小忆正在说」灰字；小忆形象的光晕与波形等比、中央一句字幕、点按说话的麦克风按钮、底部左右箭头），不设左右对话框/聊天记录、不设话题选项与跳过文字；反馈页不设白色卡片底框，底部不重复「返回大屏」。</li>
+      <li><strong>反馈生成：</strong>客观记录（准确度分、能力分、趋势）+ 量表 5 维得分 + 语音补充 → 输出「做得稳的地方 / 可以再练一点的地方 / 下阶段安排」，只给正向、具体、可执行的文字。<strong>量表场景不报分</strong>（训练完成页的本次两个分不受此限）；每 2–4 周阶段综合反馈中，<code>S_abl^win</code>（≥10 轮）作为客观纵轴与主观 <code>S_subj</code> 并列对照，并驱动间隔排期与进阶降级，主观与客观明显背离时优先语音定性解释、不直接下结论。</li>
+    </ul>
+
+    <h4>8.4.3 定期记忆量表初版（12 题，可直接上屏）</h4>
+    <p>统一 5 级选项（首次进入时由语音助手读一遍，之后每题只读题干）：<strong>1 完全没有 ｜ 2 很少 ｜ 3 有时 ｜ 4 经常 ｜ 5 总是</strong>。全部正向表述，高分代表状态更好，避免反向计分给认知受损老人带来误解<a href="references.html#ref-77"><sup class="ref">[77]</sup></a>。</p>
+    <div class="table-wrap"><table>
+      <tr><th style="width:7%">题号</th><th style="width:18%">维度</th><th style="width:43%">屏幕题干（口语、一屏一题）</th><th>语音追问触发条件（背离阈值相对个人基线）</th></tr>
+      <tr><td>A1</td><td>A 主观记忆变化</td><td>最近两周，我能想起今天早上做过的事。</td><td>选 1 或 5；近 14 天当日有效提取轮 L0 命中率均值较个人基线下降 ≥0.15 时追问（替代无法实现的「当日序列完成率」）</td></tr>
+      <tr><td>A2</td><td>A 主观记忆变化</td><td>最近两周，别人刚交代的一两件事，我能记住。</td><td>选 1 或 5</td></tr>
+      <tr><td>A3</td><td>A 主观记忆变化</td><td>最近两周，我能顺着顺序做完一套熟悉的动作。</td><td>近 14 天逆序对率（<code>Σinv_i / Σ(L−1)</code>）较个人基线上升 ≥0.15（替代未定义的「顺序正确率 ≥1 分」）</td></tr>
+      <tr><td>B1</td><td>B 回忆信心</td><td>需要自己回想的时候，我很有把握能想起来。</td><td>选 1 时追问「是哪一次让您不太有把握？」</td></tr>
+      <tr><td>B2</td><td>B 回忆信心</td><td>就算一开始没想起来，我也愿意再试一试。</td><td>选 1</td></tr>
+      <tr><td>C1</td><td>C 提示与情绪</td><td>只听一句生活场景的话，我就能想起来该做什么。</td><td>选 1 或 5；近 14 天平均提示级 <code>H̄</code>（<code>Σh_i/(4L)</code>）较个人基线上升 ≥0.15，即更依赖提示时追问</td></tr>
+      <tr><td>C2</td><td>C 提示与情绪</td><td>做练习的时候，我不着急、不慌张。</td><td>选 1 时追问「当时是什么让您着急了？」</td></tr>
+      <tr><td>D1</td><td>D 日常迁移</td><td>练过的动作，我在家里会自然用上。</td><td>选 5 时追问「能说说是在什么时候用上的吗？」</td></tr>
+      <tr><td>D2</td><td>D 日常迁移</td><td>我能跟家人说起今天练了什么。</td><td>选 1</td></tr>
+      <tr><td>D3</td><td>D 日常迁移</td><td>我觉得这些练习让日常过得更顺手。</td><td>选 1 或 5</td></tr>
+      <tr><td>E1</td><td>E 睡眠与精力</td><td>最近睡得踏实，白天有精神。</td><td>选 1；同时写入当日 <code>today_state</code> 供安全降档</td></tr>
+      <tr><td>E2</td><td>E 睡眠与精力</td><td>最近心情比较平稳，愿意开始今天的练习。</td><td>选 1；连续两次选 1 触发关怀提示</td></tr>
+    </table></div>
+    <p><strong>计分与反馈规则：</strong>① 维度分取各维度题目均分（1–5），整体主观记忆指数 <code>S_subj = 25 × (0.40·A + 0.20·B + 0.15·C + 0.15·D + 0.10·E − 1)</code>，范围 0–100，<strong>仅作主观纵轴，与客观的 S_acc / S_abl 并列展示、不相加</strong>。② 语音补充只在触发条件命中或老人主动点「想多说两句」时启动。③ 三段式反馈模板（做得稳的地方 / 可以再练一点的地方 / 下阶段安排）不报分；主观与客观明显背离时优先用语音补充定性解释，不直接下结论<a href="references.html#ref-74"><sup class="ref">[74]</sup></a><a href="references.html#ref-76"><sup class="ref">[76]</sup></a>。④ E1 选 1 写入当日 <code>today_state</code> 供安全降档，连续两次选 1 触发关怀提示；触发红旗或停训期间只给关怀与休息建议，不给训练安排。⑤ 允许中途暂停、可回听题干、每屏仅一题；若连续 3 题选同一极端值，仅做温和二次确认，不强制改答。</p>
+
+    <h3 id="rd-test">8.5 测试版快捷入口（仅用于间隔队列验证，不改正式规则）</h3>
+    <p>测试版在正式规则之外另设两条右键快捷入口，用于加速验证间隔队列与跨天排期，不改变记忆判定、提示阶梯、队列与计分口径，也不用于正式数据采集。</p>
+    <table><thead><tr><th>页面</th><th>右键</th><th>行为与口径</th></tr></thead><tbody>
+      <tr><td>静默等待页（30 秒 / 等 2 分钟 / 等 5 分钟）</td><td>任意处右键</td><td>在右键位置弹出迷你菜单「跳过等待」，点选后跳过当前等待、立即进入这一档提取，仍按 L0 无提示起、独立出一条 trial；进入等待页后只播报一次「接下来请静默等待 X」并显示剩余秒数（页前不重复播报），除此之外不说话。</td></tr>
+      <tr><td>首页</td><td>任意处右键</td><td>打开标准月历：顶部显示「YYYY年M月」并支持左右切月，当月日期一屏看完；有间隔训练的日期浅橙底＋橙点（按跨天队列剩余档位逐档推算，与实际排期同一口径，并叠加已做过的跨天提取日）；点选一天后点右下角确认勾跳转，「今天」选中真实今天。</td></tr>
+    </tbody></table>
+    <p><strong>跳日口径：</strong>跳到某一天后，若该日有到期队列，先走<strong>最早到期的一条跨天间隔提取</strong>（按实际间隔天数记 <code>cross</code> trial，再按该日推进下一档），完成后回首页可继续新学；若该日无到期队列，则直接走新学流程并自该模拟日排期。模拟日期仅本次会话有效，刷新即回真实今天，不写 <code>localStorage</code>、不补课、不标超期；其他页面右键静默忽略，不弹浏览器菜单。</p>
+    <p><strong>界面适配与运行口径：</strong>摄像头画面与示范小窗上下撑满可用高度、共用同一条底边基准线，与底部按钮保持间距；屏幕较高时小窗拉长、人偶放大，屏幕较扁时组件同步收扁，先压缩上方文字与留白而不锁死小窗比例。暂停为真暂停：整屏压灰、中央亮起播放键，实时画面、语音、示范动画与计时同步定格，长按才结束训练；训练流程底部中间键兼有「两竖线暂停」与「三角形播放」两种形态，随运行状态切换，切页与新一轮时复位。做完一个动作亮绿勾、轻哔并报序号，不报动作名称；常开语音对讲在 AI 话音落下时立即接上识别流，不留静音窗口，麦克风按钮只在识别流运行时呼吸。</p>
+
+    <div class="doc-nav"><a href="07-actionlib.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 上一步：07 动作库</a><a href="09-iterations.html">下一步：09 原型迭代 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightboxClose" aria-label="关闭">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script src="../main.js?v=20261231l"></script>
+</body>
+</html>
